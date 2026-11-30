@@ -5,18 +5,18 @@
 ---     converting and validating each one the way properties.params describes.
 ---]]
 
----@class atoma_lib.Lib.Command.Param
+---@class AtomaLib.Lib.Command.Param
 ---@field name string
 ---@field help? string
 ---@field type? "number" | "playerId" | "string" | "longString"
 ---@field optional? boolean
 
----@class atoma_lib.Lib.Command.Properties
+---@class AtomaLib.Lib.Command.Properties
 ---@field help? string
----@field params? atoma_lib.Lib.Command.Param[]
+---@field params? AtomaLib.Lib.Command.Param[]
 ---@field restricted? boolean | string | string[]
 
----@class atoma_lib.Lib.Command
+---@class AtomaLib.Lib.Command
 local command = {}
 
 ---@param source integer
@@ -40,7 +40,7 @@ end
 ---@param source integer
 ---@param args string[]
 ---@param raw string
----@param params? atoma_lib.Lib.Command.Param[]
+---@param params? AtomaLib.Lib.Command.Param[]
 ---@return table<string | integer, any>|nil
 function command.parseArguments(source, args, raw, params)
 
@@ -94,7 +94,7 @@ function command.parseArguments(source, args, raw, params)
 end
 
 ---@param commandName string
----@param properties? atoma_lib.Lib.Command.Properties
+---@param properties? AtomaLib.Lib.Command.Properties
 ---@return { name: string, help: string, params?: { name: string, help: string }[] }
 function command.suggestion(commandName, properties)
 

@@ -1,5 +1,5 @@
 
----@class atoma_lib.Client.Class.Target.OX.OXTargetConfigBuilder
+---@class AtomaLib.Client.Class.Target.OX.OXTargetConfigBuilder
 ---@field label string
 ---@field icon string
 ---@field iconColor? string

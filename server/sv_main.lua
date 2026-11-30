@@ -1,5 +1,5 @@
 
----@type atoma_lib.Shared.Config
+---@type AtomaLib.Shared.Config
 local shCfg = require "@atoma_lib.shared.sh_config"
 
 

@@ -20,7 +20,7 @@ local function hasNotify()
 end
 
 ---@param playerId integer|integer[] -1 for everyone
----@param data atoma_lib.Lib.Notify.Data
+---@param data AtomaLib.Lib.Notify.Data
 ---@return boolean
 function lib.notify(playerId, data)
 

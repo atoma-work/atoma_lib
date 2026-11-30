@@ -7,7 +7,7 @@
 ---     disableControls
 ---     lib.disableControls:Add(30, 31) once, then lib.disableControls() every frame.
 ---]]
----@class atoma_lib.Lib.DisableControls
+---@class AtomaLib.Lib.DisableControls
 ---@overload fun()
 lib.disableControls = setmetatable({
     controls = {},
@@ -83,7 +83,7 @@ end
 ---[[
 ---     raycast
 ---]]
----@class atoma_lib.Lib.Raycast
+---@class AtomaLib.Lib.Raycast
 lib.raycast = {}
 
 ---@param handle integer
@@ -154,7 +154,7 @@ lib.raycast.cam = lib.raycast.fromCamera
 ---[[
 ---     marker
 ---]]
----@class atoma_lib.Lib.Marker.Options
+---@class AtomaLib.Lib.Marker.Options
 ---@field type integer | string marker id or its name ("CylinderMarker")
 ---@field coords vector3
 ---@field width? number
@@ -169,8 +169,8 @@ lib.raycast.cam = lib.raycast.fromCamera
 ---@field textureName? string
 ---@field invertAlpha? boolean
 
----@class atoma_lib.Lib.Marker: atoma_lib.Lib.Marker.Options
----@field draw fun(self: atoma_lib.Lib.Marker)
+---@class AtomaLib.Lib.Marker: AtomaLib.Lib.Marker.Options
+---@field draw fun(self: AtomaLib.Lib.Marker)
 
 ---@type table<string, integer>
 local markerTypes = {
@@ -185,10 +185,10 @@ local markerTypes = {
     SawbladeSymbol = 42, Unknown43 = 43, CylinderMarker = 1,
 }
 
----@class atoma_lib.Lib.MarkerModule
+---@class AtomaLib.Lib.MarkerModule
 lib.marker = {}
 
----@param self atoma_lib.Lib.Marker
+---@param self AtomaLib.Lib.Marker
 local function drawMarker(self)
 
     local c = self.color
@@ -207,8 +207,8 @@ local function drawMarker(self)
     )
 end
 
----@param options atoma_lib.Lib.Marker.Options
----@return atoma_lib.Lib.Marker
+---@param options AtomaLib.Lib.Marker.Options
+---@return AtomaLib.Lib.Marker
 function lib.marker.new(options)
 
     assert(type(options) == "table", "options must be a table")

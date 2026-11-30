@@ -1,18 +1,18 @@
 
----@type atoma_lib.Client.Utils
+---@type AtomaLib.Client.Utils
 local utils = require "@atoma_lib.client.cl_utils"
 
 local Camera = require "@atoma_lib.client.class.camera.cl_camera"
 
----@class atoma_lib.Client.Class.Camera.CameraManagerConfig
+---@class AtomaLib.Client.Class.Camera.CameraManagerConfig
 ---@field currentCameraIndex integer
----@field cameras table<integer, atoma_lib.Client.Class.Camera.CameraManagerConfig.Camera>
+---@field cameras table<integer, AtomaLib.Client.Class.Camera.CameraManagerConfig.Camera>
 ---@field centerPosition vector3
 ---@field radius number
 ---@field isSetuped boolean
 ---@field isActive boolean
 
----@class atoma_lib.Client.Class.Camera.CameraManagerConfigBuilder: atoma_lib.Client.Class.Camera.CameraManagerConfig
+---@class AtomaLib.Client.Class.Camera.CameraManagerConfigBuilder: AtomaLib.Client.Class.Camera.CameraManagerConfig
 local CameraManagerConfigBuilder = {}
 CameraManagerConfigBuilder.__index = CameraManagerConfigBuilder
 
@@ -46,8 +46,8 @@ function CameraManagerConfigBuilder:new(centerPosition, radius)
 end
 
 ---Camera coordinate settings
----@param cameraConfigBuilder atoma_lib.Client.Class.Camera.CameraConfigBuilder
----@param callbacks? atoma_lib.Client.Class.Camera.CameraManagerConfig.Camera.Callbacks
+---@param cameraConfigBuilder AtomaLib.Client.Class.Camera.CameraConfigBuilder
+---@param callbacks? AtomaLib.Client.Class.Camera.CameraManagerConfig.Camera.Callbacks
 ---@return self
 function CameraManagerConfigBuilder:setCamera(cameraConfigBuilder, callbacks)
 
@@ -66,12 +66,12 @@ function CameraManagerConfigBuilder:setCamera(cameraConfigBuilder, callbacks)
 end
 
 
----@class atoma_lib.Client.Class.Camera.CameraManagerConfig.Camera
----@field instance atoma_lib.Client.Class.Camera.Camera
----@field callbacks atoma_lib.Client.Class.Camera.CameraManagerConfig.Camera.Callbacks
+---@class AtomaLib.Client.Class.Camera.CameraManagerConfig.Camera
+---@field instance AtomaLib.Client.Class.Camera.Camera
+---@field callbacks AtomaLib.Client.Class.Camera.CameraManagerConfig.Camera.Callbacks
 
----@class atoma_lib.Client.Class.Camera.CameraManagerConfig.Camera.Callbacks
----@field onSwitch? fun(self: atoma_lib.Client.Class.Camera.CameraManager)
----@field onSwitching? fun(self: atoma_lib.Client.Class.Camera.CameraManager)
+---@class AtomaLib.Client.Class.Camera.CameraManagerConfig.Camera.Callbacks
+---@field onSwitch? fun(self: AtomaLib.Client.Class.Camera.CameraManager)
+---@field onSwitching? fun(self: AtomaLib.Client.Class.Camera.CameraManager)
 
 return CameraManagerConfigBuilder

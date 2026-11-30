@@ -1,14 +1,14 @@
 
----@type atoma_lib.Server.Utils
+---@type AtomaLib.Server.Utils
 local utils = require "@atoma_lib.server.sv_utils"
 
----@class atoma_lib.Server.Class.Ped.Ped
----@field info atoma_lib.Shared.Class.Ped.PedConfigBuilder
+---@class AtomaLib.Server.Class.Ped.Ped
+---@field info AtomaLib.Shared.Class.Ped.PedConfigBuilder
 local Ped = {}
 Ped.__index = Ped
 
 ---instantiation
----@param config atoma_lib.Shared.Class.Ped.PedConfigBuilder
+---@param config AtomaLib.Shared.Class.Ped.PedConfigBuilder
 ---@return self
 function Ped:new(config)
     local instance = setmetatable({}, self)

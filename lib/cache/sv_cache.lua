@@ -3,7 +3,7 @@
 ---     cache (server)
 ---]]
 
----@class atoma_lib.Lib.ServerCache
+---@class AtomaLib.Lib.ServerCache
 ---@field resource string
 ---@field game string
 cache = {

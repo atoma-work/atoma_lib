@@ -1,13 +1,13 @@
 
----@type atoma_lib.Shared.Validator
+---@type AtomaLib.Shared.Validator
 local validator = require "@atoma_lib.shared.sh_validator"
 
----@class atoma_lib.Client.Class.Target.QB.QBTargetConfigBuilder
+---@class AtomaLib.Client.Class.Target.QB.QBTargetConfigBuilder
 ---@field name string
 ---@field entity number
 ---@field debugPoly boolean
 ---@field distance number
----@field type atoma_lib.Shared.Enums.TargetType.QB
+---@field type AtomaLib.Shared.Enums.TargetType.QB
 ---@field event string NetEvent
 ---@field icon string https://fontawesome.com/search?ic=free
 ---@field label string
@@ -24,7 +24,7 @@ QBTargetConfigBuilder.__index = QBTargetConfigBuilder
 
 ---instantiation
 ---@param name string name
----@param targetType atoma_lib.Shared.Enums.TargetType.QB client|server
+---@param targetType AtomaLib.Shared.Enums.TargetType.QB client|server
 ---@param label string Interaction label
 ---@return self
 function QBTargetConfigBuilder:new(name, targetType, label)

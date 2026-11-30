@@ -1,20 +1,20 @@
 
----@type atoma_lib.Client.Class.UI.MenuItemConfigBuilder
+---@type AtomaLib.Client.Class.UI.MenuItemConfigBuilder
 local MenuItemConfigBuilder = require "@atoma_lib.client.class.ui.cl_menuItemConfigBuilder"
 
----@alias atoma_lib.Lib.Menu.Position "top-left" | "top-center" | "top-right" | "left-center" | "center" | "right-center" | "bottom-left" | "bottom-center" | "bottom-right"
+---@alias AtomaLib.Lib.Menu.Position "top-left" | "top-center" | "top-right" | "left-center" | "center" | "right-center" | "bottom-left" | "bottom-center" | "bottom-right"
 
----@class atoma_lib.Client.Class.UI.MenuConfigBuilder
+---@class AtomaLib.Client.Class.UI.MenuConfigBuilder
 ---@field id string
 ---@field title string
 ---@field subtitle? string
----@field position? atoma_lib.Lib.Menu.Position
+---@field position? AtomaLib.Lib.Menu.Position
 ---@field color? string
 ---@field banner? string image URL
 ---@field visibleItems? integer
 ---@field width? integer
 ---@field canClose? boolean
----@field items atoma_lib.Client.Class.UI.MenuItemConfigBuilder[]
+---@field items AtomaLib.Client.Class.UI.MenuItemConfigBuilder[]
 ---@field onOpen? fun()
 ---@field onClose? fun(reason: string)
 ---@field onBack? fun()
@@ -51,7 +51,7 @@ function MenuConfigBuilder:setSubtitle(value)
     return self
 end
 
----@param value? atoma_lib.Lib.Menu.Position
+---@param value? AtomaLib.Lib.Menu.Position
 ---@return self
 function MenuConfigBuilder:setPosition(value)
     if value == nil then return self end
@@ -141,7 +141,7 @@ function MenuConfigBuilder:setOnSwitch(value)
     return self
 end
 
----@param item atoma_lib.Client.Class.UI.MenuItemConfigBuilder
+---@param item AtomaLib.Client.Class.UI.MenuItemConfigBuilder
 ---@return self
 function MenuConfigBuilder:addItem(item)
     assert(type(item) == "table", "item must be a builder or table")
@@ -152,7 +152,7 @@ function MenuConfigBuilder:addItem(item)
     return self
 end
 
----@return atoma_lib.Client.Class.UI.MenuConfigBuilder
+---@return AtomaLib.Client.Class.UI.MenuConfigBuilder
 function MenuConfigBuilder:build()
     local result = MenuConfigBuilder:new(self.id, self.title)
     result:setSubtitle(self.subtitle):setPosition(self.position):setColor(self.color):setBanner(self.banner)

@@ -1,5 +1,5 @@
 
----@class atoma_lib.Shared.Validator
+---@class AtomaLib.Shared.Validator
 local Validator = {}
 
 ---Verify if it is empty

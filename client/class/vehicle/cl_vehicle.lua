@@ -1,16 +1,16 @@
 
----@type atoma_lib.Client.Utils
+---@type AtomaLib.Client.Utils
 local utils = require "@atoma_lib.client.cl_utils"
 
----@type atoma_lib.Client.Functions
+---@type AtomaLib.Client.Functions
 local clientFunctions = require "@atoma_lib.client.cl_functions"
 
----@class atoma_lib.Client.Class.Vehicle.Vehicle
----@field info atoma_lib.Shared.Class.Vehicle.VehicleConfigBuilder
+---@class AtomaLib.Client.Class.Vehicle.Vehicle
+---@field info AtomaLib.Shared.Class.Vehicle.VehicleConfigBuilder
 local Vehicle = {}
 Vehicle.__index = Vehicle
 
----@param config atoma_lib.Shared.Class.Vehicle.VehicleConfigBuilder
+---@param config AtomaLib.Shared.Class.Vehicle.VehicleConfigBuilder
 ---@return self
 function Vehicle:new(config)
     local instance = setmetatable({}, self)
@@ -45,7 +45,7 @@ function Vehicle:newFromNetId(entityNetId)
         return nil
     end
 
-    ---@type atoma_lib.Shared.Class.Vehicle.VehicleConfigBuilder
+    ---@type AtomaLib.Shared.Class.Vehicle.VehicleConfigBuilder
     local config = {
         model = "",
         netId = entityNetId,

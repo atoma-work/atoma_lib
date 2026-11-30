@@ -1,14 +1,14 @@
 
----@type atoma_lib.Client.Utils
+---@type AtomaLib.Client.Utils
 local utils = require "@atoma_lib.client.cl_utils"
 
----@class atoma_lib.Client.Class.UI.Subtitle
----@field info atoma_lib.Client.Class.UI.SubtitleConfigBuilder
+---@class AtomaLib.Client.Class.UI.Subtitle
+---@field info AtomaLib.Client.Class.UI.SubtitleConfigBuilder
 local Subtitle = {}
 Subtitle.__index = Subtitle
 
 ---instantiation
----@param config atoma_lib.Client.Class.UI.SubtitleConfigBuilder
+---@param config AtomaLib.Client.Class.UI.SubtitleConfigBuilder
 ---@return self
 function Subtitle:new(config)
     local instance = setmetatable({}, self)

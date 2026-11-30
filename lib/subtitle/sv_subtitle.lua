@@ -5,7 +5,7 @@
 ---]]
 
 ---@param playerId integer
----@param data atoma_lib.Lib.Subtitle.Data
+---@param data AtomaLib.Lib.Subtitle.Data
 function lib.showSubtitle(playerId, data)
     TriggerClientEvent("atoma_lib:showSubtitle", playerId, data)
 end

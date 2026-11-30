@@ -1,7 +1,7 @@
 
 local VehicleConfigBuilder = require "@atoma_lib.shared.class.vehicle.sh_vehicleConfigBuilder"
 
----@class atoma_lib.Shared.Class.Vehicle.Skylift.SkyliftConfigBuilder: atoma_lib.Shared.Class.Vehicle.VehicleConfigBuilder
+---@class AtomaLib.Shared.Class.Vehicle.Skylift.SkyliftConfigBuilder: AtomaLib.Shared.Class.Vehicle.VehicleConfigBuilder
 ---@field magnetOffset vector3
 ---@field moveDuration integer
 ---@field hasAttached boolean
@@ -16,7 +16,7 @@ function SkyliftConfigBuilder:new(model, coords, heading)
     assert(coords and type(coords) == "vector3")
     assert(heading and type(heading) == "number")
     local instance = VehicleConfigBuilder:new(model, coords, heading)
-    ---@cast instance atoma_lib.Shared.Class.Vehicle.Skylift.SkyliftConfigBuilder
+    ---@cast instance AtomaLib.Shared.Class.Vehicle.Skylift.SkyliftConfigBuilder
 
     instance.model = model
     instance.modelHash = joaat(model)

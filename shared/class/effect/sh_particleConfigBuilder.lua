@@ -1,11 +1,11 @@
 
----@type atoma_lib.Client.Utils
+---@type AtomaLib.Client.Utils
 local utils = require "@atoma_lib.client.cl_utils"
 
----@type atoma_lib.Shared.Validator
+---@type AtomaLib.Shared.Validator
 local validator = require "@atoma_lib.shared.sh_validator"
 
----@class atoma_lib.Shared.Class.Effect.ParticleConfig
+---@class AtomaLib.Shared.Class.Effect.ParticleConfig
 ---@field uid string
 ---@field handle integer
 ---@field entity? number
@@ -15,13 +15,13 @@ local validator = require "@atoma_lib.shared.sh_validator"
 ---@field scale number
 ---@field rotation vector3
 ---@field customOffset vector3
----@field colour atoma_lib.Shared.RGBA
+---@field colour AtomaLib.Shared.RGBA
 ---@field isLooped boolean
 ---@field isNetworked boolean
 ---@field isDrawing boolean
 ---@field isResolving boolean
 
----@class atoma_lib.Shared.Class.Effect.ParticleConfigBuilder: atoma_lib.Shared.Class.Effect.ParticleConfig
+---@class AtomaLib.Shared.Class.Effect.ParticleConfigBuilder: AtomaLib.Shared.Class.Effect.ParticleConfig
 local ParticleConfigBuilder = {}
 ParticleConfigBuilder.__index = ParticleConfigBuilder
 
@@ -75,7 +75,7 @@ function ParticleConfigBuilder:setRotation(rotation)
 end
 
 ---Color settings RGBA
----@param colour atoma_lib.Shared.RGBA rgba
+---@param colour AtomaLib.Shared.RGBA rgba
 ---@return self
 function ParticleConfigBuilder:setColour(colour)
     if colour == nil then return self end
@@ -121,7 +121,7 @@ function ParticleConfigBuilder:setIsNetworked(isNetworked)
 end
 
 ---Build and return with table without table method
----@return atoma_lib.Shared.Class.Effect.ParticleConfig
+---@return AtomaLib.Shared.Class.Effect.ParticleConfig
 function ParticleConfigBuilder:build()
     local finalOptions = {}
     for k, v in pairs(self) do

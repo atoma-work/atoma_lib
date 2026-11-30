@@ -1,16 +1,16 @@
 
----@type atoma_lib.Client.Utils
+---@type AtomaLib.Client.Utils
 local utils = require "@atoma_lib.client.cl_utils"
 
----@type atoma_lib.Client.Class.Object.Object, atoma_lib.Shared.Class.Object.ObjectConfigBuilder
+---@type AtomaLib.Client.Class.Object.Object, AtomaLib.Shared.Class.Object.ObjectConfigBuilder
 local Object, ObjectConfigBuilder = require "@atoma_lib.client.class.object.cl_object", require "@atoma_lib.shared.class.object.sh_objectConfigBuilder"
 
----@class atoma_lib.Client.Class.Animation.Manager.AnimationSceneManager
----@field info atoma_lib.Client.Class.Animation.Manager.AnimationSceneManagerConfig
+---@class AtomaLib.Client.Class.Animation.Manager.AnimationSceneManager
+---@field info AtomaLib.Client.Class.Animation.Manager.AnimationSceneManagerConfig
 local AnimationSceneManager = {}
 AnimationSceneManager.__index = AnimationSceneManager
 
----@param config atoma_lib.Client.Class.Animation.Manager.AnimationSceneManagerConfig
+---@param config AtomaLib.Client.Class.Animation.Manager.AnimationSceneManagerConfig
 ---@return self
 function AnimationSceneManager:new(config)
     local instance = setmetatable({}, self)
@@ -97,7 +97,7 @@ function AnimationSceneManager:setup()
     return true
 end
 
----@param animKey string|atoma_lib.Shared.Enums.AnimationSceneTypes
+---@param animKey string|AtomaLib.Shared.Enums.AnimationSceneTypes
 ---@param goToObjActor boolean
 ---@param phase? number
 ---@return boolean
@@ -164,12 +164,12 @@ function AnimationSceneManager:clear()
     return true
 end
 
----@return string|atoma_lib.Shared.Enums.AnimationSceneTypes|nil
+---@return string|AtomaLib.Shared.Enums.AnimationSceneTypes|nil
 function AnimationSceneManager:getCurrentAnimKey()
     return self.info.currentAnimKey
 end
 
----@return atoma_lib.Client.Class.Camera.Camera|nil
+---@return AtomaLib.Client.Class.Camera.Camera|nil
 function AnimationSceneManager:getCamera()
     return self.info.camera
 end

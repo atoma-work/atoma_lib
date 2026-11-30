@@ -1,5 +1,5 @@
 
----@class atoma_lib.Shared.Functions
+---@class AtomaLib.Shared.Functions
 local functions = {}
 
 ---Output a random spawn point on the flame from the specified coordinates

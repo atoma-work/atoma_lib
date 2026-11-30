@@ -1,14 +1,14 @@
 
----@type atoma_lib.Client.Utils
+---@type AtomaLib.Client.Utils
 local utils = require "@atoma_lib.client.cl_utils"
 
----@class atoma_lib.Client.Class._Core.TickManager
----@field info atoma_lib.Client.Class._Core.TickManagerConfigBuilder
+---@class AtomaLib.Client.Class._Core.TickManager
+---@field info AtomaLib.Client.Class._Core.TickManagerConfigBuilder
 local TickManager = {}
 TickManager.__index = TickManager
 
 ---instantiation
----@param config atoma_lib.Client.Class._Core.TickManagerConfigBuilder ConfigBuilder
+---@param config AtomaLib.Client.Class._Core.TickManagerConfigBuilder ConfigBuilder
 ---@return self
 function TickManager:new(config)
     local instance = setmetatable({}, self)

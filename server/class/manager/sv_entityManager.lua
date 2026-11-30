@@ -1,18 +1,18 @@
 
----@type atoma_lib.Server.Utils
+---@type AtomaLib.Server.Utils
 local utils = require "@atoma_lib.server.sv_utils"
 
 ---[[
 --- Class with overall management responsibility for generated entities
 ---]]
 
----@class atoma_lib.Server.Class.Manager.EntityManager
----@field info atoma_lib.Server.Class.Manager.EntityManagerConfigBuilder
+---@class AtomaLib.Server.Class.Manager.EntityManager
+---@field info AtomaLib.Server.Class.Manager.EntityManagerConfigBuilder
 local EntityManager = {}
 EntityManager.__index = EntityManager
 
 ---instantiation
----@param config atoma_lib.Server.Class.Manager.EntityManagerConfigBuilder
+---@param config AtomaLib.Server.Class.Manager.EntityManagerConfigBuilder
 ---@return self
 function EntityManager:new(config)
     local instance = setmetatable({}, self)
@@ -22,7 +22,7 @@ end
 
 ---Object management without NetId
 ---@param uid string Unique distinguished name
----@param entityInfo atoma_lib.Server.Class.Manager.EntityManagerConfigBuilder.EntitiesByUniqueId Custom parameter
+---@param entityInfo AtomaLib.Server.Class.Manager.EntityManagerConfigBuilder.EntitiesByUniqueId Custom parameter
 ---@return boolean
 function EntityManager:register(uid, entityInfo)
     local info = self.info
@@ -130,7 +130,7 @@ end
 
 ---Get EntityData based on unique key
 ---@param uid string Unique distinguished name
----@return atoma_lib.Server.Class.Manager.EntityManagerConfigBuilder.EntitiesByUniqueId|nil
+---@return AtomaLib.Server.Class.Manager.EntityManagerConfigBuilder.EntitiesByUniqueId|nil
 function EntityManager:getDataByUniqueId(uid)
     local info = self.info
     local entityData = info.entitiesByUniqueId[uid]
@@ -143,7 +143,7 @@ function EntityManager:getDataByUniqueId(uid)
     return entityData
 end
 
----@return table<string, atoma_lib.Server.Class.Manager.EntityManagerConfigBuilder.EntitiesByUniqueId>
+---@return table<string, AtomaLib.Server.Class.Manager.EntityManagerConfigBuilder.EntitiesByUniqueId>
 function EntityManager:getEntities()
     return self.info.entitiesByUniqueId
 end
@@ -151,7 +151,7 @@ end
 ---Get entity by zone name
 ---@param zoneName string Zone identification name
 ---@param customProperties? table<integer, string>
----@return table<string, atoma_lib.Server.Class.Manager.EntityManager.getEntitiesByZoneName.ResultEntities>|nil
+---@return table<string, AtomaLib.Server.Class.Manager.EntityManager.getEntitiesByZoneName.ResultEntities>|nil
 function EntityManager:getEntitiesByZoneName(zoneName, customProperties)
     local info = self.info
 
@@ -164,7 +164,7 @@ function EntityManager:getEntitiesByZoneName(zoneName, customProperties)
     -- Get tables stored by zone
     local entitiesByZone = info.entitiesByZone[zoneName]
 
-    ---@type table<string, atoma_lib.Server.Class.Manager.EntityManager.getEntitiesByZoneName.ResultEntities>
+    ---@type table<string, AtomaLib.Server.Class.Manager.EntityManager.getEntitiesByZoneName.ResultEntities>
     local resultEntities = {}
     for uid, _ in pairs(entitiesByZone) do
 
@@ -206,7 +206,7 @@ function EntityManager:getEntitiesByZoneName(zoneName, customProperties)
     return (next(resultEntities) ~= nil and resultEntities or nil)
 end
 
----@class atoma_lib.Server.Class.Manager.EntityManager.getEntitiesByZoneName.ResultEntities
+---@class AtomaLib.Server.Class.Manager.EntityManager.getEntitiesByZoneName.ResultEntities
 ---@field netId? integer
 ---@field model string
 ---@field modelHash integer

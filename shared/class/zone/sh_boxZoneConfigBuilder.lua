@@ -1,5 +1,5 @@
 
----@class atoma_lib.Shared.Class.Zone.BoxZoneConfigBuilder
+---@class AtomaLib.Shared.Class.Zone.BoxZoneConfigBuilder
 ---@field coords vector3
 ---@field size? vector3
 ---@field rotation? number
@@ -7,7 +7,7 @@
 ---@field onExit? fun(...)
 ---@field inside? fun(...)
 ---@field debug? boolean
----@field debugColour atoma_lib.Shared.RGBA
+---@field debugColour AtomaLib.Shared.RGBA
 local BoxZoneConfigBuilder = {}
 BoxZoneConfigBuilder.__index = BoxZoneConfigBuilder
 
@@ -43,7 +43,7 @@ function BoxZoneConfigBuilder:setRotation(rotation)
     self.rotation = rotation return self
 end
 
----@param onEnter fun(self: atoma_lib.Shared.Zone.Self)|nil
+---@param onEnter fun(self: AtomaLib.Shared.Zone.Self)|nil
 ---@return self chain method
 function BoxZoneConfigBuilder:setOnEnter(onEnter)
     if onEnter == nil then return self end
@@ -51,7 +51,7 @@ function BoxZoneConfigBuilder:setOnEnter(onEnter)
     self.onEnter = onEnter return self
 end
 
----@param onExit fun(self: atoma_lib.Shared.Zone.Self)|nil
+---@param onExit fun(self: AtomaLib.Shared.Zone.Self)|nil
 ---@return self chain method
 function BoxZoneConfigBuilder:setOnExit(onExit)
     if onExit == nil then return self end
@@ -59,7 +59,7 @@ function BoxZoneConfigBuilder:setOnExit(onExit)
     self.onExit = onExit return self
 end
 
----@param onInside fun(self: atoma_lib.Shared.Zone.Self)|nil
+---@param onInside fun(self: AtomaLib.Shared.Zone.Self)|nil
 ---@return self chain method
 function BoxZoneConfigBuilder:setOnInside(onInside)
     if onInside == nil then return self end
@@ -76,7 +76,7 @@ function BoxZoneConfigBuilder:setDebug(debug)
 end
 
 ---Set Zone color when debug == true (RGBA)
----@param debugColour atoma_lib.Shared.RGBA|nil
+---@param debugColour AtomaLib.Shared.RGBA|nil
 ---@return self chain method
 function BoxZoneConfigBuilder:setDebugColour(debugColour)
     if debugColour == nil then return self end

@@ -1,5 +1,5 @@
 
----@class atoma_lib.Shared.Class.Vehicle.VehicleConfig
+---@class AtomaLib.Shared.Class.Vehicle.VehicleConfig
 ---@field uid? string
 ---@field handle integer
 ---@field netId integer
@@ -11,10 +11,10 @@
 ---@field bodyHealth? number
 ---@field engineHealth? number
 ---@field roomHashKey integer
----@field proofs? atoma_lib.Shared.Class.Entity.EntityProofsConfigBuilder
+---@field proofs? AtomaLib.Shared.Class.Entity.EntityProofsConfigBuilder
 ---@field plate? string
 ---@field fuel? number
----@field mods? atoma_lib.Client.Class.Vehicle.VehicleModsConfigBuilder
+---@field mods? AtomaLib.Client.Class.Vehicle.VehicleModsConfigBuilder
 ---@field spawnedCoords? vector3
 ---@field spawnedHeading? number
 ---@field spawnTimeout integer
@@ -25,7 +25,7 @@
 ---@field isFreezeEntity boolean
 ---@field isResolving boolean
 
----@class atoma_lib.Shared.Class.Vehicle.VehicleConfigBuilder: atoma_lib.Shared.Class.Vehicle.VehicleConfig
+---@class AtomaLib.Shared.Class.Vehicle.VehicleConfigBuilder: AtomaLib.Shared.Class.Vehicle.VehicleConfig
 local VehicleConfigBuilder = {}
 VehicleConfigBuilder.__index = VehicleConfigBuilder
 
@@ -101,7 +101,7 @@ function VehicleConfigBuilder:setRoomKey(roomKey)
     return self
 end
 
----@param proofs atoma_lib.Shared.Class.Entity.EntityProofsConfigBuilder|nil
+---@param proofs AtomaLib.Shared.Class.Entity.EntityProofsConfigBuilder|nil
 ---@return self
 function VehicleConfigBuilder:setProofs(proofs)
     if proofs == nil then return self end

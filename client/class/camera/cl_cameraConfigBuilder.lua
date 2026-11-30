@@ -1,5 +1,5 @@
 
----@class atoma_lib.Client.Class.Camera.CameraConfig
+---@class AtomaLib.Client.Class.Camera.CameraConfig
 ---@field handle? integer
 ---@field name string
 ---@field position vector3
@@ -7,7 +7,7 @@
 ---@field fov number
 ---@field isActive boolean
 
----@class atoma_lib.Client.Class.Camera.CameraConfigBuilder: atoma_lib.Client.Class.Camera.CameraConfig
+---@class AtomaLib.Client.Class.Camera.CameraConfigBuilder: AtomaLib.Client.Class.Camera.CameraConfig
 local CameraConfigBuilder = {}
 CameraConfigBuilder.__index = CameraConfigBuilder
 

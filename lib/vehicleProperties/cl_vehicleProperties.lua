@@ -5,7 +5,7 @@
 ---     old builds still apply.
 ---]]
 
----@class atoma_lib.Lib.VehicleProperties
+---@class AtomaLib.Lib.VehicleProperties
 ---@field model integer
 ---@field plate string
 ---@field plateIndex integer
@@ -106,7 +106,7 @@ local function getTyreSmokeColour(vehicle)
 end
 
 ---@param vehicle integer
----@return atoma_lib.Lib.VehicleProperties|nil
+---@return AtomaLib.Lib.VehicleProperties|nil
 function lib.getVehicleProperties(vehicle)
 
     if DoesEntityExist(vehicle) == false then
@@ -256,7 +256,7 @@ function lib.getVehicleProperties(vehicle)
 end
 
 ---@param vehicle integer
----@param props atoma_lib.Lib.VehicleProperties
+---@param props AtomaLib.Lib.VehicleProperties
 ---@param fixVehicle? boolean
 ---@return boolean
 function lib.setVehicleProperties(vehicle, props, fixVehicle)

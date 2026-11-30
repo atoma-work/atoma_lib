@@ -1,8 +1,8 @@
 
----@type atoma_lib.Shared.Validator
+---@type AtomaLib.Shared.Validator
 local validator = require "@atoma_lib.shared.sh_validator"
 
----@class atoma_lib.Client.Class.UI.HelpTextConfigBuilder
+---@class AtomaLib.Client.Class.UI.HelpTextConfigBuilder
 ---@field args string[]
 ---@field duration number
 ---@field hasDrawing boolean

@@ -1,15 +1,15 @@
 
----@type atoma_lib.Client.Class.UI.MenuConfigBuilder
+---@type AtomaLib.Client.Class.UI.MenuConfigBuilder
 local MenuConfigBuilder = require "@atoma_lib.client.class.ui.cl_menuConfigBuilder"
 
----@class atoma_lib.Client.Class.UI.Menu
----@field info atoma_lib.Client.Class.UI.MenuConfigBuilder
+---@class AtomaLib.Client.Class.UI.Menu
+---@field info AtomaLib.Client.Class.UI.MenuConfigBuilder
 ---@field registered boolean
----@field keybind? atoma_lib.Lib.Keybind
+---@field keybind? AtomaLib.Lib.Keybind
 local Menu = {}
 Menu.__index = Menu
 
----@param config atoma_lib.Client.Class.UI.MenuConfigBuilder
+---@param config AtomaLib.Client.Class.UI.MenuConfigBuilder
 ---@return self
 function Menu:new(config)
     MenuConfigBuilder.build(config)
@@ -42,7 +42,7 @@ function Menu:isOpen()
 end
 
 ---@param itemId string
----@return atoma_lib.Lib.Menu.Value|nil
+---@return AtomaLib.Lib.Menu.Value|nil
 function Menu:getValue(itemId)
     return lib.getMenuValue(self.info.id, itemId)
 end
@@ -55,7 +55,7 @@ function Menu:updateItem(itemId, patch)
 end
 
 ---@param itemId string
----@param value atoma_lib.Lib.Menu.Value
+---@param value AtomaLib.Lib.Menu.Value
 ---@return boolean
 function Menu:setValue(itemId, value)
     return self:updateItem(itemId, { value = value, })

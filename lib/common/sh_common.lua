@@ -57,7 +57,7 @@ end
 ---[[
 ---     print
 ---]]
----@class atoma_lib.Lib.Print
+---@class AtomaLib.Lib.Print
 lib.print = {}
 
 ---@type table<string, integer>
@@ -128,13 +128,13 @@ end
 ---[[
 ---     timer
 ---]]
----@class atoma_lib.Lib.Timer
+---@class AtomaLib.Lib.Timer
 ---@field private startTime integer
 ---@field private duration integer
 ---@field private paused boolean
 ---@field private pausedAt integer
 ---@field private ended boolean
----@field private onEnd? fun(self: atoma_lib.Lib.Timer)
+---@field private onEnd? fun(self: AtomaLib.Lib.Timer)
 local Timer = {}
 Timer.__index = Timer
 
@@ -192,9 +192,9 @@ function Timer:forceEnd(triggerOnEnd)
 end
 
 ---@param time integer ms
----@param onEnd? fun(self: atoma_lib.Lib.Timer)
+---@param onEnd? fun(self: AtomaLib.Lib.Timer)
 ---@param async? boolean true returns at once, otherwise blocks until the timer ends
----@return atoma_lib.Lib.Timer
+---@return AtomaLib.Lib.Timer
 function lib.timer(time, onEnd, async)
 
     assert(type(time) == "number", "time must be a number")
@@ -232,7 +232,7 @@ end
 ---[[
 ---     string
 ---]]
----@class atoma_lib.Lib.String
+---@class AtomaLib.Lib.String
 lib.string = {}
 
 ---@type table<string, string>
@@ -289,7 +289,7 @@ end
 ---[[
 ---     math
 ---]]
----@class atoma_lib.Lib.Math
+---@class AtomaLib.Lib.Math
 lib.math = {}
 
 ---@param value number

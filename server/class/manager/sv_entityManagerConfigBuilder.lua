@@ -1,6 +1,6 @@
 
----@class atoma_lib.Server.Class.Manager.EntityManagerConfigBuilder
----@field entitiesByUniqueId table<string, atoma_lib.Server.Class.Manager.EntityManagerConfigBuilder.EntitiesByUniqueId>
+---@class AtomaLib.Server.Class.Manager.EntityManagerConfigBuilder
+---@field entitiesByUniqueId table<string, AtomaLib.Server.Class.Manager.EntityManagerConfigBuilder.EntitiesByUniqueId>
 ---@field entitiesByZone table<string, table<string, string>>
 local EntityManagerConfigBuilder = {}
 EntityManagerConfigBuilder.__index = EntityManagerConfigBuilder
@@ -24,9 +24,9 @@ function EntityManagerConfigBuilder:build()
 end
 
 
----@class atoma_lib.Server.Class.Manager.EntityManagerConfigBuilder.EntitiesByUniqueId
----@field syncType atoma_lib.Shared.Enums.EntitySyncType Sync type
----@field entityInstance? atoma_lib.Server.Class.Object.Object|atoma_lib.Server.Class.Ped.Ped|atoma_lib.Server.Class.Vehicle.Vehicle Entity instance
+---@class AtomaLib.Server.Class.Manager.EntityManagerConfigBuilder.EntitiesByUniqueId
+---@field syncType AtomaLib.Shared.Enums.EntitySyncType Sync type
+---@field entityInstance? AtomaLib.Server.Class.Object.Object|AtomaLib.Server.Class.Ped.Ped|AtomaLib.Server.Class.Vehicle.Vehicle Entity instance
 ---@field netId? integer NetId
 ---@field creatorId? integer Creator (for network generation)
 ---@field zoneName? string Zone name

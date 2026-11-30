@@ -1,6 +1,6 @@
 
----@class atoma_lib.Client.Class.UI.Scaleform
----@field info atoma_lib.Client.Class.UI.ScaleformConfigBuilder
+---@class AtomaLib.Client.Class.UI.Scaleform
+---@field info AtomaLib.Client.Class.UI.ScaleformConfigBuilder
 local Scaleform = {}
 Scaleform.__index = Scaleform
 

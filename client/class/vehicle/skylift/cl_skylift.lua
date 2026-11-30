@@ -1,12 +1,12 @@
 
----@type atoma_lib.Client.Utils
+---@type AtomaLib.Client.Utils
 local utils = require "@atoma_lib.client.cl_utils"
 
----@type atoma_lib.Client.Class.Vehicle.Vehicle
+---@type AtomaLib.Client.Class.Vehicle.Vehicle
 local Vehicle = require "@atoma_lib.client.class.vehicle.cl_vehicle"
 
----@class atoma_lib.Client.Class.Vehicle.Skylift.Skylift: atoma_lib.Client.Class.Vehicle.Vehicle
----@field info atoma_lib.Shared.Class.Vehicle.Skylift.SkyliftConfigBuilder
+---@class AtomaLib.Client.Class.Vehicle.Skylift.Skylift: AtomaLib.Client.Class.Vehicle.Vehicle
+---@field info AtomaLib.Shared.Class.Vehicle.Skylift.SkyliftConfigBuilder
 local Skylift = {}
 setmetatable(Skylift, { __index = Vehicle })
 Skylift.__index = Skylift
@@ -21,7 +21,7 @@ function Skylift:newFromHandle(entityHandle)
         return nil
     end
 
-    ---@type atoma_lib.Shared.Class.Vehicle.Skylift.SkyliftConfigBuilder
+    ---@type AtomaLib.Shared.Class.Vehicle.Skylift.SkyliftConfigBuilder
     local config = {
         model = "recskylift",
         handle = entityHandle,

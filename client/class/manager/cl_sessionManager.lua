@@ -1,13 +1,13 @@
----@type atoma_lib.Client.Utils
+---@type AtomaLib.Client.Utils
 local utils = require "@atoma_lib.client.cl_utils"
 
----@class atoma_lib.Client.Class.Manager.SessionManager
----@field info atoma_lib.Client.Class.Manager.SessionManagerConfigBuilder
+---@class AtomaLib.Client.Class.Manager.SessionManager
+---@field info AtomaLib.Client.Class.Manager.SessionManagerConfigBuilder
 local SessionManager = {}
 SessionManager.__index = SessionManager
 
 ---instantiation
----@param config atoma_lib.Client.Class.Manager.SessionManagerConfigBuilder
+---@param config AtomaLib.Client.Class.Manager.SessionManagerConfigBuilder
 ---@return self Session
 function SessionManager:new(config)
     local instance = setmetatable({}, self)
@@ -36,7 +36,7 @@ end
 
 ---Client entity registration
 ---@param uid string Unique distinguished name
----@param entityInstance atoma_lib.Client.Class.Object.Object|atoma_lib.Client.Class.Ped.Ped|atoma_lib.Client.Class.Vehicle.Vehicle Entity instance
+---@param entityInstance AtomaLib.Client.Class.Object.Object|AtomaLib.Client.Class.Ped.Ped|AtomaLib.Client.Class.Vehicle.Vehicle Entity instance
 ---@param zoneName? string Register name of zone to which it belongs
 ---@return boolean
 function SessionManager:registerEntity(uid, entityInstance, zoneName)
@@ -157,7 +157,7 @@ function SessionManager:unregisterEntitiesByZoneName(zoneName, needDestroy)
 end
 
 ---Return all registered information
----@return table<string, atoma_lib.Client.Class.Manager.EntityManagerConfigBuilder.EntitiesByUniqueId>|nil
+---@return table<string, AtomaLib.Client.Class.Manager.EntityManagerConfigBuilder.EntitiesByUniqueId>|nil
 function SessionManager:getEntities()
     local info = self.info
 
@@ -172,7 +172,7 @@ end
 
 ---Check if it exists based on the specified UID
 ---@param uId string
----@return atoma_lib.Client.Class.Manager.EntityManagerConfigBuilder.EntitiesByUniqueId|nil
+---@return AtomaLib.Client.Class.Manager.EntityManagerConfigBuilder.EntitiesByUniqueId|nil
 function SessionManager:getEntityByUniqueId(uId)
     local info = self.info
 
@@ -187,7 +187,7 @@ end
 
 ---Get all Entities by zone
 ---@param zoneName string Zone identification name
----@return table<string, atoma_lib.Client.Class.Object.Object|atoma_lib.Client.Class.Ped.Ped|atoma_lib.Client.Class.Vehicle.Vehicle>|nil
+---@return table<string, AtomaLib.Client.Class.Object.Object|AtomaLib.Client.Class.Ped.Ped|AtomaLib.Client.Class.Vehicle.Vehicle>|nil
 function SessionManager:getEntitiesByZone(zoneName)
     local info = self.info
 
@@ -207,7 +207,7 @@ function SessionManager:getEntitiesByZone(zoneName)
 end
 
 ---Zone registration
----@param zoneInstance atoma_lib.Client.Class.Zone.Zone Zone instance
+---@param zoneInstance AtomaLib.Client.Class.Zone.Zone Zone instance
 ---@return boolean
 function SessionManager:registerZone(zoneInstance)
     local info = self.info
@@ -331,7 +331,7 @@ function SessionManager:unregisterZones()
 end
 
 ---Get all zones
----@return table<string, atoma_lib.Client.Class.Zone.Zone>
+---@return table<string, AtomaLib.Client.Class.Zone.Zone>
 function SessionManager:getZones()
     local info = self.info
 
@@ -346,7 +346,7 @@ end
 
 ---Blip registration
 ---@param uid string distinguished name
----@param blip atoma_lib.Client.Class.Blip.Blip
+---@param blip AtomaLib.Client.Class.Blip.Blip
 ---@param group? string
 ---@return boolean
 function SessionManager:registerBlip(uid, blip, group)
@@ -419,7 +419,7 @@ function SessionManager:unregisterBlipsByGroup(group)
 end
 
 ---Get all Blips
----@return table<string, atoma_lib.Client.Class.Blip.Blip>
+---@return table<string, AtomaLib.Client.Class.Blip.Blip>
 function SessionManager:getBlips()
     local info = self.info
 

@@ -1,16 +1,16 @@
 
 
----@class atoma_lib.Client.API
+---@class AtomaLib.Client.API
 local api = {
 
-    ---@class atoma_lib.Client.API.Class
+    ---@class AtomaLib.Client.API.Class
     Class = {
 
-        ---@class atoma_lib.Client.API.Class._Core
-        ---@field HeartBeat atoma_lib.Client.Class._Core.Heartbeat
-        ---@field HeartBeatConfigBuilder atoma_lib.Client.Class._Core.HeartbeatConfigBuilder
-        ---@field TickManager atoma_lib.Client.Class._Core.TickManager
-        ---@field TickManagerConfigBuilder atoma_lib.Client.Class._Core.TickManagerConfigBuilder
+        ---@class AtomaLib.Client.API.Class._Core
+        ---@field HeartBeat AtomaLib.Client.Class._Core.Heartbeat
+        ---@field HeartBeatConfigBuilder AtomaLib.Client.Class._Core.HeartbeatConfigBuilder
+        ---@field TickManager AtomaLib.Client.Class._Core.TickManager
+        ---@field TickManagerConfigBuilder AtomaLib.Client.Class._Core.TickManagerConfigBuilder
         _Core = {
             HeartBeat = require "@atoma_lib.client.class._core.cl_heartBeat",
             HeartBeatConfigBuilder = require "@atoma_lib.client.class._core.cl_heartBeatConfigBuilder",
@@ -18,21 +18,21 @@ local api = {
             TickManagerConfigBuilder = require "@atoma_lib.client.class._core.cl_tickManagerConfigBuilder",
         },
 
-        ---@class atoma_lib.Client.API.Class.Handler
-        ---@field HandlerBuilder atoma_lib.Client.Class.Handler.HandlerBuilder
+        ---@class AtomaLib.Client.API.Class.Handler
+        ---@field HandlerBuilder AtomaLib.Client.Class.Handler.HandlerBuilder
         Handler = {
             HandlerBuilder = require "@atoma_lib.client.class.handler.cl_handlerBuilder",
         },
 
-        ---@class atoma_lib.Client.API.Class.Manager
-        ---@field BlipManager atoma_lib.Client.Class.Manager.BlipManager,
-        ---@field BlipManagerConfigBuilder atoma_lib.Client.Class.Manager.BlipManagerConfigBuilder
-        ---@field EntityManager atoma_lib.Client.Class.Manager.EntityManager
-        ---@field EntityManagerConfigBuilder atoma_lib.Client.Class.Manager.EntityManagerConfigBuilder
-        ---@field SessionManager atoma_lib.Client.Class.Manager.SessionManager
-        ---@field SessionManagerConfigBuilder atoma_lib.Client.Class.Manager.SessionManagerConfigBuilder
-        ---@field ZoneManager atoma_lib.Client.Class.Manager.ZoneManager
-        ---@field ZoneManagerConfigBuilder atoma_lib.Client.Class.Manager.ZoneManagerConfigBuilder
+        ---@class AtomaLib.Client.API.Class.Manager
+        ---@field BlipManager AtomaLib.Client.Class.Manager.BlipManager,
+        ---@field BlipManagerConfigBuilder AtomaLib.Client.Class.Manager.BlipManagerConfigBuilder
+        ---@field EntityManager AtomaLib.Client.Class.Manager.EntityManager
+        ---@field EntityManagerConfigBuilder AtomaLib.Client.Class.Manager.EntityManagerConfigBuilder
+        ---@field SessionManager AtomaLib.Client.Class.Manager.SessionManager
+        ---@field SessionManagerConfigBuilder AtomaLib.Client.Class.Manager.SessionManagerConfigBuilder
+        ---@field ZoneManager AtomaLib.Client.Class.Manager.ZoneManager
+        ---@field ZoneManagerConfigBuilder AtomaLib.Client.Class.Manager.ZoneManagerConfigBuilder
         Manager = {
             BlipManager = require "@atoma_lib.client.class.manager.cl_blipManager",
             BlipManagerConfigBuilder = require "@atoma_lib.client.class.manager.cl_blipManagerConfigBuilder",
@@ -44,59 +44,59 @@ local api = {
             ZoneManagerConfigBuilder = require "@atoma_lib.client.class.manager.cl_zoneManagerConfigBuilder",
         },
 
-        ---@class atoma_lib.Client.API.Class.Animation
-        ---@field AnimationScene atoma_lib.Client.Class.Animation.AnimationScene
-        ---@field AnimationSceneConfigBuilder atoma_lib.Client.Class.Animation.AnimationSceneConfigBuilder
+        ---@class AtomaLib.Client.API.Class.Animation
+        ---@field AnimationScene AtomaLib.Client.Class.Animation.AnimationScene
+        ---@field AnimationSceneConfigBuilder AtomaLib.Client.Class.Animation.AnimationSceneConfigBuilder
         Animation = {
 
             Manager = {
 
-                ---@type atoma_lib.Client.Class.Animation.Manager.AnimationSceneManager
+                ---@type AtomaLib.Client.Class.Animation.Manager.AnimationSceneManager
                 AnimationSceneManager = require "@atoma_lib.client.class.animation.manager.cl_animationSceneManager",
 
-                ---@type atoma_lib.Client.Class.Animation.Manager.AnimationSceneManagerConfigBuilder
+                ---@type AtomaLib.Client.Class.Animation.Manager.AnimationSceneManagerConfigBuilder
                 AnimationSceneManagerConfigBuilder = require "@atoma_lib.client.class.animation.manager.cl_animationSceneManagerConfigBuilder",
             },
 
-            ---@type atoma_lib.Client.Class.Animation.AnimationScene
+            ---@type AtomaLib.Client.Class.Animation.AnimationScene
             AnimationScene = require "@atoma_lib.client.class.animation.cl_animationScene",
 
-            ---@type atoma_lib.Client.Class.Animation.AnimationSceneConfigBuilder
+            ---@type AtomaLib.Client.Class.Animation.AnimationSceneConfigBuilder
             AnimationSceneConfigBuilder = require "@atoma_lib.client.class.animation.cl_animationSceneConfigBuilder",
         },
 
-        ---@class atoma_lib.Client.API.Class.Blip
-        ---@field Blip atoma_lib.Client.Class.Blip.Blip
-        ---@field BlipConfigBuilder atoma_lib.Client.Class.Blip.BlipConfigBuilder
+        ---@class AtomaLib.Client.API.Class.Blip
+        ---@field Blip AtomaLib.Client.Class.Blip.Blip
+        ---@field BlipConfigBuilder AtomaLib.Client.Class.Blip.BlipConfigBuilder
         Blip = {
             Blip = require "@atoma_lib.client.class.blip.cl_blip",
             BlipConfigBuilder = require "@atoma_lib.client.class.blip.cl_blipConfigBuilder",
         },
 
-        ---@class atoma_lib.Client.API.Class.Cutscene
-        ---@field Cutscene atoma_lib.Client.Class.Cutscene.Cutscene
-        ---@field CutsceneConfigBuilder atoma_lib.Client.Class.Cutscene.CutsceneConfigBuilder
+        ---@class AtomaLib.Client.API.Class.Cutscene
+        ---@field Cutscene AtomaLib.Client.Class.Cutscene.Cutscene
+        ---@field CutsceneConfigBuilder AtomaLib.Client.Class.Cutscene.CutsceneConfigBuilder
         Cutscene = {
             Cutscene = require "@atoma_lib.client.class.cutscene.cl_cutscene",
             CutsceneConfigBuilder = require "@atoma_lib.client.class.cutscene.cl_cutsceneConfigBuilder",
         },
 
-        ---@class atoma_lib.Client.API.Class.Effect
-        ---@field Particle atoma_lib.Client.Class.Effect.Particle
-        ---@field Sound atoma_lib.Client.Class.Effect.Sound
+        ---@class AtomaLib.Client.API.Class.Effect
+        ---@field Particle AtomaLib.Client.Class.Effect.Particle
+        ---@field Sound AtomaLib.Client.Class.Effect.Sound
         Effect = {
             Particle = require "@atoma_lib.client.class.effect.cl_particle",
             Sound = require "@atoma_lib.client.class.effect.cl_sound",
         },
 
-        ---@class atoma_lib.Client.API.Class.Marker
-        ---@field Marker atoma_lib.Client.Class.Marker.Marker
-        ---@field MarkerConfigBuilder atoma_lib.Client.Class.Marker.MarkerConfigBuilder
+        ---@class AtomaLib.Client.API.Class.Marker
+        ---@field Marker AtomaLib.Client.Class.Marker.Marker
+        ---@field MarkerConfigBuilder AtomaLib.Client.Class.Marker.MarkerConfigBuilder
         Marker = {
 
-            ---@class atoma_lib.Client.API.Class.Marker.Managers
-            ---@field StaticMarkerManager atoma_lib.Client.Class.Marker.Managers.StaticMarkerManager
-            ---@field DynamicMarkerManager atoma_lib.Client.Class.Marker.Managers.DynamicMarkerManager
+            ---@class AtomaLib.Client.API.Class.Marker.Managers
+            ---@field StaticMarkerManager AtomaLib.Client.Class.Marker.Managers.StaticMarkerManager
+            ---@field DynamicMarkerManager AtomaLib.Client.Class.Marker.Managers.DynamicMarkerManager
             Manager = {
                 StaticMarkerManager = require "@atoma_lib.client.class.marker.managers.cl_staticMarkerManager",
                 DynamicMarkerManager = require "@atoma_lib.client.class.marker.managers.cl_dynamicMarkerManager",
@@ -106,21 +106,21 @@ local api = {
             MarkerConfigBuilder = require "@atoma_lib.client.class.marker.cl_markerConfigBuilder",
         },
 
-        ---@class atoma_lib.Client.API.Class.Object
-        ---@field Object atoma_lib.Client.Class.Object.Object
-        ---@field Door atoma_lib.Client.Class.Object.Door
+        ---@class AtomaLib.Client.API.Class.Object
+        ---@field Object AtomaLib.Client.Class.Object.Object
+        ---@field Door AtomaLib.Client.Class.Object.Door
         Object = {
             Object = require "@atoma_lib.client.class.object.cl_object",
             Door = require "@atoma_lib.client.class.object.cl_door",
         },
 
-        ---@class atoma_lib.Client.API.Class.Ped
-        ---@field Ped atoma_lib.Client.Class.Ped.Ped
+        ---@class AtomaLib.Client.API.Class.Ped
+        ---@field Ped AtomaLib.Client.Class.Ped.Ped
         Ped = {
 
-            ---@class atoma_lib.Client.API.Class.Ped.Manager
-            ---@field PedManager atoma_lib.Client.Class.Ped.Manager.PedManager
-            ---@field PedManagerConfigBuilder atoma_lib.Client.Class.Ped.Manager.PedManagerConfigBuilder
+            ---@class AtomaLib.Client.API.Class.Ped.Manager
+            ---@field PedManager AtomaLib.Client.Class.Ped.Manager.PedManager
+            ---@field PedManagerConfigBuilder AtomaLib.Client.Class.Ped.Manager.PedManagerConfigBuilder
             Manager = {
                 PedManager = require "@atoma_lib.client.class.ped.manager.cl_pedManager",
                 PedManagerConfigBuilder = require "@atoma_lib.client.class.ped.manager.cl_pedManagerConfigBuilder",
@@ -131,34 +131,34 @@ local api = {
             PedGroupControllerBuilder = require "@atoma_lib.client.class.ped.cl_pedGroupControllerConfigBuilder",
         },
 
-        ---@class atoma_lib.Client.API.Class.Target
-        ---@field OxTargetConfigBuilder atoma_lib.Client.Class.Target.OX.OXTargetConfigBuilder
-        ---@field QbTargetConfigBuilder atoma_lib.Client.Class.Target.QB.QBTargetConfigBuilder
+        ---@class AtomaLib.Client.API.Class.Target
+        ---@field OxTargetConfigBuilder AtomaLib.Client.Class.Target.OX.OXTargetConfigBuilder
+        ---@field QbTargetConfigBuilder AtomaLib.Client.Class.Target.QB.QBTargetConfigBuilder
         Target = {
 
-            ---@class atoma_lib.Client.API.Class.Target.Ox
-            ---@field OxTargetConfigBuilder atoma_lib.Client.Class.Target.OX.OXTargetConfigBuilder
+            ---@class AtomaLib.Client.API.Class.Target.Ox
+            ---@field OxTargetConfigBuilder AtomaLib.Client.Class.Target.OX.OXTargetConfigBuilder
             Ox = {
                 OxTargetConfigBuilder = require "@atoma_lib.client.class.target.ox.cl_oxTargetConfigBuilder",
             },
 
-            ---@class atoma_lib.Client.API.Class.Target.Qb
-            ---@field QbTargetConfigBuilder atoma_lib.Client.Class.Target.QB.QBTargetConfigBuilder
+            ---@class AtomaLib.Client.API.Class.Target.Qb
+            ---@field QbTargetConfigBuilder AtomaLib.Client.Class.Target.QB.QBTargetConfigBuilder
             Qb = {
                 QbTargetConfigBuilder = require "@atoma_lib.client.class.target.qb.cl_qbTargetConfigBuilder",
             },
         },
 
-        ---@class atoma_lib.Client.API.Class.UI
-        ---@field HelpText atoma_lib.Client.Class.UI.HelpText
-        ---@field HelpTextConfigBuilder atoma_lib.Client.Class.UI.HelpTextConfigBuilder
-        ---@field Scaleform atoma_lib.Client.Class.UI.Scaleform
-        ---@field ScaleformConfigBuilder atoma_lib.Client.Class.UI.ScaleformConfigBuilder
-        ---@field Subtitle atoma_lib.Client.Class.UI.Subtitle
-        ---@field SubtitleConfigBuilder atoma_lib.Client.Class.UI.SubtitleConfigBuilder
-        ---@field Menu atoma_lib.Client.Class.UI.Menu
-        ---@field MenuConfigBuilder atoma_lib.Client.Class.UI.MenuConfigBuilder
-        ---@field MenuItemConfigBuilder atoma_lib.Client.Class.UI.MenuItemConfigBuilder
+        ---@class AtomaLib.Client.API.Class.UI
+        ---@field HelpText AtomaLib.Client.Class.UI.HelpText
+        ---@field HelpTextConfigBuilder AtomaLib.Client.Class.UI.HelpTextConfigBuilder
+        ---@field Scaleform AtomaLib.Client.Class.UI.Scaleform
+        ---@field ScaleformConfigBuilder AtomaLib.Client.Class.UI.ScaleformConfigBuilder
+        ---@field Subtitle AtomaLib.Client.Class.UI.Subtitle
+        ---@field SubtitleConfigBuilder AtomaLib.Client.Class.UI.SubtitleConfigBuilder
+        ---@field Menu AtomaLib.Client.Class.UI.Menu
+        ---@field MenuConfigBuilder AtomaLib.Client.Class.UI.MenuConfigBuilder
+        ---@field MenuItemConfigBuilder AtomaLib.Client.Class.UI.MenuItemConfigBuilder
         UI = {
 
             Menu = require "@atoma_lib.client.class.ui.cl_menu",
@@ -181,13 +181,13 @@ local api = {
             SubtitleConfigBuilder = require "@atoma_lib.client.class.ui.cl_subtitleConfigBuilder",
         },
 
-        ---@class atoma_lib.Client.API.Class.Vehicle
-        ---@field Vehicle atoma_lib.Client.Class.Vehicle.Vehicle
-        ---@field VhicleConfigBuilder atoma_lib.Shared.Class.Vehicle.VehicleConfigBuilder
+        ---@class AtomaLib.Client.API.Class.Vehicle
+        ---@field Vehicle AtomaLib.Client.Class.Vehicle.Vehicle
+        ---@field VhicleConfigBuilder AtomaLib.Shared.Class.Vehicle.VehicleConfigBuilder
         Vehicle = {
 
-            ---@class atoma_lib.Client.API.Class.Vehicle.Skylift
-            ---@field Skylift atoma_lib.Client.Class.Vehicle.Skylift.Skylift
+            ---@class AtomaLib.Client.API.Class.Vehicle.Skylift
+            ---@field Skylift AtomaLib.Client.Class.Vehicle.Skylift.Skylift
             Skylift = {
                 Skylift = require "@atoma_lib.client.class.vehicle.skylift.cl_skylift",
             },
@@ -196,20 +196,20 @@ local api = {
             VehicleModsConfigBuilder = require "@atoma_lib.client.class.vehicle.cl_vehicleModsConfigBuilder",
         },
 
-        ---@class atoma_lib.Client.API.Class.Zone
-        ---@field Zone atoma_lib.Client.Class.Zone.Zone
+        ---@class AtomaLib.Client.API.Class.Zone
+        ---@field Zone AtomaLib.Client.Class.Zone.Zone
         Zone = {
             Zone = require "@atoma_lib.client.class.zone.cl_zone",
         },
 
-        ---@class atoma_lib.Client.API.Class.Camera
-        ---@field Camera atoma_lib.Client.Class.Camera.Camera
-        ---@field CameraConfigBuilder atoma_lib.Client.Class.Camera.CameraConfigBuilder
+        ---@class AtomaLib.Client.API.Class.Camera
+        ---@field Camera AtomaLib.Client.Class.Camera.Camera
+        ---@field CameraConfigBuilder AtomaLib.Client.Class.Camera.CameraConfigBuilder
         Camera = {
 
-            ---@class atoma_lib.Client.API.Class.Camera.Manager
-            ---@field CameraManager atoma_lib.Client.Class.Camera.CameraManager
-            ---@field CameraManagerConfigBuilder atoma_lib.Client.Class.Camera.CameraManagerConfigBuilder
+            ---@class AtomaLib.Client.API.Class.Camera.Manager
+            ---@field CameraManager AtomaLib.Client.Class.Camera.CameraManager
+            ---@field CameraManagerConfigBuilder AtomaLib.Client.Class.Camera.CameraManagerConfigBuilder
             Manager = {
                 CameraManager = require "@atoma_lib.client.class.camera.cl_cameraManager",
                 CameraManagerConfigBuilder = require "@atoma_lib.client.class.camera.cl_cameraManagerConfigBuilder",
@@ -220,7 +220,7 @@ local api = {
         },
     },
 
-    ---@type atoma_lib.Client.Functions
+    ---@type AtomaLib.Client.Functions
     Function = require "@atoma_lib.client.cl_functions",
 }
 

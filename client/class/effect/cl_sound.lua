@@ -1,13 +1,13 @@
 
----@type atoma_lib.Client.Utils
+---@type AtomaLib.Client.Utils
 local utils = require "@atoma_lib.client.cl_utils"
 
----@class atoma_lib.Client.Class.Effect.Sound
----@field info atoma_lib.Shared.Class.Effect.SoundConfig
+---@class AtomaLib.Client.Class.Effect.Sound
+---@field info AtomaLib.Shared.Class.Effect.SoundConfig
 local Sound = {}
 Sound.__index = Sound
 
----@param config atoma_lib.Shared.Class.Effect.SoundConfig
+---@param config AtomaLib.Shared.Class.Effect.SoundConfig
 ---@return self
 function Sound:new(config)
     local instance = setmetatable({}, self)

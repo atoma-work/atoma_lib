@@ -1,5 +1,5 @@
 
----@class atoma_lib.Shared.Class.Ped.PedConfig
+---@class AtomaLib.Shared.Class.Ped.PedConfig
 ---@field uid? string
 ---@field handle integer
 ---@field netId integer
@@ -14,14 +14,14 @@
 ---@field weapon? string
 ---@field weaponHash? number
 ---@field weaponAmmo? number
----@field weaponComponents? atoma_lib.Shared.Class.Ped.PedConfigBuilder.Weapon.Components[]
+---@field weaponComponents? AtomaLib.Shared.Class.Ped.PedConfigBuilder.Weapon.Components[]
 ---@field defaultRelationshipGroup? number
 ---@field relationshipGroup? number
 ---@field interiorId integer
 ---@field roomHashKey integer
----@field proofs? atoma_lib.Shared.Class.Entity.EntityProofsConfigBuilder
----@field components? atoma_lib.Shared.Class.Ped.PedComponentsConfigBuilder
----@field targetOptions? atoma_lib.Client.Class.Target.OX.OXTargetConfigBuilder|atoma_lib.Client.Class.Target.QB.QBTargetConfigBuilder|nil
+---@field proofs? AtomaLib.Shared.Class.Entity.EntityProofsConfigBuilder
+---@field components? AtomaLib.Shared.Class.Ped.PedComponentsConfigBuilder
+---@field targetOptions? AtomaLib.Client.Class.Target.OX.OXTargetConfigBuilder|AtomaLib.Client.Class.Target.QB.QBTargetConfigBuilder|nil
 ---@field spawnedCoords vector3
 ---@field spawnedHeading number
 ---@field spawnTimeout integer
@@ -34,7 +34,7 @@
 ---@field isInvincible boolean
 ---@field isResolving boolean
 
----@class atoma_lib.Shared.Class.Ped.PedConfigBuilder: atoma_lib.Shared.Class.Ped.PedConfig
+---@class AtomaLib.Shared.Class.Ped.PedConfigBuilder: AtomaLib.Shared.Class.Ped.PedConfig
 local PedConfigBuilder = {}
 PedConfigBuilder.__index = PedConfigBuilder
 
@@ -107,7 +107,7 @@ end
 
 ---@param weaponModel string|nil weapon model
 ---@param weaponAmmo? number Number of weapon ammo
----@param weaponComponents? atoma_lib.Shared.Class.Ped.PedConfigBuilder.Weapon.Components[] Weapon parts
+---@param weaponComponents? AtomaLib.Shared.Class.Ped.PedConfigBuilder.Weapon.Components[] Weapon parts
 ---@return self PedConfigBuilder chain method
 function PedConfigBuilder:setWeapon(weaponModel, weaponAmmo, weaponComponents)
     if weaponModel == nil then return self end
@@ -159,7 +159,7 @@ function PedConfigBuilder:setRoomKey(roomKey)
 end
 
 ---Resistance settings
----@param proofs atoma_lib.Shared.Class.Entity.EntityProofsConfigBuilder|nil
+---@param proofs AtomaLib.Shared.Class.Entity.EntityProofsConfigBuilder|nil
 ---@return self PedConfigBuilder chain method
 function PedConfigBuilder:setProofs(proofs)
     if proofs == nil then return self end
@@ -247,6 +247,6 @@ end
 
 return PedConfigBuilder
 
----@class atoma_lib.Shared.Class.Ped.PedConfigBuilder.Weapon.Components
+---@class AtomaLib.Shared.Class.Ped.PedConfigBuilder.Weapon.Components
 ---@field model string
 ---@field modelHash integer

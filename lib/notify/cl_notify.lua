@@ -8,7 +8,7 @@
 ---@type string
 local notifyResource = "REC_Notify"
 
----@class atoma_lib.Lib.Notify.Data
+---@class AtomaLib.Lib.Notify.Data
 ---@field id? string same id replaces the notification that is still on screen
 ---@field title? string
 ---@field description? string
@@ -48,7 +48,7 @@ function lib.defaultNotify(data)
     return true
 end
 
----@param data atoma_lib.Lib.Notify.Data
+---@param data AtomaLib.Lib.Notify.Data
 ---@return string|nil id
 function lib.notify(data)
 

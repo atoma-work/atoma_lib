@@ -1,15 +1,15 @@
 
----@type atoma_lib.Client.Utils
+---@type AtomaLib.Client.Utils
 local utils = require "@atoma_lib.client.cl_utils"
 
----@type atoma_lib.Client.Class.Object.Object
+---@type AtomaLib.Client.Class.Object.Object
 local Object = require "@atoma_lib.client.class.object.cl_object"
 
----@type atoma_lib.Shared.Class.Object.DoorConfigBuilder
+---@type AtomaLib.Shared.Class.Object.DoorConfigBuilder
 local DoorConfigBuilder = require "@atoma_lib.shared.class.object.sh_doorConfigBuilder"
 
----@class atoma_lib.Client.Class.Object.Door
----@field info atoma_lib.Shared.Class.Object.DoorConfigBuilder
+---@class AtomaLib.Client.Class.Object.Door
+---@field info AtomaLib.Shared.Class.Object.DoorConfigBuilder
 local Door = {}
 setmetatable(Door, { __index = Object })
 Door.__index = Door
@@ -35,7 +35,7 @@ function Door:find(model, coords)
 
     local heading = GetEntityHeading(doorHandle)
 
-    ---@type atoma_lib.Shared.Class.Object.DoorConfigBuilder
+    ---@type AtomaLib.Shared.Class.Object.DoorConfigBuilder
     local config = {
         handle = doorHandle,
         netId = 0,
@@ -51,7 +51,7 @@ function Door:find(model, coords)
     }
 
     local instance = Object:new(config)
-    ---@cast instance atoma_lib.Client.Class.Object.Door
+    ---@cast instance AtomaLib.Client.Class.Object.Door
 
     setmetatable(instance, self)
     instance.info = config

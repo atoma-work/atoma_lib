@@ -1,18 +1,18 @@
 
----@type atoma_lib.Server.Utils
+---@type AtomaLib.Server.Utils
 local utils = require "@atoma_lib.server.sv_utils"
 
 ---[[
 --- A class that is responsible for managing the entry and exit of players who enter the zone.
 ---]]
 
----@class atoma_lib.Server.Class.Manager.ZoneManager
----@field info atoma_lib.Server.Class.Manager.ZoneManagerConfigBuilder
+---@class AtomaLib.Server.Class.Manager.ZoneManager
+---@field info AtomaLib.Server.Class.Manager.ZoneManagerConfigBuilder
 local ZoneManager = {}
 ZoneManager.__index = ZoneManager
 
 ---instantiation
----@param config atoma_lib.Server.Class.Manager.ZoneManagerConfigBuilder
+---@param config AtomaLib.Server.Class.Manager.ZoneManagerConfigBuilder
 ---@return self
 function ZoneManager:new(config)
     local instance = setmetatable({}, self)
@@ -134,7 +134,7 @@ function ZoneManager:onExit(zoneName, src)
 end
 
 ---Get all zones
----@return table<string, atoma_lib.Server.Class.Manager.ZoneManagerConfig.Zones>|nil
+---@return table<string, AtomaLib.Server.Class.Manager.ZoneManagerConfig.Zones>|nil
 function ZoneManager:getZones()
     local info = self.info
     return (info.zones ~= nil and next(info.zones) ~= nil) and info.zones or nil

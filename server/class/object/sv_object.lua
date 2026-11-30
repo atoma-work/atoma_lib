@@ -1,14 +1,14 @@
 
----@type atoma_lib.Server.Utils
+---@type AtomaLib.Server.Utils
 local utils = require "@atoma_lib.server.sv_utils"
 
----@class atoma_lib.Server.Class.Object.Object
----@field info atoma_lib.Shared.Class.Object.ObjectConfigBuilder
+---@class AtomaLib.Server.Class.Object.Object
+---@field info AtomaLib.Shared.Class.Object.ObjectConfigBuilder
 local Object = {}
 Object.__index = Object
 
 ---instantiation
----@param config atoma_lib.Shared.Class.Object.ObjectConfigBuilder
+---@param config AtomaLib.Shared.Class.Object.ObjectConfigBuilder
 ---@return self
 function Object:new(config)
     local instance = setmetatable({}, self)

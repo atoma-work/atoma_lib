@@ -1,12 +1,12 @@
 
----@type atoma_lib.Client.Utils
+---@type AtomaLib.Client.Utils
 local utils = require "@atoma_lib.client.cl_utils"
 
 ---@type
 local clientFunctions = require "@atoma_lib.client.cl_functions"
 
----@class atoma_lib.Client.Class.Effect.Particle
----@field info atoma_lib.Shared.Class.Effect.ParticleConfigBuilder
+---@class AtomaLib.Client.Class.Effect.Particle
+---@field info AtomaLib.Shared.Class.Effect.ParticleConfigBuilder
 ---@field holdsAsset boolean
 local Particle = {}
 Particle.__index = Particle
@@ -16,7 +16,7 @@ Particle.__index = Particle
 local assetRefs = {}
 
 ---instantiation
----@param config atoma_lib.Shared.Class.Effect.ParticleConfigBuilder
+---@param config AtomaLib.Shared.Class.Effect.ParticleConfigBuilder
 ---@return self
 function Particle:new(config)
     local instance = setmetatable({}, self)

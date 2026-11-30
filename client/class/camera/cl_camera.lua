@@ -1,14 +1,14 @@
 
----@type atoma_lib.Client.Utils
+---@type AtomaLib.Client.Utils
 local utils = require "@atoma_lib.client.cl_utils"
 
----@class atoma_lib.Client.Class.Camera.Camera
----@field info atoma_lib.Client.Class.Camera.CameraConfigBuilder
+---@class AtomaLib.Client.Class.Camera.Camera
+---@field info AtomaLib.Client.Class.Camera.CameraConfigBuilder
 local Camera = {}
 Camera.__index = Camera
 
 ---instantiation
----@param config atoma_lib.Client.Class.Camera.CameraConfigBuilder
+---@param config AtomaLib.Client.Class.Camera.CameraConfigBuilder
 ---@return self
 function Camera:new(config)
     local instance = setmetatable({}, self)

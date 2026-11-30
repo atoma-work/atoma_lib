@@ -1,18 +1,18 @@
 
----@type atoma_lib.Server.Utils
+---@type AtomaLib.Server.Utils
 local utils = require "@atoma_lib.server.sv_utils"
 
 ---[[
 --- Class responsible for figuring out who has ownership
 ---]]
 
----@class atoma_lib.Server.Class.Manager.OwnershipManager
----@field info atoma_lib.Server.Class.Manager.OwnershipManagerConfigBuilder
+---@class AtomaLib.Server.Class.Manager.OwnershipManager
+---@field info AtomaLib.Server.Class.Manager.OwnershipManagerConfigBuilder
 local OwnershipManager = {}
 OwnershipManager.__index = OwnershipManager
 
 ---instantiation
----@param config atoma_lib.Server.Class.Manager.OwnershipManagerConfigBuilder
+---@param config AtomaLib.Server.Class.Manager.OwnershipManagerConfigBuilder
 ---@return self
 function OwnershipManager:new(config)
     local instance = setmetatable({}, self)
@@ -22,7 +22,7 @@ end
 
 ---Register as a monitoring target
 ---@param netId number NetId to register
----@param callbacks? atoma_lib.Server.Class.Manager.OwnershipManagerConfigBuilder.Entities.Callbacks Callback registration
+---@param callbacks? AtomaLib.Server.Class.Manager.OwnershipManagerConfigBuilder.Entities.Callbacks Callback registration
 ---@return boolean success or not
 function OwnershipManager:register(netId, callbacks)
     local info = self.info
@@ -432,7 +432,7 @@ end
 
 ---Get management information from NetId
 ---@param netId integer
----@return atoma_lib.Server.Class.Manager.OwnershipManagerConfigBuilder.Entities|nil
+---@return AtomaLib.Server.Class.Manager.OwnershipManagerConfigBuilder.Entities|nil
 function OwnershipManager:getDataByNetId(netId)
     local info = self.info
     local data = info.netIdsData[netId]

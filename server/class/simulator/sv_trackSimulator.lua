@@ -1,16 +1,16 @@
 
----@type atoma_lib.Server.Utils
+---@type AtomaLib.Server.Utils
 local utils = require "@atoma_lib.server.sv_utils"
 
 local validator = require "@atoma_lib.shared.sh_validator"
 
----@class atoma_lib.Server.Class.Simulator.TrackSimulator
----@field info atoma_lib.Server.Class.Simulator.TrackSimulatorConfigBuilder
+---@class AtomaLib.Server.Class.Simulator.TrackSimulator
+---@field info AtomaLib.Server.Class.Simulator.TrackSimulatorConfigBuilder
 local TrackSimulator = {}
 TrackSimulator.__index = TrackSimulator
 
 ---instantiation
----@param config atoma_lib.Server.Class.Simulator.TrackSimulatorConfigBuilder
+---@param config AtomaLib.Server.Class.Simulator.TrackSimulatorConfigBuilder
 ---@return self
 function TrackSimulator:new(config)
     local instance = setmetatable({}, self)

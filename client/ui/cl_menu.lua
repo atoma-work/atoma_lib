@@ -1,34 +1,34 @@
 
----@type atoma_lib.Client.UI.Nui
+---@type AtomaLib.Client.UI.Nui
 local nui = require "@atoma_lib.client.ui.cl_nui"
 
----@type atoma_lib.Client.Class.UI.MenuConfigBuilder
+---@type AtomaLib.Client.Class.UI.MenuConfigBuilder
 local MenuConfigBuilder = require "@atoma_lib.client.class.ui.cl_menuConfigBuilder"
 
----@type atoma_lib.Client.Class.UI.MenuItemConfigBuilder
+---@type AtomaLib.Client.Class.UI.MenuItemConfigBuilder
 local MenuItemConfigBuilder = require "@atoma_lib.client.class.ui.cl_menuItemConfigBuilder"
 
----@type atoma_lib.Client.Utils
+---@type AtomaLib.Client.Utils
 local utils = require "@atoma_lib.client.cl_utils"
 
----@type atoma_lib.Shared.Config
+---@type AtomaLib.Shared.Config
 local shCfg = require "@atoma_lib.shared.sh_config"
 
----@class atoma_lib.Client.UI.Menu.Entry
----@field config atoma_lib.Client.Class.UI.MenuConfigBuilder
+---@class AtomaLib.Client.UI.Menu.Entry
+---@field config AtomaLib.Client.Class.UI.MenuConfigBuilder
 ---@field selected? string
 
----@type table<string, table<string, atoma_lib.Client.UI.Menu.Entry>>
+---@type table<string, table<string, AtomaLib.Client.UI.Menu.Entry>>
 local menus = {}
 
----@type { owner: string, entry: atoma_lib.Client.UI.Menu.Entry, token: integer }|nil
+---@type { owner: string, entry: AtomaLib.Client.UI.Menu.Entry, token: integer }|nil
 local active = nil
----@type atoma_lib.Client.UI.Menu.Entry[]
+---@type AtomaLib.Client.UI.Menu.Entry[]
 local history = {}
 local sequence = 0
 local controlsRunning = false
 
----@param key atoma_lib.Shared.Config.MenuSound
+---@param key AtomaLib.Shared.Config.MenuSound
 local function playSound(key)
     local sound = shCfg.ui.menu.sounds[key]
     if sound == false or sound == nil then return end
@@ -79,13 +79,13 @@ local function invoke(callback, ...)
     end
 end
 
----@param item atoma_lib.Client.Class.UI.MenuItemConfigBuilder
+---@param item AtomaLib.Client.Class.UI.MenuItemConfigBuilder
 ---@return boolean
 local function selectable(item)
     return item.disabled ~= true and item.type ~= "label"
 end
 
----@param entry atoma_lib.Client.UI.Menu.Entry
+---@param entry AtomaLib.Client.UI.Menu.Entry
 local function ensureSelection(entry)
     for _, item in ipairs(entry.config.items) do
         if item.id == entry.selected and selectable(item) == true then return end
@@ -131,7 +131,7 @@ local function close(reason, notify)
 end
 
 ---@param resource string
----@param entry atoma_lib.Client.UI.Menu.Entry
+---@param entry AtomaLib.Client.UI.Menu.Entry
 local function show(resource, entry)
     sequence = sequence + 1
     active = { owner = resource, entry = entry, token = sequence, }
@@ -141,7 +141,7 @@ local function show(resource, entry)
     invoke(entry.config.onOpen)
 end
 
----@param config atoma_lib.Client.Class.UI.MenuConfigBuilder
+---@param config AtomaLib.Client.Class.UI.MenuConfigBuilder
 ---@return boolean
 function lib.registerMenu(config)
     local resource = owner()
@@ -204,7 +204,7 @@ end
 
 ---@param id string
 ---@param itemId string
----@return atoma_lib.Lib.Menu.Value|nil
+---@return AtomaLib.Lib.Menu.Value|nil
 function lib.getMenuValue(id, itemId)
     local resource = owner()
     local entry = menus[resource] ~= nil and menus[resource][id] or nil
@@ -241,9 +241,9 @@ function lib.updateMenuItem(id, itemId, patch)
     return false
 end
 
----@param item atoma_lib.Client.Class.UI.MenuItemConfigBuilder
+---@param item AtomaLib.Client.Class.UI.MenuItemConfigBuilder
 ---@param direction integer
----@return atoma_lib.Lib.Menu.Value|nil
+---@return AtomaLib.Lib.Menu.Value|nil
 local function nextValue(item, direction)
     if item.type == "checkbox" or item.type == "confirm" then
         return item.value == false

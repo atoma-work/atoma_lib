@@ -1,25 +1,25 @@
 
----@type atoma_lib.Shared.Enums
+---@type AtomaLib.Shared.Enums
 local sh_enum = require "@atoma_lib.shared.sh_enums"
 
----@class atoma_lib.Shared.Class.Zone.ZoneConfig
+---@class AtomaLib.Shared.Class.Zone.ZoneConfig
 ---@field name string
 ---@field roomKey string
 ---@field roomHashKey integer
----@field zone atoma_lib.Shared.Zone.Self
----@field zoneType atoma_lib.Shared.Enums.ZoneType
----@field options atoma_lib.Shared.Class.Zone.PolyZoneConfigBuilder|atoma_lib.Shared.Class.Zone.BoxZoneConfigBuilder|atoma_lib.Shared.Class.Zone.SphereZoneConfigBuilder
+---@field zone AtomaLib.Shared.Zone.Self
+---@field zoneType AtomaLib.Shared.Enums.ZoneType
+---@field options AtomaLib.Shared.Class.Zone.PolyZoneConfigBuilder|AtomaLib.Shared.Class.Zone.BoxZoneConfigBuilder|AtomaLib.Shared.Class.Zone.SphereZoneConfigBuilder
 ---@field isCreated boolean
 ---@field isResolving boolean
 
----@class atoma_lib.Shared.Class.Zone.ZoneConfigBuilder: atoma_lib.Shared.Class.Zone.ZoneConfig
+---@class AtomaLib.Shared.Class.Zone.ZoneConfigBuilder: AtomaLib.Shared.Class.Zone.ZoneConfig
 local ZoneConfigBuilder = {}
 ZoneConfigBuilder.__index = ZoneConfigBuilder
 
 ---instantiation
 ---@param zoneName string Distinguished name of the zone
----@param zoneType atoma_lib.Shared.Enums.ZoneType Type of generated zone
----@param options atoma_lib.Shared.Class.Zone.PolyZoneConfigBuilder|atoma_lib.Shared.Class.Zone.BoxZoneConfigBuilder|atoma_lib.Shared.Class.Zone.SphereZoneConfigBuilder Zone ConfigBuilder built into a table
+---@param zoneType AtomaLib.Shared.Enums.ZoneType Type of generated zone
+---@param options AtomaLib.Shared.Class.Zone.PolyZoneConfigBuilder|AtomaLib.Shared.Class.Zone.BoxZoneConfigBuilder|AtomaLib.Shared.Class.Zone.SphereZoneConfigBuilder Zone ConfigBuilder built into a table
 ---@return self
 function ZoneConfigBuilder:new(zoneName, zoneType, options)
     assert(type(zoneName) == "string", "zoneName must be a string")

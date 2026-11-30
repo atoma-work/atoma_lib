@@ -1,8 +1,8 @@
 
----@type atoma_lib.Client.Class._Core.TickManager
+---@type AtomaLib.Client.Class._Core.TickManager
 local TickManager = require "@atoma_lib.client.class._core.cl_tickManager"
 
----@class atoma_lib.Client.Class.Marker.Managers.DynamicMarkerManager
+---@class AtomaLib.Client.Class.Marker.Managers.DynamicMarkerManager
 local DynamicMarkerManager = {}
 DynamicMarkerManager.name = "DynamicMarkerManager"
 DynamicMarkerManager.boundItemsByResource = {}

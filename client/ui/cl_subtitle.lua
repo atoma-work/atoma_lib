@@ -5,34 +5,34 @@
 ---     The NUI owns the timer, Lua only remembers what is up so isSubtitleOpen and a NUI reboot work.
 ---]]
 
----@type atoma_lib.Shared.Config
+---@type AtomaLib.Shared.Config
 local shCfg = require "@atoma_lib.shared.sh_config"
 local subtitleCfg = shCfg.ui.subtitle
 
----@type atoma_lib.Client.Utils
+---@type AtomaLib.Client.Utils
 local utils = require "@atoma_lib.client.cl_utils"
 
----@type atoma_lib.Client.UI.Nui
+---@type AtomaLib.Client.UI.Nui
 local nui = require "@atoma_lib.client.ui.cl_nui"
 
----@type atoma_lib.Client.UI.Text
+---@type AtomaLib.Client.UI.Text
 local text = require "@atoma_lib.client.ui.cl_text"
 
----@class atoma_lib.Lib.Subtitle.Data
+---@class AtomaLib.Lib.Subtitle.Data
 ---@field text string|string[] one string per line, ~y~ ~s~ ~n~ colour codes and "[E]" keycaps are drawn
 ---@field name? string speaker name drawn above the text
 ---@field color? string name colour (defaults to config.ui.subtitle.color)
 ---@field duration? integer ms, nil falls back to config.ui.subtitle.defaultDuration, 0 keeps it until lib.hideSubtitle
 ---@field id? string same id updates the subtitle in place
 
----@class atoma_lib.Lib.Subtitle.Entry
+---@class AtomaLib.Lib.Subtitle.Entry
 ---@field id string
 ---@field text string
 ---@field name string|nil
 ---@field color string
 ---@field duration integer 0 stays until hidden
 
----@type { entry: atoma_lib.Lib.Subtitle.Entry, expiresAt: integer|nil }|nil
+---@type { entry: AtomaLib.Lib.Subtitle.Entry, expiresAt: integer|nil }|nil
 local current = nil
 
 ---[[
@@ -52,8 +52,8 @@ end
 ---[[
 ---     shape the data into what the NUI expects
 ---]]
----@param data atoma_lib.Lib.Subtitle.Data
----@return atoma_lib.Lib.Subtitle.Entry|nil
+---@param data AtomaLib.Lib.Subtitle.Data
+---@return AtomaLib.Lib.Subtitle.Entry|nil
 local function build(data)
 
     assert(type(data) == "table", "data must be a table")
@@ -78,7 +78,7 @@ end
 ---[[
 ---     show a subtitle (replaces the one on screen)
 ---]]
----@param data atoma_lib.Lib.Subtitle.Data
+---@param data AtomaLib.Lib.Subtitle.Data
 ---@return string|nil id
 function lib.showSubtitle(data)
 

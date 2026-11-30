@@ -1,11 +1,11 @@
 
----@class atoma_lib.Server.Class.Manager.ServerManagerConfigBuilder
----@field playerManager? atoma_lib.Server.Class.Manager.PlayerManager
----@field entityManager? atoma_lib.Server.Class.Manager.EntityManager
----@field ownershipManager? atoma_lib.Server.Class.Manager.OwnershipManager
----@field zoneManager? atoma_lib.Server.Class.Manager.ZoneManager
----@field sequenceManager? atoma_lib.Server.Class.Manager.SequenceManager
----@field onInit? fun( self: atoma_lib.Server.Class.Manager.ServerManager, ...): boolean
+---@class AtomaLib.Server.Class.Manager.ServerManagerConfigBuilder
+---@field playerManager? AtomaLib.Server.Class.Manager.PlayerManager
+---@field entityManager? AtomaLib.Server.Class.Manager.EntityManager
+---@field ownershipManager? AtomaLib.Server.Class.Manager.OwnershipManager
+---@field zoneManager? AtomaLib.Server.Class.Manager.ZoneManager
+---@field sequenceManager? AtomaLib.Server.Class.Manager.SequenceManager
+---@field onInit? fun( self: AtomaLib.Server.Class.Manager.ServerManager, ...): boolean
 local ServerManagerConfigBuilder = {}
 ServerManagerConfigBuilder.__index = ServerManagerConfigBuilder
 
@@ -17,7 +17,7 @@ function ServerManagerConfigBuilder:new()
 end
 
 ---Setter chain method
----@param onInit fun(self: atoma_lib.Server.Class.Manager.ServerManager, ...): boolean callback function
+---@param onInit fun(self: AtomaLib.Server.Class.Manager.ServerManager, ...): boolean callback function
 ---@return self chain method
 function ServerManagerConfigBuilder:setOnInit(onInit)
     if onInit == nil then return self end
@@ -27,7 +27,7 @@ function ServerManagerConfigBuilder:setOnInit(onInit)
 end
 
 ---PlayerManager registration
----@param playerManager atoma_lib.Server.Class.Manager.PlayerManager|nil
+---@param playerManager AtomaLib.Server.Class.Manager.PlayerManager|nil
 ---@return self
 function ServerManagerConfigBuilder:setPlayerManager(playerManager)
     if playerManager == nil then return self end
@@ -37,7 +37,7 @@ function ServerManagerConfigBuilder:setPlayerManager(playerManager)
 end
 
 ---Storing EntityManager instance
----@param entityManager atoma_lib.Server.Class.Manager.EntityManager
+---@param entityManager AtomaLib.Server.Class.Manager.EntityManager
 ---@return self
 function ServerManagerConfigBuilder:setEntityManager(entityManager)
     if entityManager == nil then return self end
@@ -46,7 +46,7 @@ function ServerManagerConfigBuilder:setEntityManager(entityManager)
 end
 
 ---Ownership instance storage
----@param ownershipManager atoma_lib.Server.Class.Manager.OwnershipManager|nil
+---@param ownershipManager AtomaLib.Server.Class.Manager.OwnershipManager|nil
 ---@return self
 function ServerManagerConfigBuilder:setOwnershipManager(ownershipManager)
     if ownershipManager == nil then return self end
@@ -55,7 +55,7 @@ function ServerManagerConfigBuilder:setOwnershipManager(ownershipManager)
 end
 
 ---ConfigBuilder for ZoneManager instantiation
----@param zoneManager atoma_lib.Server.Class.Manager.ZoneManager
+---@param zoneManager AtomaLib.Server.Class.Manager.ZoneManager
 function ServerManagerConfigBuilder:setZoneManager(zoneManager)
     if zoneManager == nil then return self end
     self.zoneManager = zoneManager
@@ -63,7 +63,7 @@ function ServerManagerConfigBuilder:setZoneManager(zoneManager)
 end
 
 ---Storing sequence instances
----@param sequenceManager atoma_lib.Server.Class.Manager.SequenceManager
+---@param sequenceManager AtomaLib.Server.Class.Manager.SequenceManager
 ---@return self
 function ServerManagerConfigBuilder:setSequenceManager(sequenceManager)
     if sequenceManager == nil then return self end

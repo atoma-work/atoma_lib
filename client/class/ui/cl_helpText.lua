@@ -1,14 +1,14 @@
 
----@type atoma_lib.Client.Utils
+---@type AtomaLib.Client.Utils
 local utils = require "@atoma_lib.client.cl_utils"
 
----@class atoma_lib.Client.Class.UI.HelpText
----@field info atoma_lib.Client.Class.UI.HelpTextConfigBuilder
+---@class AtomaLib.Client.Class.UI.HelpText
+---@field info AtomaLib.Client.Class.UI.HelpTextConfigBuilder
 local HelpText = {}
 HelpText.__index = HelpText
 
 ---instantiation
----@param config atoma_lib.Client.Class.UI.HelpTextConfigBuilder
+---@param config AtomaLib.Client.Class.UI.HelpTextConfigBuilder
 ---@return self
 function HelpText:new(config)
     local instance = setmetatable({}, self)

@@ -5,36 +5,36 @@
 ---     The NUI owns the timer, Lua only remembers what is up so isHelpTextOpen and a NUI reboot work.
 ---]]
 
----@type atoma_lib.Shared.Config
+---@type AtomaLib.Shared.Config
 local shCfg = require "@atoma_lib.shared.sh_config"
 local helpTextCfg = shCfg.ui.helpText
 
----@type atoma_lib.Shared.Enums
+---@type AtomaLib.Shared.Enums
 local shEnums = require "@atoma_lib.shared.sh_enums"
 
----@type atoma_lib.Client.Utils
+---@type AtomaLib.Client.Utils
 local utils = require "@atoma_lib.client.cl_utils"
 
----@type atoma_lib.Client.UI.Nui
+---@type AtomaLib.Client.UI.Nui
 local nui = require "@atoma_lib.client.ui.cl_nui"
 
----@type atoma_lib.Client.UI.Text
+---@type AtomaLib.Client.UI.Text
 local text = require "@atoma_lib.client.ui.cl_text"
 
----@class atoma_lib.Lib.HelpText.Data
+---@class AtomaLib.Lib.HelpText.Data
 ---@field text string|string[] one string per line, "~INPUT_CONTEXT~" tokens become keycaps, "[E]" too, ~y~ ~s~ ~n~ colour codes are drawn
 ---@field icon? string font awesome class
 ---@field color? string icon and keycap colour (defaults to config.ui.helpText.color)
----@field position? atoma_lib.Shared.Enums.HelpTextPosition
+---@field position? AtomaLib.Shared.Enums.HelpTextPosition
 ---@field duration? integer ms, nil or 0 keeps it until lib.hideHelpText
 ---@field id? string same id updates the help text in place
 
----@class atoma_lib.Lib.HelpText.Entry
+---@class AtomaLib.Lib.HelpText.Entry
 ---@field id string
 ---@field text string
 ---@field icon string|nil
 ---@field color string
----@field position atoma_lib.Shared.Enums.HelpTextPosition
+---@field position AtomaLib.Shared.Enums.HelpTextPosition
 ---@field duration integer 0 stays until hidden
 
 ---@type table<string, true>
@@ -46,7 +46,7 @@ local validPositions = (function ()
     return positions
 end)()
 
----@type { entry: atoma_lib.Lib.HelpText.Entry, expiresAt: integer|nil }|nil
+---@type { entry: AtomaLib.Lib.HelpText.Entry, expiresAt: integer|nil }|nil
 local current = nil
 
 ---[[
@@ -66,8 +66,8 @@ end
 ---[[
 ---     shape the data into what the NUI expects
 ---]]
----@param data atoma_lib.Lib.HelpText.Data
----@return atoma_lib.Lib.HelpText.Entry|nil
+---@param data AtomaLib.Lib.HelpText.Data
+---@return AtomaLib.Lib.HelpText.Entry|nil
 local function build(data)
 
     assert(type(data) == "table", "data must be a table")
@@ -93,7 +93,7 @@ end
 ---[[
 ---     show a help text (replaces the one on screen)
 ---]]
----@param data atoma_lib.Lib.HelpText.Data
+---@param data AtomaLib.Lib.HelpText.Data
 ---@return string|nil id
 function lib.showHelpText(data)
 

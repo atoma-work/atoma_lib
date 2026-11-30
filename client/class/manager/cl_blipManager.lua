@@ -1,14 +1,14 @@
 
----@type atoma_lib.Client.Utils
+---@type AtomaLib.Client.Utils
 local utils = require "@atoma_lib.client.cl_utils"
 
----@class atoma_lib.Client.Class.Manager.BlipManager
----@field info atoma_lib.Client.Class.Manager.BlipManagerConfigBuilder
+---@class AtomaLib.Client.Class.Manager.BlipManager
+---@field info AtomaLib.Client.Class.Manager.BlipManagerConfigBuilder
 local BlipManager = {}
 BlipManager.__index = BlipManager
 
 ---instantiation
----@param config atoma_lib.Client.Class.Manager.BlipManagerConfigBuilder
+---@param config AtomaLib.Client.Class.Manager.BlipManagerConfigBuilder
 ---@return self
 function BlipManager:new(config)
     local instance = setmetatable({}, self)
@@ -18,7 +18,7 @@ end
 
 ---Registration
 ---@param uid string
----@param blip atoma_lib.Client.Class.Blip.Blip
+---@param blip AtomaLib.Client.Class.Blip.Blip
 ---@param group? string
 ---@return boolean
 function BlipManager:register(uid, blip, group)
@@ -115,7 +115,7 @@ function BlipManager:doesExist(uid)
 end
 
 ---Get all Blips
----@return table<string, atoma_lib.Client.Class.Blip.Blip>|nil
+---@return table<string, AtomaLib.Client.Class.Blip.Blip>|nil
 function BlipManager:getBlips()
     local info = self.info
     return next(info.blips) ~= nil and info.blips or nil

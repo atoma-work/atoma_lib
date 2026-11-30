@@ -1,5 +1,5 @@
 
----@class atoma_lib.Client.Class.UI.SubtitleConfigBuilder
+---@class AtomaLib.Client.Class.UI.SubtitleConfigBuilder
 ---@field text string
 ---@field textEntry string
 ---@field duration integer

@@ -268,7 +268,7 @@ local function loadLibModule(module)
     end
 end
 
----@class atoma_lib.Lib
+---@class AtomaLib.Lib
 ---@field name string the resource this lib table belongs to
 ---@field context "client" | "server"
 ---@field library string

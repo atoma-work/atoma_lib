@@ -1,13 +1,13 @@
 
----@type atoma_lib.Client.Utils
+---@type AtomaLib.Client.Utils
 local utils = require "@atoma_lib.client.cl_utils"
 
 
----@type atoma_lib.Shared.Config
+---@type AtomaLib.Shared.Config
 local sh_config = require "@atoma_lib.shared.sh_config"
 
----@class atoma_lib.Client.Class.Handler.HandlerBuilder
----@field session atoma_lib.Client.Class.Manager.SessionManager
+---@class AtomaLib.Client.Class.Handler.HandlerBuilder
+---@field session AtomaLib.Client.Class.Manager.SessionManager
 local HandlerBuilder = {}
 HandlerBuilder.__index = HandlerBuilder
 

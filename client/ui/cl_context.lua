@@ -5,13 +5,13 @@
 ---     callbacks here, the NUI only gets what it draws and answers with an index.
 ---]]
 
----@type atoma_lib.Client.UI.Nui
+---@type AtomaLib.Client.UI.Nui
 local nui = require "@atoma_lib.client.ui.cl_nui"
 
----@type atoma_lib.Client.Utils
+---@type AtomaLib.Client.Utils
 local utils = require "@atoma_lib.client.cl_utils"
 
----@class atoma_lib.Lib.Context.Option
+---@class AtomaLib.Lib.Context.Option
 ---@field title? string
 ---@field description? string
 ---@field icon? string font awesome class, "fa-solid fa-gear" or just "gear"
@@ -30,16 +30,16 @@ local utils = require "@atoma_lib.client.cl_utils"
 ---@field serverEvent? string
 ---@field args? any
 
----@class atoma_lib.Lib.Context.Menu
+---@class AtomaLib.Lib.Context.Menu
 ---@field id string
 ---@field title string
 ---@field menu? string the menu the back button opens
 ---@field canClose? boolean default true
 ---@field onBack? fun()
 ---@field onExit? fun()
----@field options atoma_lib.Lib.Context.Option[] | table<string, atoma_lib.Lib.Context.Option>
+---@field options AtomaLib.Lib.Context.Option[] | table<string, AtomaLib.Lib.Context.Option>
 
----@type table<string, atoma_lib.Lib.Context.Menu>
+---@type table<string, AtomaLib.Lib.Context.Menu>
 local menus = {}
 
 ---@type string|nil
@@ -48,8 +48,8 @@ local openMenu = nil
 ---[[
 ---     A menu can list options as an array or keyed by title
 ---]]
----@param options atoma_lib.Lib.Context.Option[] | table<string, atoma_lib.Lib.Context.Option>
----@return atoma_lib.Lib.Context.Option[]
+---@param options AtomaLib.Lib.Context.Option[] | table<string, AtomaLib.Lib.Context.Option>
+---@return AtomaLib.Lib.Context.Option[]
 local function normalizeOptions(options)
 
     if options[1] ~= nil or next(options) == nil then
@@ -96,7 +96,7 @@ local function normalizeMetadata(metadata)
     return list
 end
 
----@param menu atoma_lib.Lib.Context.Menu
+---@param menu AtomaLib.Lib.Context.Menu
 ---@return table
 local function toNuiMenu(menu)
 
@@ -129,7 +129,7 @@ local function toNuiMenu(menu)
     }
 end
 
----@param context atoma_lib.Lib.Context.Menu | atoma_lib.Lib.Context.Menu[]
+---@param context AtomaLib.Lib.Context.Menu | AtomaLib.Lib.Context.Menu[]
 function lib.registerContext(context)
 
     assert(type(context) == "table", "context must be a table")

@@ -3,7 +3,7 @@
 ---     keybind (client)
 ---]]
 
----@class atoma_lib.Lib.Keybind.Data
+---@class AtomaLib.Lib.Keybind.Data
 ---@field name string
 ---@field description string
 ---@field defaultKey? string
@@ -11,16 +11,16 @@
 ---@field secondaryKey? string
 ---@field secondaryMapper? string
 ---@field disabled? boolean
----@field onPressed? fun(self: atoma_lib.Lib.Keybind)
----@field onReleased? fun(self: atoma_lib.Lib.Keybind)
+---@field onPressed? fun(self: AtomaLib.Lib.Keybind)
+---@field onReleased? fun(self: AtomaLib.Lib.Keybind)
 
----@class atoma_lib.Lib.Keybind: atoma_lib.Lib.Keybind.Data
+---@class AtomaLib.Lib.Keybind: AtomaLib.Lib.Keybind.Data
 ---@field hash integer
 ---@field isPressed boolean
 local Keybind = {}
 Keybind.__index = Keybind
 
----@type table<string, atoma_lib.Lib.Keybind>
+---@type table<string, AtomaLib.Lib.Keybind>
 local keybinds = {}
 
 ---@param toggle boolean
@@ -33,8 +33,8 @@ function Keybind:getCurrentKey()
     return GetControlInstructionalButton(0, self.hash, true):sub(3)
 end
 
----@param data atoma_lib.Lib.Keybind.Data
----@return atoma_lib.Lib.Keybind
+---@param data AtomaLib.Lib.Keybind.Data
+---@return AtomaLib.Lib.Keybind
 function lib.addKeybind(data)
 
     assert(type(data) == "table", "data must be a table")

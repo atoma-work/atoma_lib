@@ -1,6 +1,6 @@
 
----@class atoma_lib.Client.Class.Manager.EntityManagerConfigBuilder
----@field entitiesByUniqueId table<string, atoma_lib.Client.Class.Manager.EntityManagerConfigBuilder.EntitiesByUniqueId>
+---@class AtomaLib.Client.Class.Manager.EntityManagerConfigBuilder
+---@field entitiesByUniqueId table<string, AtomaLib.Client.Class.Manager.EntityManagerConfigBuilder.EntitiesByUniqueId>
 ---@field entitiesByZone table<string, table<string, string>>
 local EntityManagerConfigBuilder = {}
 EntityManagerConfigBuilder.__index = EntityManagerConfigBuilder
@@ -23,8 +23,8 @@ function EntityManagerConfigBuilder:build()
     return finalOptions
 end
 
----@class atoma_lib.Client.Class.Manager.EntityManagerConfigBuilder.EntitiesByUniqueId
----@field entityInstance atoma_lib.Client.Class.Object.Object|atoma_lib.Client.Class.Ped.Ped|atoma_lib.Client.Class.Vehicle.Vehicle Entity instance
+---@class AtomaLib.Client.Class.Manager.EntityManagerConfigBuilder.EntitiesByUniqueId
+---@field entityInstance AtomaLib.Client.Class.Object.Object|AtomaLib.Client.Class.Ped.Ped|AtomaLib.Client.Class.Vehicle.Vehicle Entity instance
 ---@field zoneName? string
 
 return EntityManagerConfigBuilder

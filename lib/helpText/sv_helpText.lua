@@ -5,7 +5,7 @@
 ---]]
 
 ---@param playerId integer
----@param data atoma_lib.Lib.HelpText.Data
+---@param data AtomaLib.Lib.HelpText.Data
 function lib.showHelpText(playerId, data)
     TriggerClientEvent("atoma_lib:showHelpText", playerId, data)
 end

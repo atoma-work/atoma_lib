@@ -1,8 +1,8 @@
 
----@type atoma_lib.Client.Utils
+---@type AtomaLib.Client.Utils
 local utils = require "@atoma_lib.client.cl_utils"
 
----@type atoma_lib.Client.API, atoma_lib.Shared.API
+---@type AtomaLib.Client.API, AtomaLib.Shared.API
 local clApi, shApi = require "@atoma_lib.client.cl_api", require "@atoma_lib.shared.sh_api"
 local animations = shApi.Animations
 
@@ -264,7 +264,7 @@ end)
 ---]]
 ---@param duration? number
 ---@param position? string
----@return atoma_lib.Lib.Progress.Data
+---@return AtomaLib.Lib.Progress.Data
 local function buildProgressData(duration, position)
     return {
         duration    = duration or 5000,
@@ -425,7 +425,7 @@ end)
 ---[[
 ---     Menu builder sample
 ---]]
----@type atoma_lib.Client.Class.UI.Menu|nil, atoma_lib.Client.Class.UI.Menu|nil
+---@type AtomaLib.Client.Class.UI.Menu|nil, AtomaLib.Client.Class.UI.Menu|nil
 local sampleMenu, sampleDetailsMenu = nil, nil
 
 ---@return table<string, string>
@@ -445,7 +445,7 @@ local function createMenuSample()
     local strings = menuSampleStrings()
 
     ---@param id string
-    ---@param value? atoma_lib.Lib.Menu.Value
+    ---@param value? AtomaLib.Lib.Menu.Value
     local function report(id, value)
         local displayValue = tostring(value)
         if type(value) == "boolean" then

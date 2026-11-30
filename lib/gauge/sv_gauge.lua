@@ -5,14 +5,14 @@
 ---]]
 
 ---@param playerId integer
----@param data atoma_lib.Lib.Gauge.Data
+---@param data AtomaLib.Lib.Gauge.Data
 function lib.showGauge(playerId, data)
     TriggerClientEvent("atoma_lib:showGauge", playerId, data)
 end
 
 ---@param playerId integer
 ---@param id string
----@param patch atoma_lib.Lib.Gauge.Patch | number
+---@param patch AtomaLib.Lib.Gauge.Patch | number
 function lib.updateGauge(playerId, id, patch)
     TriggerClientEvent("atoma_lib:updateGauge", playerId, id, patch)
 end

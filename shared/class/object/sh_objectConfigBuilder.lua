@@ -1,5 +1,5 @@
 
----@class atoma_lib.Shared.Class.Object.ObjectConfig
+---@class AtomaLib.Shared.Class.Object.ObjectConfig
 ---@field uid? string
 ---@field handle number
 ---@field netId integer
@@ -15,7 +15,7 @@
 ---@field alpha? number
 ---@field lod? number
 ---@field textureVariation? number
----@field targetOptions? atoma_lib.Client.Class.Target.OX.OXTargetConfigBuilder|atoma_lib.Client.Class.Target.QB.QBTargetConfigBuilder
+---@field targetOptions? AtomaLib.Client.Class.Target.OX.OXTargetConfigBuilder|AtomaLib.Client.Class.Target.QB.QBTargetConfigBuilder
 ---@field spawnedCoords vector3
 ---@field spawnedHeading number
 ---@field spawnedRotation vector3
@@ -28,7 +28,7 @@
 ---@field isDoorFlag boolean
 ---@field isResolving boolean
 
----@class atoma_lib.Shared.Class.Object.ObjectConfigBuilder: atoma_lib.Shared.Class.Object.ObjectConfig
+---@class AtomaLib.Shared.Class.Object.ObjectConfigBuilder: AtomaLib.Shared.Class.Object.ObjectConfig
 local ObjectConfigBuilder = {}
 ObjectConfigBuilder.__index = ObjectConfigBuilder
 
@@ -129,7 +129,7 @@ function ObjectConfigBuilder:setRoomKey(roomKey)
     return self
 end
 
----@param targetOptions atoma_lib.Client.Class.Target.OX.OXTargetConfigBuilder|atoma_lib.Client.Class.Target.QB.QBTargetConfigBuilder|nil
+---@param targetOptions AtomaLib.Client.Class.Target.OX.OXTargetConfigBuilder|AtomaLib.Client.Class.Target.QB.QBTargetConfigBuilder|nil
 ---@return self ObjectConfigBuilder method chain
 function ObjectConfigBuilder:setTargetOptions(targetOptions)
     if targetOptions == nil then return self end

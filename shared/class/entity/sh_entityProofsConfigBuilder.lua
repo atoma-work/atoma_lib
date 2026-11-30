@@ -1,5 +1,5 @@
 
----@class atoma_lib.Shared.Class.Entity.EntityProofsConfig
+---@class AtomaLib.Shared.Class.Entity.EntityProofsConfig
 ---@field bullet boolean
 ---@field fire boolean
 ---@field explosion boolean
@@ -9,7 +9,7 @@
 ---@field headshot boolean
 ---@field water boolean
 
----@class atoma_lib.Shared.Class.Entity.EntityProofsConfigBuilder: atoma_lib.Shared.Class.Entity.EntityProofsConfig
+---@class AtomaLib.Shared.Class.Entity.EntityProofsConfigBuilder: AtomaLib.Shared.Class.Entity.EntityProofsConfig
 local EntityProofsConfigBuilder = {}
 EntityProofsConfigBuilder.__index = EntityProofsConfigBuilder
 

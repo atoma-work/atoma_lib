@@ -1,12 +1,12 @@
 
----@class atoma_lib.Client.Class.Cutscene.CutsceneConfigBuilder
+---@class AtomaLib.Client.Class.Cutscene.CutsceneConfigBuilder
 ---@field name string Cutscene unique name or ID
 ---@field coords vector3
 ---@field finalCoords vector3
 ---@field finalHeading number
 ---@field ped number
 ---@field streamingEntities? table<number, string>
----@field createdStreamingEntities? table<number, atoma_lib.Client.Class.Ped.Ped>
+---@field createdStreamingEntities? table<number, AtomaLib.Client.Class.Ped.Ped>
 ---@field canBeSkipped boolean|nil Skippable? (default: true)
 ---
 ---@field disablePlayerControl boolean

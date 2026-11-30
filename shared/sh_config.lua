@@ -10,7 +10,7 @@
 ---]]
 
 
----@class atoma_lib.Shared.Config.Detected
+---@class AtomaLib.Shared.Config.Detected
 ---@field value any adopted value, "custom" when nothing was found
 ---@field resource string|nil name of the resource that matched, nil when nothing was found
 
@@ -18,7 +18,7 @@
 ---      This function is used to determine the configuration value based on the state of various resources.
 ---]]
 ---@param resourceChecks { resource: string, value: any, installed?: boolean }[] installed = true also takes a resource that is present but not started yet
----@return atoma_lib.Shared.Config.Detected
+---@return AtomaLib.Shared.Config.Detected
 local function detectConfigValue(resourceChecks)
     for _, check in ipairs(resourceChecks) do
         local status, result = pcall(GetResourceState, check.resource)
@@ -31,9 +31,9 @@ local function detectConfigValue(resourceChecks)
     return { value = "custom", resource = nil, }
 end
 
----@alias atoma_lib.Shared.Config.MenuSound "open" | "navigate" | "change" | "select" | "back" | "close"
+---@alias AtomaLib.Shared.Config.MenuSound "open" | "navigate" | "change" | "select" | "back" | "close"
 
----@class atoma_lib.Shared.Config
+---@class AtomaLib.Shared.Config
 local config = {}
 
 ---@type boolean
@@ -43,21 +43,21 @@ config.debugMode = true
 ---     language settings.
 ---     'en' or 'ja' or 'custom'
 ---]]
----@type atoma_lib.Shared.Enums.Languages 
+---@type AtomaLib.Shared.Enums.Languages 
 config.language = "ja"
 
 ---[[
 ---     NUI theme.
 ---     "rec" is the RE:CORD look, "ox" reproduces the classic ox_lib look
 ---]]
----@type atoma_lib.Shared.Enums.Theme
+---@type AtomaLib.Shared.Enums.Theme
 config.theme = "rec"
 
 ---[[
 ---     Per theme options. "ox" reads the same convars ox_lib did, so a server.cfg
 ---     that already sets ox:primaryColor keeps its colour
 ---]]
----@type atoma_lib.Shared.Config.ThemeOptions
+---@type AtomaLib.Shared.Config.ThemeOptions
 config.themeOptions = {
     ox = {
         primaryColor = GetConvar("ox:primaryColor", "blue"),
@@ -78,7 +78,7 @@ config.ui = {
         ---[[
         ---     Default position (each help text can override it with data.position)
         ---]]
-        ---@type atoma_lib.Shared.Enums.HelpTextPosition
+        ---@type AtomaLib.Shared.Enums.HelpTextPosition
         position = "top-left",
         offset = {
             ---@type string
@@ -209,7 +209,7 @@ config.ui = {
         ---[[
         ---     Default position (each gauge can override it with data.position), gauges at the same position stack
         ---]]
-        ---@type atoma_lib.Shared.Enums.HelpTextPosition
+        ---@type AtomaLib.Shared.Enums.HelpTextPosition
         position = "bottom-center",
         offset = {
             ---@type string
@@ -276,7 +276,7 @@ config.ui = {
         ---[[
         ---     Frontend sound for each menu action, false for silence
         ---]]
-        ---@type table<atoma_lib.Shared.Config.MenuSound, { name: string, set: string }|false>
+        ---@type table<AtomaLib.Shared.Config.MenuSound, { name: string, set: string }|false>
         sounds = {
             open     = { name = "SELECT", set = "HUD_FRONTEND_DEFAULT_SOUNDSET", },
             navigate = { name = "NAV_UP_DOWN", set = "HUD_FREEMODE_SOUNDSET", },
@@ -390,7 +390,7 @@ config.detectCategories = categories
 ---      Detect every category again and return the result per category
 ---      The values on config are fixed when this file is loaded, call this later to see resources that started after that
 ---]]
----@return table<string, atoma_lib.Shared.Config.Detected>
+---@return table<string, AtomaLib.Shared.Config.Detected>
 function config.detect()
     local result = {}
     for _, category in ipairs(categories) do
@@ -399,43 +399,43 @@ function config.detect()
     return result
 end
 
----@type atoma_lib.Shared.Enums.Framework
+---@type AtomaLib.Shared.Enums.Framework
 config.framework = detectConfigValue(detectChecks.framework).value
 
----@type atoma_lib.Shared.Enums.Inventory
+---@type AtomaLib.Shared.Enums.Inventory
 config.inventory = detectConfigValue(detectChecks.inventory).value
 
----@type atoma_lib.Shared.Enums.Bank
+---@type AtomaLib.Shared.Enums.Bank
 config.bank = detectConfigValue(detectChecks.bank).value
 
----@type atoma_lib.Shared.Enums.Medicals
+---@type AtomaLib.Shared.Enums.Medicals
 config.medical = detectConfigValue(detectChecks.medical).value
 
----@type atoma_lib.Shared.Enums.Target
+---@type AtomaLib.Shared.Enums.Target
 config.target = detectConfigValue(detectChecks.target).value
 
----@type atoma_lib.Shared.Enums.Doors
+---@type AtomaLib.Shared.Enums.Doors
 config.door = detectConfigValue(detectChecks.door).value
 
----@type atoma_lib.Shared.Enums.Vehiclefuel
+---@type AtomaLib.Shared.Enums.Vehiclefuel
 config.vehiclefuel = detectConfigValue(detectChecks.vehiclefuel).value
 
----@type atoma_lib.Shared.Enums.Vehiclekeys
+---@type AtomaLib.Shared.Enums.Vehiclekeys
 config.vehiclekeys = detectConfigValue(detectChecks.vehiclekeys).value
 
----@type atoma_lib.Shared.Enums.Dispatch
+---@type AtomaLib.Shared.Enums.Dispatch
 config.dispatch = detectConfigValue(detectChecks.dispatch).value
 
----@type atoma_lib.Shared.Enums.Notify
+---@type AtomaLib.Shared.Enums.Notify
 config.notify = detectConfigValue(detectChecks.notify).value
 
----@type atoma_lib.Shared.Enums.Clothing
+---@type AtomaLib.Shared.Enums.Clothing
 config.clothing = detectConfigValue(detectChecks.clothing).value
 
----@type atoma_lib.Shared.Enums.Garage
+---@type AtomaLib.Shared.Enums.Garage
 config.garage = detectConfigValue(detectChecks.garage).value
 
----@type atoma_lib.Shared.Enums.NameTag
+---@type AtomaLib.Shared.Enums.NameTag
 config.nametag = detectConfigValue(detectChecks.nametag).value
 
 
@@ -473,5 +473,5 @@ config.events = {
 
 return config
 
----@class atoma_lib.Shared.Config.ThemeOptions
+---@class AtomaLib.Shared.Config.ThemeOptions
 ---@field ox { primaryColor: string, primaryShade: integer }

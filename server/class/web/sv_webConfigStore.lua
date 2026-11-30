@@ -1,19 +1,19 @@
 
----@type atoma_lib.Server.Utils
+---@type AtomaLib.Server.Utils
 local utils = require "@atoma_lib.server.sv_utils"
 
 ---[[
 ---     Runtime config overrides for the REC_* admin panels
 ---     Only paths declared through WebSettingConfigBuilder can be written
 ---]]
----@class atoma_lib.Server.Class.Web.WebConfigStore
+---@class AtomaLib.Server.Class.Web.WebConfigStore
 ---@field resourceName string
 ---@field config table the resource config table, mutated in place
----@field settings table<string, atoma_lib.Server.Class.Web.Setting> keyed by path
+---@field settings table<string, AtomaLib.Server.Class.Web.Setting> keyed by path
 ---@field defaults table<string, any> as declared, which is what a reset puts back
 ---@field order table<string, integer> declaration order, which is the order the panel renders
 ---@field overrides table<string, any> what the DB currently says
----@field onChange? fun(self: atoma_lib.Server.Class.Web.WebConfigStore, path: string, value: any)
+---@field onChange? fun(self: AtomaLib.Server.Class.Web.WebConfigStore, path: string, value: any)
 ---@field persistent boolean false keeps the overrides in memory only
 ---@field debug boolean
 local WebConfigStore = {}
@@ -101,7 +101,7 @@ end
 ---     config/sv_config.lua calls this on itself, before anything reads the values
 ---]]
 ---@param config table
----@param settings atoma_lib.Server.Class.Web.Setting[]|nil
+---@param settings AtomaLib.Server.Class.Web.Setting[]|nil
 ---@return integer count of seeded settings
 function WebConfigStore.seed(config, settings)
 
@@ -135,8 +135,8 @@ function WebConfigStore.seed(config, settings)
 end
 
 ---instantiation
----@param config atoma_lib.Server.Class.Web.WebConfigStore.Config
----@return atoma_lib.Server.Class.Web.WebConfigStore
+---@param config AtomaLib.Server.Class.Web.WebConfigStore.Config
+---@return AtomaLib.Server.Class.Web.WebConfigStore
 function WebConfigStore:new(config)
     local instance = setmetatable({}, self)
 
@@ -161,7 +161,7 @@ end
 ---[[
 ---     Register the writable paths and seed the config table with their defaults
 ---]]
----@param settings atoma_lib.Server.Class.Web.Setting[]|nil
+---@param settings AtomaLib.Server.Class.Web.Setting[]|nil
 ---@return integer count of usable settings
 function WebConfigStore:setSettings(settings)
 
@@ -217,7 +217,7 @@ end
 ---[[
 ---     Whether a value fits what the setting declared
 ---]]
----@param setting atoma_lib.Server.Class.Web.Setting
+---@param setting AtomaLib.Server.Class.Web.Setting
 ---@param value any
 ---@return boolean, string|nil reason
 function WebConfigStore:validate(setting, value)
@@ -292,7 +292,7 @@ function WebConfigStore:validate(setting, value)
     return false, "unknown value type"
 end
 
----@param setting atoma_lib.Server.Class.Web.Setting
+---@param setting AtomaLib.Server.Class.Web.Setting
 ---@param value string
 ---@return boolean
 function WebConfigStore:isChoice(setting, value)
@@ -483,7 +483,7 @@ end
 ---     With a guard only the settings it accepts are touched, the rest keep their override
 ---]]
 ---@param actor? string
----@param canWrite? atoma_lib.Server.Class.Web.WebConfigStore.Guard
+---@param canWrite? AtomaLib.Server.Class.Web.WebConfigStore.Guard
 ---@return integer count of settings that were overridden
 function WebConfigStore:resetAll(actor, canWrite)
 
@@ -531,7 +531,7 @@ end
 ---[[
 ---     Every declared setting and its effective value, as one portable table
 ---]]
----@return atoma_lib.Server.Class.Web.WebConfigStore.Export
+---@return AtomaLib.Server.Class.Web.WebConfigStore.Export
 function WebConfigStore:export()
 
     ---@type table<string, any>
@@ -541,7 +541,7 @@ function WebConfigStore:export()
         values[path] = copyValue(readPath(self.config, path))
     end
 
-    ---@type atoma_lib.Server.Class.Web.WebConfigStore.Export
+    ---@type AtomaLib.Server.Class.Web.WebConfigStore.Export
     return {
         resource = self.resourceName,
         version = EXPORT_VERSION,
@@ -555,11 +555,11 @@ end
 ---]]
 ---@param payload any
 ---@param actor? string
----@param canWrite? atoma_lib.Server.Class.Web.WebConfigStore.Guard entries it refuses land in failed
----@return atoma_lib.Server.Class.Web.WebConfigStore.ImportResult
+---@param canWrite? AtomaLib.Server.Class.Web.WebConfigStore.Guard entries it refuses land in failed
+---@return AtomaLib.Server.Class.Web.WebConfigStore.ImportResult
 function WebConfigStore:import(payload, actor, canWrite)
 
-    ---@type atoma_lib.Server.Class.Web.WebConfigStore.ImportResult
+    ---@type AtomaLib.Server.Class.Web.WebConfigStore.ImportResult
     local result = { applied = 0, skipped = 0, failed = {}, }
 
     if type(payload) ~= "table" or type(payload.values) ~= "table" then
@@ -691,7 +691,7 @@ end
 ---     Whether the guard accepts at least one declared setting
 ---     The gate for a bulk write (import / reset all), which may touch any of them
 ---]]
----@param canWrite atoma_lib.Server.Class.Web.WebConfigStore.Guard
+---@param canWrite AtomaLib.Server.Class.Web.WebConfigStore.Guard
 ---@return boolean
 function WebConfigStore:hasWritable(canWrite)
 
@@ -707,10 +707,10 @@ end
 ---[[
 ---     Every declared setting with its default and current value, for the panel to render
 ---]]
----@return atoma_lib.Server.Class.Web.WebConfigStore.SchemaEntry[]
+---@return AtomaLib.Server.Class.Web.WebConfigStore.SchemaEntry[]
 function WebConfigStore:getSchema()
 
-    ---@type atoma_lib.Server.Class.Web.WebConfigStore.SchemaEntry[]
+    ---@type AtomaLib.Server.Class.Web.WebConfigStore.SchemaEntry[]
     local schema = {}
 
     for path, setting in pairs(self.settings) do
@@ -752,34 +752,34 @@ end
 
 return WebConfigStore
 
----@class atoma_lib.Server.Class.Web.WebConfigStore.Config
+---@class AtomaLib.Server.Class.Web.WebConfigStore.Config
 ---@field config table the resource config table, mutated in place
----@field settings atoma_lib.Server.Class.Web.Setting[]
+---@field settings AtomaLib.Server.Class.Web.Setting[]
 ---@field resourceName? string
 ---@field persistent? boolean false keeps the overrides in memory only
----@field onChange? fun(self: atoma_lib.Server.Class.Web.WebConfigStore, path: string, value: any)
+---@field onChange? fun(self: AtomaLib.Server.Class.Web.WebConfigStore, path: string, value: any)
 ---@field debug? boolean
 
 ---[[
 ---     Whether the caller may write one setting, the resource answers it with its token
 ---]]
----@alias atoma_lib.Server.Class.Web.WebConfigStore.Guard fun(setting: atoma_lib.Server.Class.Web.Setting): boolean
+---@alias AtomaLib.Server.Class.Web.WebConfigStore.Guard fun(setting: AtomaLib.Server.Class.Web.Setting): boolean
 
----@class atoma_lib.Server.Class.Web.WebConfigStore.Export
+---@class AtomaLib.Server.Class.Web.WebConfigStore.Export
 ---@field resource string
 ---@field version integer
 ---@field values table<string, any>
 
----@class atoma_lib.Server.Class.Web.WebConfigStore.ImportResult
+---@class AtomaLib.Server.Class.Web.WebConfigStore.ImportResult
 ---@field applied integer
 ---@field skipped integer paths this resource does not declare
 ---@field failed { path: string, reason: string, }[]
 
----@class atoma_lib.Server.Class.Web.WebConfigStore.SchemaEntry
+---@class AtomaLib.Server.Class.Web.WebConfigStore.SchemaEntry
 ---@field path string
 ---@field order integer
 ---@field descriptionKey string declaration order, which is the order the panel renders
----@field valueType atoma_lib.Server.Class.Web.WebSettingConfigBuilder.ValueType
+---@field valueType AtomaLib.Server.Class.Web.WebSettingConfigBuilder.ValueType
 ---@field area string
 ---@field labelKey string
 ---@field group string

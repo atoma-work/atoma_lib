@@ -8,7 +8,7 @@
 ---     be read there, and the staff list must not be.
 ---]]
 
----@class atoma_lib.Server.Config
+---@class AtomaLib.Server.Config
 local config = {}
 
 ---@type boolean
@@ -38,7 +38,7 @@ config.webDefaults = {
     ---     them gets the union. There is no deny form: to take something away, stop
     ---     granting it.
     ---]]
-    ---@type atoma_lib.Server.Class.Web.WebConfig.Grant[]
+    ---@type AtomaLib.Server.Class.Web.WebConfig.Grant[]
     grants = {
         { ace = "admin", scopes = { "*", }, },
     },
@@ -71,7 +71,7 @@ config.webDefaults = {
     ---         { convar = "moderatorToken", label = "moderator", scopes = { "read", }, },
     ---     A resource still narrows its own with http.customTokens.
     ---]]
-    ---@type atoma_lib.Server.Config.WebDefaults.Token[]
+    ---@type AtomaLib.Server.Config.WebDefaults.Token[]
     tokens = {
         { convar = "adminToken",   label = "admin",   scopes = { "*", }, },
         { convar = "supportToken", label = "support", scopes = { "read", }, },
@@ -126,7 +126,7 @@ config.staffDefaults = {
 
 return config
 
----@class atoma_lib.Server.Config.WebDefaults.Token
+---@class AtomaLib.Server.Config.WebDefaults.Token
 ---@field convar string convar suffix the token value is read from
 ---@field label string shown in the panel and the change log
 ---@field scopes string[] "economy:read", a bare area, "read"/"write", or "*"

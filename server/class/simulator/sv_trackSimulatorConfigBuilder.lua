@@ -1,20 +1,20 @@
 
 local validator = require "@atoma_lib.shared.sh_validator"
 
----@class atoma_lib.Server.Class.Simulator.TrackSimulatorConfig
+---@class AtomaLib.Server.Class.Simulator.TrackSimulatorConfig
 ---@field trackNodes table<integer, vector3>
 ---@field currentNodeIndex integer
 ---@field timeAtNode number
 ---@field trainHandle? integer
 ---@field carriagesHandles? table<integer, integer>
----@field onStartMonitor? fun(self: atoma_lib.Server.Class.Simulator.TrackSimulator)
----@field onStopMonitor? fun(self: atoma_lib.Server.Class.Simulator.TrackSimulator)
----@field onCurrentTrackNodeIndexChanged? fun(self: atoma_lib.Server.Class.Simulator.TrackSimulator)
+---@field onStartMonitor? fun(self: AtomaLib.Server.Class.Simulator.TrackSimulator)
+---@field onStopMonitor? fun(self: AtomaLib.Server.Class.Simulator.TrackSimulator)
+---@field onCurrentTrackNodeIndexChanged? fun(self: AtomaLib.Server.Class.Simulator.TrackSimulator)
 ---@field waitTime number
 ---@field threadId? integer
 ---@field hasRunningMonitor boolean
 
----@class atoma_lib.Server.Class.Simulator.TrackSimulatorConfigBuilder: atoma_lib.Server.Class.Simulator.TrackSimulatorConfig
+---@class AtomaLib.Server.Class.Simulator.TrackSimulatorConfigBuilder: AtomaLib.Server.Class.Simulator.TrackSimulatorConfig
 local TrainManagerConfigBuilder = {}
 TrainManagerConfigBuilder.__index = TrainManagerConfigBuilder
 
@@ -40,7 +40,7 @@ function TrainManagerConfigBuilder:setWaitTime(waitTime)
     return self
 end
 
----@param onStartMonitor fun(self: atoma_lib.Server.Class.Simulator.TrackSimulator)|nil
+---@param onStartMonitor fun(self: AtomaLib.Server.Class.Simulator.TrackSimulator)|nil
 ---@return self
 function TrainManagerConfigBuilder:setOnStartMonitor(onStartMonitor)
     if onStartMonitor == nil then return self end
@@ -48,7 +48,7 @@ function TrainManagerConfigBuilder:setOnStartMonitor(onStartMonitor)
     return self
 end
 
----@param onStopMonitor fun(self: atoma_lib.Server.Class.Simulator.TrackSimulator)|nil
+---@param onStopMonitor fun(self: AtomaLib.Server.Class.Simulator.TrackSimulator)|nil
 ---@return self
 function TrainManagerConfigBuilder:setOnStopMonitor(onStopMonitor)
     if onStopMonitor == nil then return self end
@@ -56,7 +56,7 @@ function TrainManagerConfigBuilder:setOnStopMonitor(onStopMonitor)
     return self
 end
 
----@param onCurrentTrackNodeIndexChanged fun(self: atoma_lib.Server.Class.Simulator.TrackSimulator)|nil
+---@param onCurrentTrackNodeIndexChanged fun(self: AtomaLib.Server.Class.Simulator.TrackSimulator)|nil
 ---@return self
 function TrainManagerConfigBuilder:setOnCurrentTrackNodeIndexChanged(onCurrentTrackNodeIndexChanged)
     if onCurrentTrackNodeIndexChanged == nil then return self end
@@ -65,7 +65,7 @@ function TrainManagerConfigBuilder:setOnCurrentTrackNodeIndexChanged(onCurrentTr
     return self
 end
 
----@return atoma_lib.Server.Class.Simulator.TrackSimulatorConfig
+---@return AtomaLib.Server.Class.Simulator.TrackSimulatorConfig
 function TrainManagerConfigBuilder:build()
     local finalOptions = {}
     for k, v in pairs(self) do

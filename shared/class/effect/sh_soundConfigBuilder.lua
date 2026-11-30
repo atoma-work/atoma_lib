@@ -1,5 +1,5 @@
 
----@class atoma_lib.Shared.Class.Effect.SoundConfig
+---@class AtomaLib.Shared.Class.Effect.SoundConfig
 ---@field soundType "coord" | "entity" | "frontend"
 ---@field soundId integer
 ---@field name string
@@ -9,7 +9,7 @@
 ---@field entity? integer
 ---@field isNetworked boolean
 
----@class atoma_lib.Shared.Class.Effect.SoundConfigBuilder: atoma_lib.Shared.Class.Effect.SoundConfig
+---@class AtomaLib.Shared.Class.Effect.SoundConfigBuilder: AtomaLib.Shared.Class.Effect.SoundConfig
 local SoundConfigBuilder = {}
 SoundConfigBuilder.__index = SoundConfigBuilder
 
@@ -45,7 +45,7 @@ function SoundConfigBuilder:setIsNetworked(isNetworked)
 end
 
 ---Build and return with table without table method
----@return atoma_lib.Shared.Class.Effect.ParticleConfig
+---@return AtomaLib.Shared.Class.Effect.ParticleConfig
 function SoundConfigBuilder:build()
     local finalOptions = {}
     for k, v in pairs(self) do

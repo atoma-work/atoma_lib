@@ -4,10 +4,10 @@
 ---     Blocks until the player answers, "confirm" or "cancel".
 ---]]
 
----@type atoma_lib.Client.UI.Nui
+---@type AtomaLib.Client.UI.Nui
 local nui = require "@atoma_lib.client.ui.cl_nui"
 
----@class atoma_lib.Lib.Alert.Data
+---@class AtomaLib.Lib.Alert.Data
 ---@field header string
 ---@field content string
 ---@field centered? boolean
@@ -31,7 +31,7 @@ local function resolve(result)
     p:resolve(result)
 end
 
----@param data atoma_lib.Lib.Alert.Data
+---@param data AtomaLib.Lib.Alert.Data
 ---@return "confirm" | "cancel"
 function lib.alertDialog(data)
 

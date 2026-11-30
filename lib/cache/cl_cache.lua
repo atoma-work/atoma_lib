@@ -5,7 +5,7 @@
 ---     100ms. lib.onCache(key, fn) is called with (newValue, oldValue) on each change.
 ---]]
 
----@class atoma_lib.Lib.Cache
+---@class AtomaLib.Lib.Cache
 ---@field resource string
 ---@field game string
 ---@field playerId integer

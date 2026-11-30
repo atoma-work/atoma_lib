@@ -1,18 +1,18 @@
 
----@type atoma_lib.Client.Utils
+---@type AtomaLib.Client.Utils
 local utils = require "@atoma_lib.client.cl_utils"
 
 
----@type atoma_lib.Client.Class.Camera.Camera, atoma_lib.Client.Class.Camera.CameraConfigBuilder
+---@type AtomaLib.Client.Class.Camera.Camera, AtomaLib.Client.Class.Camera.CameraConfigBuilder
 local Camera, CameraConfigBuilder = require "@atoma_lib.client.class.camera.cl_camera", require "@atoma_lib.client.class.camera.cl_cameraConfigBuilder"
 
----@class atoma_lib.Client.Class.Animation.AnimationScene
----@field info atoma_lib.Client.Class.Animation.AnimationSceneConfig
+---@class AtomaLib.Client.Class.Animation.AnimationScene
+---@field info AtomaLib.Client.Class.Animation.AnimationSceneConfig
 local AnimationScene = {}
 AnimationScene.__index = AnimationScene
 
 ---instantiation
----@param config atoma_lib.Client.Class.Animation.AnimationSceneConfigBuilder
+---@param config AtomaLib.Client.Class.Animation.AnimationSceneConfigBuilder
 ---@return self
 function AnimationScene:new(config)
     local instance = setmetatable({}, self)
@@ -51,7 +51,7 @@ end
 ---@param objActor integer
 ---@param propActors table<string, { handle: integer, animName: string, dict?: string, }>
 ---@param goToObjActor boolean
----@param camera? atoma_lib.Client.Class.Camera.Camera
+---@param camera? AtomaLib.Client.Class.Camera.Camera
 ---@param startPhase? number
 ---@return boolean
 function AnimationScene:play(pedActor, objActor, propActors, goToObjActor, camera, startPhase)

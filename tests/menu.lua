@@ -31,11 +31,11 @@ function CreateThread() end
 function exports() end
 lib = {}
 
----@type atoma_lib.Client.Class.UI.MenuItemConfigBuilder
+---@type AtomaLib.Client.Class.UI.MenuItemConfigBuilder
 local Item = require "@atoma_lib.client.class.ui.cl_menuItemConfigBuilder"
----@type atoma_lib.Client.Class.UI.MenuConfigBuilder
+---@type AtomaLib.Client.Class.UI.MenuConfigBuilder
 local Config = require "@atoma_lib.client.class.ui.cl_menuConfigBuilder"
----@type atoma_lib.Client.Class.UI.Menu
+---@type AtomaLib.Client.Class.UI.Menu
 local Menu = require "@atoma_lib.client.class.ui.cl_menu"
 assert(loadfile("client/ui/cl_menu.lua"))()
 

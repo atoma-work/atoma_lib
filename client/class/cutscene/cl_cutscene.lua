@@ -1,20 +1,20 @@
 
----@type atoma_lib.Client.Utils
+---@type AtomaLib.Client.Utils
 local utils = require "@atoma_lib.client.cl_utils"
 
----@type atoma_lib.Server.Class.Ped.Ped
+---@type AtomaLib.Server.Class.Ped.Ped
 local Ped = require "@atoma_lib.client.class.ped.cl_ped"
 
----@type atoma_lib.Shared.Class.Ped.PedConfigBuilder
+---@type AtomaLib.Shared.Class.Ped.PedConfigBuilder
 local PedConfigBuilder = require "@atoma_lib.shared.class.ped.sh_pedConfigBuilder"
 
----@class atoma_lib.Client.Class.Cutscene.Cutscene
----@field info atoma_lib.Client.Class.Cutscene.CutsceneConfigBuilder
+---@class AtomaLib.Client.Class.Cutscene.Cutscene
+---@field info AtomaLib.Client.Class.Cutscene.CutsceneConfigBuilder
 local Cutscene = {}
 Cutscene.__index = Cutscene
 
 ---instantiation
----@param config atoma_lib.Client.Class.Cutscene.CutsceneConfigBuilder
+---@param config AtomaLib.Client.Class.Cutscene.CutsceneConfigBuilder
 ---@return self
 function Cutscene:new(config)
     local instance = setmetatable({}, self)
@@ -212,7 +212,7 @@ function Cutscene:destroy()
 end
 
 ---Object, vehicle model request
----@class atoma_lib.Client.Functions.RequestCutscene
+---@class AtomaLib.Client.Functions.RequestCutscene
 ---@param cutscene string
 ---@param timeout? number
 ---@return boolean Completed?

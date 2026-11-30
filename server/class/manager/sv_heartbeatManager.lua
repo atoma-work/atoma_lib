@@ -1,14 +1,14 @@
 
----@type atoma_lib.Server.Utils
+---@type AtomaLib.Server.Utils
 local utils = require "@atoma_lib.server.sv_utils"
 
----@class atoma_lib.Server.Class.Manager.HeartbeatManager
----@field info atoma_lib.Server.Class.Manager.HeartbeatManagerConfigBuilder
+---@class AtomaLib.Server.Class.Manager.HeartbeatManager
+---@field info AtomaLib.Server.Class.Manager.HeartbeatManagerConfigBuilder
 local HeartbeatManager = {}
 HeartbeatManager.__index = HeartbeatManager
 
 ---instantiation
----@param config atoma_lib.Server.Class.Manager.HeartbeatManagerConfigBuilder
+---@param config AtomaLib.Server.Class.Manager.HeartbeatManagerConfigBuilder
 ---@return self
 function HeartbeatManager:new(config)
     local instance = setmetatable({}, self)
@@ -79,7 +79,7 @@ end
 
 ---Check existence
 ---@param src integer player ID
----@param onPlayerMissingBeat? fun(self: atoma_lib.Server.Class.Manager.HeartbeatManager, playerSrc: integer, beat: integer) Optional processing when determining timeout
+---@param onPlayerMissingBeat? fun(self: AtomaLib.Server.Class.Manager.HeartbeatManager, playerSrc: integer, beat: integer) Optional processing when determining timeout
 ---@return boolean
 function HeartbeatManager:register(src, onPlayerMissingBeat)
     local info = self.info

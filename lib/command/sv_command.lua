@@ -28,7 +28,7 @@ local function allowPrincipals(commandName, restricted)
 end
 
 ---@param commandName string | string[]
----@param properties? atoma_lib.Lib.Command.Properties
+---@param properties? AtomaLib.Lib.Command.Properties
 ---@param cb fun(source: integer, args: table<string | integer, any>, raw: string)
 function lib.addCommand(commandName, properties, cb)
 

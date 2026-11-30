@@ -1,16 +1,16 @@
 
----@class atoma_lib.Server.Class.Player.PlayerConfig
+---@class AtomaLib.Server.Class.Player.PlayerConfig
 ---@field src string
 ---@field handle integer
 ---@field routingBucket integer
 ---@field currentCoords vector3
 ---@field lastCoords vector3
 ---@field joinedAt? number
----@field identifiers atoma_lib.Server.Class.Player.PlayerConfig.Identifiers
+---@field identifiers AtomaLib.Server.Class.Player.PlayerConfig.Identifiers
 ---@field hasInitialized boolean
 ---@field isResolving boolean
 
----@class atoma_lib.Server.Class.Player.PlayerConfigBuilder: atoma_lib.Server.Class.Player.PlayerConfig
+---@class AtomaLib.Server.Class.Player.PlayerConfigBuilder: AtomaLib.Server.Class.Player.PlayerConfig
 local PlayerConfigBuilder = {}
 PlayerConfigBuilder.__index = PlayerConfigBuilder
 
@@ -33,7 +33,7 @@ function PlayerConfigBuilder:new(src)
     return instance
 end
 
----@class atoma_lib.Server.Class.Player.PlayerConfig.Identifiers
+---@class AtomaLib.Server.Class.Player.PlayerConfig.Identifiers
 ---@field ip? string
 ---@field fivem? integer
 ---@field license? integer

@@ -1,17 +1,17 @@
 
----@type atoma_lib.Client.Utils
+---@type AtomaLib.Client.Utils
 local utils = require "@atoma_lib.client.cl_utils"
 
----@type atoma_lib.Client.Functions
+---@type AtomaLib.Client.Functions
 local clientFunctions = require "@atoma_lib.client.cl_functions"
 
----@class atoma_lib.Client.Class.Object.Object
----@field info atoma_lib.Shared.Class.Object.ObjectConfigBuilder
+---@class AtomaLib.Client.Class.Object.Object
+---@field info AtomaLib.Shared.Class.Object.ObjectConfigBuilder
 local Object = {}
 Object.__index = Object
 
 ---Instanasization
----@param config atoma_lib.Shared.Class.Object.ObjectConfigBuilder
+---@param config AtomaLib.Shared.Class.Object.ObjectConfigBuilder
 ---@return self
 function Object:new(config)
     local instance = setmetatable({}, self)
@@ -76,7 +76,7 @@ function Object:newByFind(targetModel, targetCoords, targetRadius, isMission)
 
     local heading = GetEntityHeading(closestEntity)
 
-    ---@type atoma_lib.Shared.Class.Object.ObjectConfigBuilder
+    ---@type AtomaLib.Shared.Class.Object.ObjectConfigBuilder
     local config = {
         handle = closestEntity,
         netId = (function ()
@@ -284,7 +284,7 @@ function Object:respawn()
 end
 
 ---Object replacement
----@param config atoma_lib.Shared.Class.Object.ObjectConfigBuilder
+---@param config AtomaLib.Shared.Class.Object.ObjectConfigBuilder
 ---@return self|nil
 function Object:replace(config)
     local info = self.info
@@ -343,7 +343,7 @@ function Object:replace(config)
 end
 
 ---Grant interaction
----@param options? atoma_lib.Client.Class.Target.OX.OXTargetConfigBuilder|atoma_lib.Client.Class.Target.QB.QBTargetConfigBuilder If you want to overwrite existing targetOptions
+---@param options? AtomaLib.Client.Class.Target.OX.OXTargetConfigBuilder|AtomaLib.Client.Class.Target.QB.QBTargetConfigBuilder If you want to overwrite existing targetOptions
 ---@return boolean
 function Object:addTarget(options)
     local info = self.info

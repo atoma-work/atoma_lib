@@ -1,5 +1,5 @@
 
----@type atoma_lib.Client.Utils
+---@type AtomaLib.Client.Utils
 local utils = require "@atoma_lib.client.cl_utils"
 
 ---[[
@@ -7,13 +7,13 @@ local utils = require "@atoma_lib.client.cl_utils"
 ---]]
 
 
----@class atoma_lib.Client.Class.Manager.EntityManager
----@field info atoma_lib.Client.Class.Manager.EntityManagerConfigBuilder
+---@class AtomaLib.Client.Class.Manager.EntityManager
+---@field info AtomaLib.Client.Class.Manager.EntityManagerConfigBuilder
 local EntityManager = {}
 EntityManager.__index = EntityManager
 
 ---instantiation
----@param config atoma_lib.Client.Class.Manager.EntityManagerConfigBuilder
+---@param config AtomaLib.Client.Class.Manager.EntityManagerConfigBuilder
 ---@return self
 function EntityManager:new(config)
     local instance = setmetatable({}, self)
@@ -23,7 +23,7 @@ end
 
 ---Registration
 ---@param uid string Unique distinguished name
----@param entityInstance atoma_lib.Client.Class.Object.Object|atoma_lib.Client.Class.Ped.Ped|atoma_lib.Client.Class.Vehicle.Vehicle
+---@param entityInstance AtomaLib.Client.Class.Object.Object|AtomaLib.Client.Class.Ped.Ped|AtomaLib.Client.Class.Vehicle.Vehicle
 ---@param zoneName? string
 ---@return boolean
 function EntityManager:register(uid, entityInstance, zoneName)
@@ -141,7 +141,7 @@ end
 
 ---Get EntityData based on unique key
 ---@param uid string Unique distinguished name
----@return atoma_lib.Client.Class.Manager.EntityManagerConfigBuilder.EntitiesByUniqueId|nil
+---@return AtomaLib.Client.Class.Manager.EntityManagerConfigBuilder.EntitiesByUniqueId|nil
 function EntityManager:getEntityByUniqueId(uid)
     local info = self.info
     local entityData = info.entitiesByUniqueId[uid]
@@ -155,7 +155,7 @@ function EntityManager:getEntityByUniqueId(uid)
 end
 
 ---Return all registered information
----@return table<string, atoma_lib.Client.Class.Manager.EntityManagerConfigBuilder.EntitiesByUniqueId>|nil
+---@return table<string, AtomaLib.Client.Class.Manager.EntityManagerConfigBuilder.EntitiesByUniqueId>|nil
 function EntityManager:getEntities()
     local info = self.info
 
@@ -170,7 +170,7 @@ end
 
 ---In the zone based on the unique key
 ---@param zoneName string Unique distinguished name
----@return table<string, atoma_lib.Client.Class.Object.Object|atoma_lib.Client.Class.Ped.Ped|atoma_lib.Client.Class.Vehicle.Vehicle>|nil
+---@return table<string, AtomaLib.Client.Class.Object.Object|AtomaLib.Client.Class.Ped.Ped|AtomaLib.Client.Class.Vehicle.Vehicle>|nil
 function EntityManager:getEntitiesByZoneName(zoneName)
     local info = self.info
 
@@ -180,7 +180,7 @@ function EntityManager:getEntitiesByZoneName(zoneName)
         return nil
     end
 
-    ---@type table<string, atoma_lib.Client.Class.Object.Object|atoma_lib.Client.Class.Ped.Ped|atoma_lib.Client.Class.Vehicle.Vehicle>
+    ---@type table<string, AtomaLib.Client.Class.Object.Object|AtomaLib.Client.Class.Ped.Ped|AtomaLib.Client.Class.Vehicle.Vehicle>
     local entitiesInZone = {}
     for uid, _ in pairs(info.entitiesByZone[zoneName]) do
 

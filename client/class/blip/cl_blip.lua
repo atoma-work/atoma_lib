@@ -1,14 +1,14 @@
 
----@type atoma_lib.Client.Utils
+---@type AtomaLib.Client.Utils
 local utils = require "@atoma_lib.client.cl_utils"
 
----@class atoma_lib.Client.Class.Blip.Blip
----@field info atoma_lib.Client.Class.Blip.BlipConfigBuilder
+---@class AtomaLib.Client.Class.Blip.Blip
+---@field info AtomaLib.Client.Class.Blip.BlipConfigBuilder
 local Blip = {}
 Blip.__index = Blip
 
 ---instantiation
----@param config atoma_lib.Client.Class.Blip.BlipConfigBuilder
+---@param config AtomaLib.Client.Class.Blip.BlipConfigBuilder
 ---@return self
 function Blip:new(config)
     local instance = setmetatable({}, self)

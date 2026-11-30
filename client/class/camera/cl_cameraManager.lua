@@ -1,9 +1,9 @@
 
----@type atoma_lib.Client.Utils
+---@type AtomaLib.Client.Utils
 local utils = require "@atoma_lib.client.cl_utils"
 
----@class atoma_lib.Client.Class.Camera.CameraManager
----@field info atoma_lib.Client.Class.Camera.CameraManagerConfigBuilder
+---@class AtomaLib.Client.Class.Camera.CameraManager
+---@field info AtomaLib.Client.Class.Camera.CameraManagerConfigBuilder
 local CameraManager = {}
 CameraManager.__index = CameraManager
 
@@ -247,7 +247,7 @@ function CameraManager:getCurrentCameraIndex()
 end
 
 ---@param cameraIndex integer
----@return atoma_lib.Client.Class.Camera.CameraManagerConfig.Camera|nil
+---@return AtomaLib.Client.Class.Camera.CameraManagerConfig.Camera|nil
 function CameraManager:getCameraByIndex(cameraIndex)
     local info = self.info
 
@@ -268,7 +268,7 @@ function CameraManager:getCameraByIndex(cameraIndex)
 end
 
 ---Get current camera object
----@return atoma_lib.Client.Class.Camera.CameraManagerConfig.Camera|nil
+---@return AtomaLib.Client.Class.Camera.CameraManagerConfig.Camera|nil
 function CameraManager:getCurrentCamera()
     local info = self.info
 

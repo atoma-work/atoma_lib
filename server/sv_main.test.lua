@@ -1,8 +1,8 @@
 
----@type atoma_lib.Server.Config
+---@type AtomaLib.Server.Config
 local svCfg = require "@atoma_lib.server.sv_config"
 
----@type atoma_lib.Server.Utils
+---@type AtomaLib.Server.Utils
 local utils = require "@atoma_lib.server.sv_utils"
 
 -- only enabled in debug mode
@@ -21,10 +21,10 @@ end
 ---     /rl-sv-ui [playerId]  (everything at once)
 ---]]
 
----@type atoma_lib.Lib.Command.Param
+---@type AtomaLib.Lib.Command.Param
 local playerParam = { name = "playerId", help = "target player (me / server id, defaults to yourself)", type = "playerId", optional = true, }
 
----@type atoma_lib.Lib.Command.Param
+---@type AtomaLib.Lib.Command.Param
 local durationParam = { name = "duration", help = "display time in ms (omit for the default, 0 keeps it until cleared)", type = "number", optional = true, }
 
 ---@type string[]

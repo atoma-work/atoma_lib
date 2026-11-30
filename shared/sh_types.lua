@@ -1,7 +1,7 @@
 
----@class atoma_lib.Shared.Types
+---@class AtomaLib.Shared.Types
 
----@class atoma_lib.Shared.Types.WorldCoords
+---@class AtomaLib.Shared.Types.WorldCoords
 ---@field x number
 ---@field y number
 ---@field z number

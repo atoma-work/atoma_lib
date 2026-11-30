@@ -1,20 +1,20 @@
 
----@alias atoma_lib.Lib.Menu.ItemType "button" | "checkbox" | "slider" | "range" | "confirm" | "submenu" | "label"
----@alias atoma_lib.Lib.Menu.Value string | number | boolean
+---@alias AtomaLib.Lib.Menu.ItemType "button" | "checkbox" | "slider" | "range" | "confirm" | "submenu" | "label"
+---@alias AtomaLib.Lib.Menu.Value string | number | boolean
 
----@class atoma_lib.Lib.Menu.Choice
+---@class AtomaLib.Lib.Menu.Choice
 ---@field label string
----@field value atoma_lib.Lib.Menu.Value
+---@field value AtomaLib.Lib.Menu.Value
 ---@field description? string
 
----@class atoma_lib.Client.Class.UI.MenuItemConfigBuilder
+---@class AtomaLib.Client.Class.UI.MenuItemConfigBuilder
 ---@field id string
 ---@field label string
----@field type atoma_lib.Lib.Menu.ItemType
+---@field type AtomaLib.Lib.Menu.ItemType
 ---@field description? string
 ---@field icon? string
----@field value? atoma_lib.Lib.Menu.Value
----@field values? atoma_lib.Lib.Menu.Choice[]
+---@field value? AtomaLib.Lib.Menu.Value
+---@field values? AtomaLib.Lib.Menu.Choice[]
 ---@field min? number
 ---@field max? number
 ---@field step? number
@@ -22,14 +22,14 @@
 ---@field disabled? boolean
 ---@field closeOnSelect? boolean
 ---@field args? any
----@field onSelect? fun(value: atoma_lib.Lib.Menu.Value|nil, args: any, id: string)
----@field onChange? fun(value: atoma_lib.Lib.Menu.Value, oldValue: atoma_lib.Lib.Menu.Value, args: any, id: string)
+---@field onSelect? fun(value: AtomaLib.Lib.Menu.Value|nil, args: any, id: string)
+---@field onChange? fun(value: AtomaLib.Lib.Menu.Value, oldValue: AtomaLib.Lib.Menu.Value, args: any, id: string)
 local MenuItemConfigBuilder = {}
 MenuItemConfigBuilder.__index = MenuItemConfigBuilder
 
 ---@param id string
 ---@param label string
----@param itemType? atoma_lib.Lib.Menu.ItemType
+---@param itemType? AtomaLib.Lib.Menu.ItemType
 ---@return self
 function MenuItemConfigBuilder:new(id, label, itemType)
     assert(type(id) == "string" and id ~= "", "item.id must be a non-empty string")
@@ -40,7 +40,7 @@ function MenuItemConfigBuilder:new(id, label, itemType)
     return instance
 end
 
----@param value? atoma_lib.Lib.Menu.ItemType
+---@param value? AtomaLib.Lib.Menu.ItemType
 ---@return self
 function MenuItemConfigBuilder:setType(value)
     if value == nil then return self end
@@ -76,7 +76,7 @@ function MenuItemConfigBuilder:setIcon(value)
     return self
 end
 
----@param value? atoma_lib.Lib.Menu.Value
+---@param value? AtomaLib.Lib.Menu.Value
 ---@return self
 function MenuItemConfigBuilder:setValue(value)
     if value == nil then return self end
@@ -85,7 +85,7 @@ function MenuItemConfigBuilder:setValue(value)
     return self
 end
 
----@param value? atoma_lib.Lib.Menu.Choice[]
+---@param value? AtomaLib.Lib.Menu.Choice[]
 ---@return self
 function MenuItemConfigBuilder:setValues(value)
     if value == nil then return self end
@@ -130,7 +130,7 @@ function MenuItemConfigBuilder:setArgs(value)
     return self
 end
 
----@param value? fun(value: atoma_lib.Lib.Menu.Value|nil, args: any, id: string)
+---@param value? fun(value: AtomaLib.Lib.Menu.Value|nil, args: any, id: string)
 ---@return self
 function MenuItemConfigBuilder:setOnSelect(value)
     if value == nil then return self end
@@ -139,7 +139,7 @@ function MenuItemConfigBuilder:setOnSelect(value)
     return self
 end
 
----@param value? fun(value: atoma_lib.Lib.Menu.Value, oldValue: atoma_lib.Lib.Menu.Value, args: any, id: string)
+---@param value? fun(value: AtomaLib.Lib.Menu.Value, oldValue: AtomaLib.Lib.Menu.Value, args: any, id: string)
 ---@return self
 function MenuItemConfigBuilder:setOnChange(value)
     if value == nil then return self end
@@ -164,7 +164,7 @@ end
 ---[[
 ---     Validate and copy before crossing the resource boundary
 ---]]
----@return atoma_lib.Client.Class.UI.MenuItemConfigBuilder
+---@return AtomaLib.Client.Class.UI.MenuItemConfigBuilder
 function MenuItemConfigBuilder:build()
     local result = MenuItemConfigBuilder:new(self.id, self.label, self.type)
     result:setDescription(self.description):setIcon(self.icon):setValue(self.value)

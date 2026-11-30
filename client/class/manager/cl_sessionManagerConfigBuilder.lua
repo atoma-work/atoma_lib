@@ -1,9 +1,9 @@
 
----@class atoma_lib.Client.Class.Manager.SessionManagerConfigBuilder
----@field onInit? fun(self: atoma_lib.Client.Class.Manager.SessionManager): boolean
----@field entityManager? atoma_lib.Client.Class.Manager.EntityManager
----@field zoneManager? atoma_lib.Client.Class.Manager.ZoneManager
----@field blipManager? atoma_lib.Client.Class.Manager.BlipManager
+---@class AtomaLib.Client.Class.Manager.SessionManagerConfigBuilder
+---@field onInit? fun(self: AtomaLib.Client.Class.Manager.SessionManager): boolean
+---@field entityManager? AtomaLib.Client.Class.Manager.EntityManager
+---@field zoneManager? AtomaLib.Client.Class.Manager.ZoneManager
+---@field blipManager? AtomaLib.Client.Class.Manager.BlipManager
 ---@field isBusy boolean
 local SessionConfigBuilder = {}
 SessionConfigBuilder.__index = SessionConfigBuilder
@@ -17,7 +17,7 @@ function SessionConfigBuilder:new()
 end
 
 ---Setter chain method
----@param onInit fun(self: atoma_lib.Client.Class.Manager.SessionManager): boolean callback function
+---@param onInit fun(self: AtomaLib.Client.Class.Manager.SessionManager): boolean callback function
 ---@return self chain method
 function SessionConfigBuilder:setOnInit(onInit)
     if onInit == nil then return self end
@@ -27,7 +27,7 @@ function SessionConfigBuilder:setOnInit(onInit)
 end
 
 ---EntityManager instance
----@param entityManager atoma_lib.Client.Class.Manager.EntityManager
+---@param entityManager AtomaLib.Client.Class.Manager.EntityManager
 ---@return self
 function SessionConfigBuilder:setEntityManager(entityManager)
     if entityManager == nil then return self end
@@ -36,7 +36,7 @@ function SessionConfigBuilder:setEntityManager(entityManager)
 end
 
 ---ZoneManager instance
----@param zoneManager atoma_lib.Client.Class.Manager.ZoneManager
+---@param zoneManager AtomaLib.Client.Class.Manager.ZoneManager
 function SessionConfigBuilder:setZoneManager(zoneManager)
     if zoneManager == nil then return self end
     self.zoneManager = zoneManager
@@ -44,7 +44,7 @@ function SessionConfigBuilder:setZoneManager(zoneManager)
 end
 
 ---Instance of BlipManager
----@param blipManager atoma_lib.Client.Class.Manager.BlipManager
+---@param blipManager AtomaLib.Client.Class.Manager.BlipManager
 function SessionConfigBuilder:setBlipManager(blipManager)
     if blipManager == nil then return self end
     self.blipManager = blipManager

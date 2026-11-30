@@ -1,17 +1,17 @@
 
----@type atoma_lib.Server.Utils
+---@type AtomaLib.Server.Utils
 local utils = require "@atoma_lib.server.sv_utils"
 
 local Vehicle = require "@atoma_lib.server.class.vehicle.sv_vehicle"
 
----@class atoma_lib.Server.Class.Vehicle.Skylift.Skylift: atoma_lib.Server.Class.Vehicle.Vehicle
----@field info atoma_lib.Shared.Class.Vehicle.Skylift.SkyliftConfigBuilder
+---@class AtomaLib.Server.Class.Vehicle.Skylift.Skylift: AtomaLib.Server.Class.Vehicle.Vehicle
+---@field info AtomaLib.Shared.Class.Vehicle.Skylift.SkyliftConfigBuilder
 local Skylift = {}
 setmetatable(Skylift, { __index = Vehicle })
 Skylift.__index = Skylift
 
 ---instantiation
----@param config atoma_lib.Shared.Class.Vehicle.Skylift.SkyliftConfigBuilder
+---@param config AtomaLib.Shared.Class.Vehicle.Skylift.SkyliftConfigBuilder
 ---@return self
 function Skylift:new(config)
     local instance = Vehicle:new(config)

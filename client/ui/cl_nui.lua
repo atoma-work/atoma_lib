@@ -5,13 +5,13 @@
 ---     locales/web/<language>.json strings once the page is ready.
 ---]]
 
----@type atoma_lib.Shared.Config
+---@type AtomaLib.Shared.Config
 local shCfg = require "@atoma_lib.shared.sh_config"
 
----@type atoma_lib.Client.Utils
+---@type AtomaLib.Client.Utils
 local utils = require "@atoma_lib.client.cl_utils"
 
----@class atoma_lib.Client.UI.Nui
+---@class AtomaLib.Client.UI.Nui
 local nui = {}
 
 ---@type table<string, boolean>
@@ -99,7 +99,7 @@ end
 ---     Theme
 ---     web/ picks the skin by name, the options are the per theme knobs from sh_config
 ---]]
----@return atoma_lib.Client.UI.Nui.Theme
+---@return AtomaLib.Client.UI.Nui.Theme
 function lib.getTheme()
     return {
         name = shCfg.theme,
@@ -186,6 +186,6 @@ exports("setClipboard", lib.setClipboard)
 
 return nui
 
----@class atoma_lib.Client.UI.Nui.Theme
----@field name atoma_lib.Shared.Enums.Theme
+---@class AtomaLib.Client.UI.Nui.Theme
+---@field name AtomaLib.Shared.Enums.Theme
 ---@field options table|nil

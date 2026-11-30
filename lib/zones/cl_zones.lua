@@ -9,32 +9,32 @@
 ---     with a bounding radius before running the real containment test.
 ---]]
 
----@class atoma_lib.Lib.Zone.Options
+---@class AtomaLib.Lib.Zone.Options
 ---@field coords? vector3 sphere / box center
 ---@field radius? number sphere
 ---@field size? vector3 box, full width / length / height
 ---@field rotation? number | vector3 box, heading in degrees or a full rotation
 ---@field points? vector3[] poly
 ---@field thickness? number poly, height around the points
----@field onEnter? fun(self: atoma_lib.Lib.Zone)
----@field onExit? fun(self: atoma_lib.Lib.Zone)
----@field inside? fun(self: atoma_lib.Lib.Zone)
+---@field onEnter? fun(self: AtomaLib.Lib.Zone)
+---@field onExit? fun(self: AtomaLib.Lib.Zone)
+---@field inside? fun(self: AtomaLib.Lib.Zone)
 ---@field debug? boolean
 ---@field debugColour? { r: integer, g: integer, b: integer, a?: integer }
 
----@class atoma_lib.Lib.Zone: atoma_lib.Lib.Zone.Options
+---@class AtomaLib.Lib.Zone: AtomaLib.Lib.Zone.Options
 ---@field id integer
 ---@field type "sphere" | "box" | "poly"
 ---@field bounds? number outer radius used to reject the zone before contains()
 ---@field insideZone boolean
----@field remove fun(self: atoma_lib.Lib.Zone)
----@field contains fun(self: atoma_lib.Lib.Zone, coords: vector3): boolean
----@field setDebug fun(self: atoma_lib.Lib.Zone, toggle: boolean, colour?: { r: integer, g: integer, b: integer, a?: integer })
+---@field remove fun(self: AtomaLib.Lib.Zone)
+---@field contains fun(self: AtomaLib.Lib.Zone, coords: vector3): boolean
+---@field setDebug fun(self: AtomaLib.Lib.Zone, toggle: boolean, colour?: { r: integer, g: integer, b: integer, a?: integer })
 
----@class atoma_lib.Lib.Zones
+---@class AtomaLib.Lib.Zones
 local zones = {}
 
----@type table<integer, atoma_lib.Lib.Zone>
+---@type table<integer, AtomaLib.Lib.Zone>
 local registry = {}
 
 ---@type integer
@@ -142,14 +142,14 @@ end
 ---[[
 ---     Zone methods
 ---]]
----@param self atoma_lib.Lib.Zone
+---@param self AtomaLib.Lib.Zone
 ---@param coords vector3
 ---@return boolean
 local function sphereContains(self, coords)
     return #(coords - self.coords) <= self.radius
 end
 
----@param self atoma_lib.Lib.Zone
+---@param self AtomaLib.Lib.Zone
 ---@param coords vector3
 ---@return boolean
 local function boxContains(self, coords)
@@ -162,7 +162,7 @@ local function boxContains(self, coords)
         and math.abs(localCoords.z) <= half.z
 end
 
----@param self atoma_lib.Lib.Zone
+---@param self AtomaLib.Lib.Zone
 ---@param coords vector3
 ---@return boolean
 local function polyContains(self, coords)
@@ -174,7 +174,7 @@ local function polyContains(self, coords)
     return pointInPolygon(self.points, coords.x, coords.y)
 end
 
----@param self atoma_lib.Lib.Zone
+---@param self AtomaLib.Lib.Zone
 local function remove(self)
 
     registry[self.id] = nil
@@ -198,7 +198,7 @@ local function remove(self)
     end
 end
 
----@param self atoma_lib.Lib.Zone
+---@param self AtomaLib.Lib.Zone
 ---@param toggle boolean
 ---@param colour? { r: integer, g: integer, b: integer, a?: integer }
 local function setDebug(self, toggle, colour)
@@ -224,7 +224,7 @@ end
 ---[[
 ---     Debug drawing
 ---]]
----@param self atoma_lib.Lib.Zone
+---@param self AtomaLib.Lib.Zone
 local function drawSphere(self)
 
     local c = self.debugColour or defaultColour
@@ -259,7 +259,7 @@ local function drawFace(a, b, c, d, colour)
     DrawPoly(d.x, d.y, d.z, c.x, c.y, c.z, a.x, a.y, a.z, colour.r, colour.g, colour.b, alpha)
 end
 
----@param self atoma_lib.Lib.Zone
+---@param self AtomaLib.Lib.Zone
 local function drawBox(self)
 
     local c = self.debugColour or defaultColour
@@ -285,7 +285,7 @@ local function drawBox(self)
     drawFace(corners[5], corners[6], corners[7], corners[8], c)
 end
 
----@param self atoma_lib.Lib.Zone
+---@param self AtomaLib.Lib.Zone
 local function drawPoly(self)
 
     local c = self.debugColour or defaultColour
@@ -402,10 +402,10 @@ local function ensureCheck()
 end
 
 ---@param zoneType "sphere" | "box" | "poly"
----@param options atoma_lib.Lib.Zone.Options
----@param contains fun(self: atoma_lib.Lib.Zone, coords: vector3): boolean
----@param draw fun(self: atoma_lib.Lib.Zone)
----@return atoma_lib.Lib.Zone
+---@param options AtomaLib.Lib.Zone.Options
+---@param contains fun(self: AtomaLib.Lib.Zone, coords: vector3): boolean
+---@param draw fun(self: AtomaLib.Lib.Zone)
+---@return AtomaLib.Lib.Zone
 local function register(zoneType, options, contains, draw)
 
     nextId += 1
@@ -438,8 +438,8 @@ end
 ---[[
 ---     Builders
 ---]]
----@param options atoma_lib.Lib.Zone.Options
----@return atoma_lib.Lib.Zone
+---@param options AtomaLib.Lib.Zone.Options
+---@return AtomaLib.Lib.Zone
 function zones.sphere(options)
 
     assert(type(options) == "table", "options must be a table")
@@ -453,8 +453,8 @@ function zones.sphere(options)
     return register("sphere", options, sphereContains, drawSphere)
 end
 
----@param options atoma_lib.Lib.Zone.Options
----@return atoma_lib.Lib.Zone
+---@param options AtomaLib.Lib.Zone.Options
+---@return AtomaLib.Lib.Zone
 function zones.box(options)
 
     assert(type(options) == "table", "options must be a table")
@@ -467,8 +467,8 @@ function zones.box(options)
     return register("box", options, boxContains, drawBox)
 end
 
----@param options atoma_lib.Lib.Zone.Options
----@return atoma_lib.Lib.Zone
+---@param options AtomaLib.Lib.Zone.Options
+---@return AtomaLib.Lib.Zone
 function zones.poly(options)
 
     assert(type(options) == "table", "options must be a table")
@@ -503,12 +503,12 @@ function zones.poly(options)
     return register("poly", options, polyContains, drawPoly)
 end
 
----@return table<integer, atoma_lib.Lib.Zone>
+---@return table<integer, AtomaLib.Lib.Zone>
 function zones.getAllZones()
     return registry
 end
 
----@return table<integer, atoma_lib.Lib.Zone>
+---@return table<integer, AtomaLib.Lib.Zone>
 function zones.getCurrentZones()
 
     local current = {}

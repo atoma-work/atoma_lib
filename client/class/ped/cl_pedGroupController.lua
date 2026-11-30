@@ -1,5 +1,5 @@
 
----@class atoma_lib.Client.Class.Ped.PedGroupController
+---@class AtomaLib.Client.Class.Ped.PedGroupController
 local PedGroupController = {}
 PedGroupController.__index = PedGroupController
 

@@ -1,22 +1,22 @@
 
----@type atoma_lib.Client.Utils
+---@type AtomaLib.Client.Utils
 local utils = require "@atoma_lib.client.cl_utils"
 
----@type atoma_lib.Shared.Validator
+---@type AtomaLib.Shared.Validator
 local validator = require "@atoma_lib.shared.sh_validator"
 
----@type atoma_lib.Shared.Enums
+---@type AtomaLib.Shared.Enums
 local enums = require "@atoma_lib.shared.sh_enums"
 
 local zoneType = enums.ZoneType
 
----@class atoma_lib.Client.Class.Zone.Zone
----@field info atoma_lib.Shared.Class.Zone.ZoneConfigBuilder
+---@class AtomaLib.Client.Class.Zone.Zone
+---@field info AtomaLib.Shared.Class.Zone.ZoneConfigBuilder
 local Zone = {}
 Zone.__index = Zone
 
 ---instantiation
----@param config atoma_lib.Shared.Class.Zone.ZoneConfigBuilder
+---@param config AtomaLib.Shared.Class.Zone.ZoneConfigBuilder
 ---@return self
 function Zone:new(config)
     assert(config ~= nil and type(config) == "table")

@@ -7,13 +7,13 @@
 ---     Built once in config/sv_config.lua, staffConfig:build() hands back one of these:
 ---         config.staff = staffConfig:build({ citizenIds = { "ABCDEFGH", }, })
 ---]]
----@class atoma_lib.Server.Class.Staff.Staff
----@field info atoma_lib.Server.Class.Staff.StaffConfig.Result
+---@class AtomaLib.Server.Class.Staff.Staff
+---@field info AtomaLib.Server.Class.Staff.StaffConfig.Result
 local Staff = {}
 Staff.__index = Staff
 
 ---instantiation
----@param staffConfig atoma_lib.Server.Class.Staff.StaffConfig.Result
+---@param staffConfig AtomaLib.Server.Class.Staff.StaffConfig.Result
 ---@return self
 function Staff:new(staffConfig)
     assert(type(staffConfig) == "table", "staffConfig must be a staffConfig:build() result")

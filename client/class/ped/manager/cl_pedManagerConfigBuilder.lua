@@ -1,6 +1,6 @@
 
----@class atoma_lib.Client.Class.Ped.Manager.PedManagerConfigBuilder
----@field peds table<number, atoma_lib.Client.Class.Ped.Ped>
+---@class AtomaLib.Client.Class.Ped.Manager.PedManagerConfigBuilder
+---@field peds table<number, AtomaLib.Client.Class.Ped.Ped>
 local PedManagerConfigBuilder = {}
 PedManagerConfigBuilder.__index = PedManagerConfigBuilder
 

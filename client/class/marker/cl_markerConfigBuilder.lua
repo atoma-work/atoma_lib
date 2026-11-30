@@ -1,12 +1,12 @@
 
----@class atoma_lib.Client.Class.Marker.MarkerConfigBuilder
+---@class AtomaLib.Client.Class.Marker.MarkerConfigBuilder
 ---@field marker number Marker ID
 ---@field coords vector3 coordinates
----@field dir atoma_lib.Shared.3DCoords direction
----@field rotation atoma_lib.Shared.3DCoords rotation
----@field scale atoma_lib.Shared.3DCoords scale
+---@field dir AtomaLib.Shared.3DCoords direction
+---@field rotation AtomaLib.Shared.3DCoords rotation
+---@field scale AtomaLib.Shared.3DCoords scale
 ---@field height? number height
----@field rgba atoma_lib.Shared.RGBA RGBA color
+---@field rgba AtomaLib.Shared.RGBA RGBA color
 ---@field bobUpAndDown boolean Shake up and down
 ---@field faceCamera boolean Camera tracking
 ---@field rotationOrder number 2 is standard
@@ -51,7 +51,7 @@ function MarkerConfigBuilder:setCoords(coords)
 end
 
 ---Set direction.
----@param dir atoma_lib.Shared.3DCoords|nil
+---@param dir AtomaLib.Shared.3DCoords|nil
 ---@return self chain method
 function MarkerConfigBuilder:setDir(dir)
     if dir == nil then return self end
@@ -60,7 +60,7 @@ function MarkerConfigBuilder:setDir(dir)
 end
 
 ---Set the rotation angle.
----@param rotation atoma_lib.Shared.3DCoords|nil
+---@param rotation AtomaLib.Shared.3DCoords|nil
 ---@return self chain method
 function MarkerConfigBuilder:setRotation(rotation)
     if rotation == nil then return self end
@@ -69,7 +69,7 @@ function MarkerConfigBuilder:setRotation(rotation)
 end
 
 ---Set the overall scale.
----@param scale atoma_lib.Shared.3DCoords|nil
+---@param scale AtomaLib.Shared.3DCoords|nil
 ---@return self chain method
 function MarkerConfigBuilder:setScale(scale)
     if scale == nil then return self end
@@ -86,7 +86,7 @@ end
 -- end
 
 ---Set color and transparency.
----@param rgba atoma_lib.Shared.RGBA|nil
+---@param rgba AtomaLib.Shared.RGBA|nil
 ---@return self chain method
 function MarkerConfigBuilder:setRgba(rgba)
     if rgba == nil then return self end

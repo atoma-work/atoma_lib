@@ -7,31 +7,31 @@
 ---     nothing is rendered until someone is close enough to see it.
 ---]]
 
----@class atoma_lib.Lib.Point.Options
+---@class AtomaLib.Lib.Point.Options
 ---@field coords vector3
 ---@field distance? number default 2.0
----@field onEnter? fun(self: atoma_lib.Lib.Point)
----@field onExit? fun(self: atoma_lib.Lib.Point)
----@field nearby? fun(self: atoma_lib.Lib.Point)
+---@field onEnter? fun(self: AtomaLib.Lib.Point)
+---@field onExit? fun(self: AtomaLib.Lib.Point)
+---@field nearby? fun(self: AtomaLib.Lib.Point)
 ---@field [string] any anything else is kept on the point
 
----@class atoma_lib.Lib.Point: atoma_lib.Lib.Point.Options
+---@class AtomaLib.Lib.Point: AtomaLib.Lib.Point.Options
 ---@field id integer
 ---@field currentDistance number
 ---@field isClosest boolean
 ---@field inside boolean
----@field remove fun(self: atoma_lib.Lib.Point)
+---@field remove fun(self: AtomaLib.Lib.Point)
 
----@class atoma_lib.Lib.Points
+---@class AtomaLib.Lib.Points
 local points = {}
 
----@type table<integer, atoma_lib.Lib.Point>
+---@type table<integer, AtomaLib.Lib.Point>
 local registry = {}
 
----@type atoma_lib.Lib.Point[]
+---@type AtomaLib.Lib.Point[]
 local nearbyPoints = {}
 
----@type atoma_lib.Lib.Point|nil
+---@type AtomaLib.Lib.Point|nil
 local closestPoint = nil
 
 ---@type integer
@@ -43,7 +43,7 @@ local checkRunning = false
 ---@type boolean
 local tickRunning = false
 
----@param self atoma_lib.Lib.Point
+---@param self AtomaLib.Lib.Point
 local function remove(self)
 
     registry[self.id] = nil
@@ -148,8 +148,8 @@ local function ensureCheck()
     end)
 end
 
----@param options atoma_lib.Lib.Point.Options
----@return atoma_lib.Lib.Point
+---@param options AtomaLib.Lib.Point.Options
+---@return AtomaLib.Lib.Point
 function points.new(options)
 
     assert(type(options) == "table", "options must be a table")
@@ -172,17 +172,17 @@ function points.new(options)
     return point
 end
 
----@return table<integer, atoma_lib.Lib.Point>
+---@return table<integer, AtomaLib.Lib.Point>
 function points.getAllPoints()
     return registry
 end
 
----@return atoma_lib.Lib.Point[]
+---@return AtomaLib.Lib.Point[]
 function points.getNearbyPoints()
     return nearbyPoints
 end
 
----@return atoma_lib.Lib.Point|nil
+---@return AtomaLib.Lib.Point|nil
 function points.getClosestPoint()
     return closestPoint
 end

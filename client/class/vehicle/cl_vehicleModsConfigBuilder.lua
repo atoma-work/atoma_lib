@@ -1,5 +1,5 @@
 
----@class atoma_lib.Client.Class.Vehicle.VehicleModsConfigBuilder
+---@class AtomaLib.Client.Class.Vehicle.VehicleModsConfigBuilder
 local VehicleModsConfigBuilder = {}
 VehicleModsConfigBuilder.__index = VehicleModsConfigBuilder
 
