@@ -1,12 +1,12 @@
 
----@type REC_Library.Client.Utils
-local utils = require "@REC_Library.client.cl_utils"
+---@type atoma_lib.Client.Utils
+local utils = require "@atoma_lib.client.cl_utils"
 
----@type REC_Library.Client.Class.Vehicle.Vehicle
-local Vehicle = require "@REC_Library.client.class.vehicle.cl_vehicle"
+---@type atoma_lib.Client.Class.Vehicle.Vehicle
+local Vehicle = require "@atoma_lib.client.class.vehicle.cl_vehicle"
 
----@class REC_Library.Client.Class.Vehicle.Skylift.Skylift: REC_Library.Client.Class.Vehicle.Vehicle
----@field info REC_Library.Shared.Class.Vehicle.Skylift.SkyliftConfigBuilder
+---@class atoma_lib.Client.Class.Vehicle.Skylift.Skylift: atoma_lib.Client.Class.Vehicle.Vehicle
+---@field info atoma_lib.Shared.Class.Vehicle.Skylift.SkyliftConfigBuilder
 local Skylift = {}
 setmetatable(Skylift, { __index = Vehicle })
 Skylift.__index = Skylift
@@ -21,7 +21,7 @@ function Skylift:newFromHandle(entityHandle)
         return nil
     end
 
-    ---@type REC_Library.Shared.Class.Vehicle.Skylift.SkyliftConfigBuilder
+    ---@type atoma_lib.Shared.Class.Vehicle.Skylift.SkyliftConfigBuilder
     local config = {
         model = "recskylift",
         handle = entityHandle,

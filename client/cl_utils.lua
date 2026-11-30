@@ -1,8 +1,8 @@
 
----@type REC_Library.Shared.Config
-local shCfg = require "@REC_Library.shared.sh_config"
+---@type atoma_lib.Shared.Config
+local shCfg = require "@atoma_lib.shared.sh_config"
 
----@class REC_Library.Client.Utils
+---@class atoma_lib.Client.Utils
 local utils = {}
 
 ---@param ... any

@@ -1,8 +1,8 @@
 
----@type REC_Library.Shared.Validator
-local validator = require "@REC_Library.shared.sh_validator"
+---@type atoma_lib.Shared.Validator
+local validator = require "@atoma_lib.shared.sh_validator"
 
----@class REC_Library.Client.Class.UI.HelpTextConfigBuilder
+---@class atoma_lib.Client.Class.UI.HelpTextConfigBuilder
 ---@field args string[]
 ---@field duration number
 ---@field hasDrawing boolean

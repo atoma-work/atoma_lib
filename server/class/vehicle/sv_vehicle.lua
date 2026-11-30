@@ -1,17 +1,17 @@
 
----@type REC_Library.Server.Utils
-local utils = require "@REC_Library.server.sv_utils"
+---@type atoma_lib.Server.Utils
+local utils = require "@atoma_lib.server.sv_utils"
 
----@type REC_Library.Shared.Config
-local sharedLibConfig = require "@REC_Library.shared.sh_config"
+---@type atoma_lib.Shared.Config
+local sharedLibConfig = require "@atoma_lib.shared.sh_config"
 
----@class REC_Library.Server.Class.Vehicle.Vehicle
----@field info REC_Library.Shared.Class.Vehicle.VehicleConfigBuilder
+---@class atoma_lib.Server.Class.Vehicle.Vehicle
+---@field info atoma_lib.Shared.Class.Vehicle.VehicleConfigBuilder
 local Vehicle = {}
 Vehicle.__index = Vehicle
 
 ---instantiation
----@param config REC_Library.Shared.Class.Vehicle.VehicleConfigBuilder
+---@param config atoma_lib.Shared.Class.Vehicle.VehicleConfigBuilder
 ---@return self
 function Vehicle:new(config)
     local instance = setmetatable({}, self)
@@ -31,7 +31,7 @@ function Vehicle:newFromHandle(entityHandle)
     end
 
     --Settings table
-    ---@type REC_Library.Shared.Class.Vehicle.VehicleConfigBuilder
+    ---@type atoma_lib.Shared.Class.Vehicle.VehicleConfigBuilder
     local config = {
         handle = entityHandle,
         netId = NetworkGetNetworkIdFromEntity(entityHandle),

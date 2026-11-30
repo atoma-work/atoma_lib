@@ -1,17 +1,17 @@
 
----@type REC_Library.Client.Utils
-local utils = require "@REC_Library.client.cl_utils"
+---@type atoma_lib.Client.Utils
+local utils = require "@atoma_lib.client.cl_utils"
 
 
----@type REC_Library.Client.Functions
-local clientFunctions = require "@REC_Library.client.cl_functions"
+---@type atoma_lib.Client.Functions
+local clientFunctions = require "@atoma_lib.client.cl_functions"
 
----@class REC_Library.Client.Class.Ped.Ped
----@field info REC_Library.Shared.Class.Ped.PedConfigBuilder
+---@class atoma_lib.Client.Class.Ped.Ped
+---@field info atoma_lib.Shared.Class.Ped.PedConfigBuilder
 local Ped = {}
 Ped.__index = Ped
 
----@param config REC_Library.Shared.Class.Ped.PedConfigBuilder
+---@param config atoma_lib.Shared.Class.Ped.PedConfigBuilder
 ---@return self Ped
 function Ped:new(config)
     local instance = setmetatable({}, self)
@@ -47,7 +47,7 @@ function Ped:newFromNetId(netId)
         return
     end
 
-    ---@type REC_Library.Shared.Class.Ped.PedConfigBuilder
+    ---@type atoma_lib.Shared.Class.Ped.PedConfigBuilder
     local config = {
         handle = handle,
         netId = netId,
@@ -261,7 +261,7 @@ function Ped:setRelationshipGroup(relationshipGroup)
 end
 
 ---Grant interaction
----@param options? REC_Library.Client.Class.Target.OX.OXTargetConfigBuilder|REC_Library.Client.Class.Target.QB.QBTargetConfigBuilder If you want to overwrite existing targetOptions
+---@param options? atoma_lib.Client.Class.Target.OX.OXTargetConfigBuilder|atoma_lib.Client.Class.Target.QB.QBTargetConfigBuilder If you want to overwrite existing targetOptions
 ---@return boolean
 function Ped:addTarget(options)
     local info = self.info

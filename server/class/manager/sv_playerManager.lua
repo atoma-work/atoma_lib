@@ -1,17 +1,17 @@
 
----@type REC_Library.Server.Utils
-local utils = require "@REC_Library.server.sv_utils"
+---@type atoma_lib.Server.Utils
+local utils = require "@atoma_lib.server.sv_utils"
 
-local Player = require "@REC_Library.server.class.player.sv_player"
-local PlayerConfigBuilder = require "@REC_Library.server.class.player.sv_playerConfigBuilder"
+local Player = require "@atoma_lib.server.class.player.sv_player"
+local PlayerConfigBuilder = require "@atoma_lib.server.class.player.sv_playerConfigBuilder"
 
----@class REC_Library.Server.Class.Manager.PlayerManager
----@field info REC_Library.Server.Class.Manager.PlayerManagerConfigBuilder
+---@class atoma_lib.Server.Class.Manager.PlayerManager
+---@field info atoma_lib.Server.Class.Manager.PlayerManagerConfigBuilder
 local PlayerManager = {}
 PlayerManager.__index = PlayerManager
 
 ---instantiation
----@param config REC_Library.Server.Class.Manager.PlayerManagerConfigBuilder
+---@param config atoma_lib.Server.Class.Manager.PlayerManagerConfigBuilder
 ---@return self
 function PlayerManager:new(config)
     local instance = setmetatable({}, self)
@@ -205,7 +205,7 @@ end
 
 ---Get Player instance from player ID
 ---@param src string
----@return REC_Library.Server.Class.Player.Player|nil
+---@return atoma_lib.Server.Class.Player.Player|nil
 function PlayerManager:getPlayerFromSrc(src)
     local info = self.info
 
@@ -228,14 +228,14 @@ end
 ---@param coords vector3
 ---@param radius number
 ---@param sort? boolean
----@return table<string, REC_Library.Server.Class.Manager.PlayerManager.getPlayersInRadius>|nil
+---@return table<string, atoma_lib.Server.Class.Manager.PlayerManager.getPlayersInRadius>|nil
 function PlayerManager:getPlayersInRadius(coords, radius, sort)
     local info = self.info
     radius = radius * 1.0
     sort = sort or false
 
     -- Calculated from all players and falls within radius
-    ---@type table<integer, REC_Library.Server.Class.Player.Player>
+    ---@type table<integer, atoma_lib.Server.Class.Player.Player>
     local playersInRadius = {}
     for _, player in pairs(info.players) do
         local playerInfo = player.info
@@ -254,7 +254,7 @@ function PlayerManager:getPlayersInRadius(coords, radius, sort)
     end
 
     -- Plastic surgery
-    ---@type table<string, REC_Library.Server.Class.Manager.PlayerManager.getPlayersInRadius>
+    ---@type table<string, atoma_lib.Server.Class.Manager.PlayerManager.getPlayersInRadius>
     local finallylayersInRadius = {}
     for index, player in ipairs(playersInRadius) do
         local playerInfo = player.info
@@ -287,7 +287,7 @@ end
 ---Get player data
 ---@private
 ---@param src string Player ID
----@return REC_Library.Server.Class.Player.Player|nil
+---@return atoma_lib.Server.Class.Player.Player|nil
 function PlayerManager:getPlayerDataById(src)
     local info = self.info
 
@@ -335,7 +335,7 @@ function PlayerManager:stop()
     return true
 end
 
----@class REC_Library.Server.Class.Manager.PlayerManager.getPlayersInRadius
+---@class atoma_lib.Server.Class.Manager.PlayerManager.getPlayersInRadius
 ---@field src string
 ---@field handle integer
 ---@field coords vector3

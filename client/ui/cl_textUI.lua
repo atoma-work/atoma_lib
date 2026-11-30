@@ -4,10 +4,10 @@
 ---     A small hint box that stays on screen until hidden.
 ---]]
 
----@type REC_Library.Client.UI.Nui
-local nui = require "@REC_Library.client.ui.cl_nui"
+---@type atoma_lib.Client.UI.Nui
+local nui = require "@atoma_lib.client.ui.cl_nui"
 
----@class REC_Library.Lib.TextUI.Options
+---@class atoma_lib.Lib.TextUI.Options
 ---@field position? "right-center" | "left-center" | "top-center" | "bottom-center"
 ---@field icon? string
 ---@field iconColor? string
@@ -22,7 +22,7 @@ local isOpen = false
 local currentText = nil
 
 ---@param text string
----@param options? REC_Library.Lib.TextUI.Options
+---@param options? atoma_lib.Lib.TextUI.Options
 function lib.showTextUI(text, options)
 
     assert(type(text) == "string", "text must be a string")

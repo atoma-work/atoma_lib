@@ -1,5 +1,5 @@
 
----@class REC_Library.Client.Class.UI.ScaleformConfigBuilder
+---@class atoma_lib.Client.Class.UI.ScaleformConfigBuilder
 local ScaleformConfigBuilder = {}
 ScaleformConfigBuilder.__index = ScaleformConfigBuilder
 

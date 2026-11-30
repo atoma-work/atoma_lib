@@ -3,10 +3,10 @@
 ---     Text helpers shared by the help text and the subtitle
 ---]]
 
----@type REC_Library.Shared.Config
-local shCfg = require "@REC_Library.shared.sh_config"
+---@type atoma_lib.Shared.Config
+local shCfg = require "@atoma_lib.shared.sh_config"
 
----@class REC_Library.Client.UI.Text
+---@class atoma_lib.Client.UI.Text
 local text = {}
 
 ---@type integer

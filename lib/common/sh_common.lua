@@ -57,7 +57,7 @@ end
 ---[[
 ---     print
 ---]]
----@class REC_Library.Lib.Print
+---@class atoma_lib.Lib.Print
 lib.print = {}
 
 ---@type table<string, integer>
@@ -128,13 +128,13 @@ end
 ---[[
 ---     timer
 ---]]
----@class REC_Library.Lib.Timer
+---@class atoma_lib.Lib.Timer
 ---@field private startTime integer
 ---@field private duration integer
 ---@field private paused boolean
 ---@field private pausedAt integer
 ---@field private ended boolean
----@field private onEnd? fun(self: REC_Library.Lib.Timer)
+---@field private onEnd? fun(self: atoma_lib.Lib.Timer)
 local Timer = {}
 Timer.__index = Timer
 
@@ -192,9 +192,9 @@ function Timer:forceEnd(triggerOnEnd)
 end
 
 ---@param time integer ms
----@param onEnd? fun(self: REC_Library.Lib.Timer)
+---@param onEnd? fun(self: atoma_lib.Lib.Timer)
 ---@param async? boolean true returns at once, otherwise blocks until the timer ends
----@return REC_Library.Lib.Timer
+---@return atoma_lib.Lib.Timer
 function lib.timer(time, onEnd, async)
 
     assert(type(time) == "number", "time must be a number")
@@ -232,7 +232,7 @@ end
 ---[[
 ---     string
 ---]]
----@class REC_Library.Lib.String
+---@class atoma_lib.Lib.String
 lib.string = {}
 
 ---@type table<string, string>
@@ -289,7 +289,7 @@ end
 ---[[
 ---     math
 ---]]
----@class REC_Library.Lib.Math
+---@class atoma_lib.Lib.Math
 lib.math = {}
 
 ---@param value number
@@ -472,7 +472,7 @@ end
 ---[[
 ---     locale
 ---     lib.locale() reads locales/<language>.json of this resource (en as fallback),
----     locale(key, ...) formats one string. The language comes from REC_Library's config.
+---     locale(key, ...) formats one string. The language comes from atoma_lib's config.
 ---]]
 ---@type table<string, string>
 local localeStrings = {}
@@ -502,7 +502,7 @@ function lib.locale(key)
 
     local language = key
     if language == nil then
-        local shCfg = require "@REC_Library.shared.sh_config"
+        local shCfg = require "@atoma_lib.shared.sh_config"
         language = shCfg.language
     end
 

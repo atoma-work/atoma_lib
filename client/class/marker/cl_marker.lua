@@ -1,11 +1,11 @@
 
----@class REC_Library.Client.Class.Marker.Marker
----@field info REC_Library.Client.Class.Marker.MarkerConfigBuilder
+---@class atoma_lib.Client.Class.Marker.Marker
+---@field info atoma_lib.Client.Class.Marker.MarkerConfigBuilder
 local Marker = {}
 Marker.__index = Marker
 
 ---instantiation
----@param config REC_Library.Client.Class.Marker.MarkerConfigBuilder
+---@param config atoma_lib.Client.Class.Marker.MarkerConfigBuilder
 ---@return self
 function Marker:new(config)
     local instance = setmetatable({}, self)

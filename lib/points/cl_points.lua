@@ -7,31 +7,31 @@
 ---     nothing is rendered until someone is close enough to see it.
 ---]]
 
----@class REC_Library.Lib.Point.Options
+---@class atoma_lib.Lib.Point.Options
 ---@field coords vector3
 ---@field distance? number default 2.0
----@field onEnter? fun(self: REC_Library.Lib.Point)
----@field onExit? fun(self: REC_Library.Lib.Point)
----@field nearby? fun(self: REC_Library.Lib.Point)
+---@field onEnter? fun(self: atoma_lib.Lib.Point)
+---@field onExit? fun(self: atoma_lib.Lib.Point)
+---@field nearby? fun(self: atoma_lib.Lib.Point)
 ---@field [string] any anything else is kept on the point
 
----@class REC_Library.Lib.Point: REC_Library.Lib.Point.Options
+---@class atoma_lib.Lib.Point: atoma_lib.Lib.Point.Options
 ---@field id integer
 ---@field currentDistance number
 ---@field isClosest boolean
 ---@field inside boolean
----@field remove fun(self: REC_Library.Lib.Point)
+---@field remove fun(self: atoma_lib.Lib.Point)
 
----@class REC_Library.Lib.Points
+---@class atoma_lib.Lib.Points
 local points = {}
 
----@type table<integer, REC_Library.Lib.Point>
+---@type table<integer, atoma_lib.Lib.Point>
 local registry = {}
 
----@type REC_Library.Lib.Point[]
+---@type atoma_lib.Lib.Point[]
 local nearbyPoints = {}
 
----@type REC_Library.Lib.Point|nil
+---@type atoma_lib.Lib.Point|nil
 local closestPoint = nil
 
 ---@type integer
@@ -43,7 +43,7 @@ local checkRunning = false
 ---@type boolean
 local tickRunning = false
 
----@param self REC_Library.Lib.Point
+---@param self atoma_lib.Lib.Point
 local function remove(self)
 
     registry[self.id] = nil
@@ -148,8 +148,8 @@ local function ensureCheck()
     end)
 end
 
----@param options REC_Library.Lib.Point.Options
----@return REC_Library.Lib.Point
+---@param options atoma_lib.Lib.Point.Options
+---@return atoma_lib.Lib.Point
 function points.new(options)
 
     assert(type(options) == "table", "options must be a table")
@@ -157,7 +157,7 @@ function points.new(options)
 
     nextId += 1
 
-    local point = options --[[@as REC_Library.Lib.Point]]
+    local point = options --[[@as atoma_lib.Lib.Point]]
     point.id = nextId
     point.distance = options.distance or 2.0
     point.currentDistance = math.huge
@@ -172,17 +172,17 @@ function points.new(options)
     return point
 end
 
----@return table<integer, REC_Library.Lib.Point>
+---@return table<integer, atoma_lib.Lib.Point>
 function points.getAllPoints()
     return registry
 end
 
----@return REC_Library.Lib.Point[]
+---@return atoma_lib.Lib.Point[]
 function points.getNearbyPoints()
     return nearbyPoints
 end
 
----@return REC_Library.Lib.Point|nil
+---@return atoma_lib.Lib.Point|nil
 function points.getClosestPoint()
     return closestPoint
 end

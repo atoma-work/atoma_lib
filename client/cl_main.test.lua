@@ -1,9 +1,9 @@
 
----@type REC_Library.Client.Utils
-local utils = require "@REC_Library.client.cl_utils"
+---@type atoma_lib.Client.Utils
+local utils = require "@atoma_lib.client.cl_utils"
 
----@type REC_Library.Client.API, REC_Library.Shared.API
-local clApi, shApi = require "@REC_Library.client.cl_api", require "@REC_Library.shared.sh_api"
+---@type atoma_lib.Client.API, atoma_lib.Shared.API
+local clApi, shApi = require "@atoma_lib.client.cl_api", require "@atoma_lib.shared.sh_api"
 local animations = shApi.Animations
 
 RegisterCommand("rl-logout", function()
@@ -194,7 +194,7 @@ end, false)
 RegisterCommand("rl-subtitle", function (_, args)
     lib.showSubtitle({
         text     = "Get to the ~y~marked location~s~ before the timer runs out.",
-        name     = "REC_Library",
+        name     = "atoma_lib",
         duration = tonumber(args[1]),
     })
 end, false)
@@ -237,7 +237,7 @@ lib.addCommand("rl-input", {
         }
     end)()
 
-    local values = lib.inputDialog("REC_Library input", rows, { allowCancel = true, })
+    local values = lib.inputDialog("atoma_lib input", rows, { allowCancel = true, })
     if values == nil then
         utils:debugPrint("^3input dialog is cancelled...^0")
         return
@@ -264,11 +264,11 @@ end)
 ---]]
 ---@param duration? number
 ---@param position? string
----@return REC_Library.Lib.Progress.Data
+---@return atoma_lib.Lib.Progress.Data
 local function buildProgressData(duration, position)
     return {
         duration    = duration or 5000,
-        label       = "REC_Library progress",
+        label       = "atoma_lib progress",
         position    = position == "middle" and "middle" or "bottom",
         canCancel   = true,
         useWhileDead = false,
@@ -425,7 +425,7 @@ end)
 ---[[
 ---     Menu builder sample
 ---]]
----@type REC_Library.Client.Class.UI.Menu|nil, REC_Library.Client.Class.UI.Menu|nil
+---@type atoma_lib.Client.Class.UI.Menu|nil, atoma_lib.Client.Class.UI.Menu|nil
 local sampleMenu, sampleDetailsMenu = nil, nil
 
 ---@return table<string, string>
@@ -445,7 +445,7 @@ local function createMenuSample()
     local strings = menuSampleStrings()
 
     ---@param id string
-    ---@param value? REC_Library.Lib.Menu.Value
+    ---@param value? atoma_lib.Lib.Menu.Value
     local function report(id, value)
         local displayValue = tostring(value)
         if type(value) == "boolean" then

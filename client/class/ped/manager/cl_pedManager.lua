@@ -1,11 +1,11 @@
 
----@class REC_Library.Client.Class.Ped.Manager.PedManager
----@field info REC_Library.Client.Class.Ped.Manager.PedManagerConfigBuilder
+---@class atoma_lib.Client.Class.Ped.Manager.PedManager
+---@field info atoma_lib.Client.Class.Ped.Manager.PedManagerConfigBuilder
 local PedManager = {}
 PedManager.__index = PedManager
 
 ---instantiation
----@param config REC_Library.Client.Class.Ped.Manager.PedManagerConfigBuilder
+---@param config atoma_lib.Client.Class.Ped.Manager.PedManagerConfigBuilder
 ---@return self
 function PedManager:new(config)
     local instance = setmetatable({}, self)

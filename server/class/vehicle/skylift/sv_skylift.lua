@@ -1,17 +1,17 @@
 
----@type REC_Library.Server.Utils
-local utils = require "@REC_Library.server.sv_utils"
+---@type atoma_lib.Server.Utils
+local utils = require "@atoma_lib.server.sv_utils"
 
-local Vehicle = require "@REC_Library.server.class.vehicle.sv_vehicle"
+local Vehicle = require "@atoma_lib.server.class.vehicle.sv_vehicle"
 
----@class REC_Library.Server.Class.Vehicle.Skylift.Skylift: REC_Library.Server.Class.Vehicle.Vehicle
----@field info REC_Library.Shared.Class.Vehicle.Skylift.SkyliftConfigBuilder
+---@class atoma_lib.Server.Class.Vehicle.Skylift.Skylift: atoma_lib.Server.Class.Vehicle.Vehicle
+---@field info atoma_lib.Shared.Class.Vehicle.Skylift.SkyliftConfigBuilder
 local Skylift = {}
 setmetatable(Skylift, { __index = Vehicle })
 Skylift.__index = Skylift
 
 ---instantiation
----@param config REC_Library.Shared.Class.Vehicle.Skylift.SkyliftConfigBuilder
+---@param config atoma_lib.Shared.Class.Vehicle.Skylift.SkyliftConfigBuilder
 ---@return self
 function Skylift:new(config)
     local instance = Vehicle:new(config)
@@ -29,7 +29,7 @@ end
 --         return nil
 --     end
 
---     ---@type REC_Library.Shared.Class.Vehicle.Skylift.SkyliftConfigBuilder
+--     ---@type atoma_lib.Shared.Class.Vehicle.Skylift.SkyliftConfigBuilder
 --     local config = {
 --         model = "",
 --         handle = entityHandle,

@@ -1,14 +1,14 @@
 
----@type REC_Library.Server.Utils
-local utils = require "@REC_Library.server.sv_utils"
+---@type atoma_lib.Server.Utils
+local utils = require "@atoma_lib.server.sv_utils"
 
----@class REC_Library.Server.Class.Player.Player
----@field info REC_Library.Server.Class.Player.PlayerConfigBuilder
+---@class atoma_lib.Server.Class.Player.Player
+---@field info atoma_lib.Server.Class.Player.PlayerConfigBuilder
 local Player = {}
 Player.__index = Player
 
 ---instantiation
----@param config REC_Library.Server.Class.Player.PlayerConfigBuilder
+---@param config atoma_lib.Server.Class.Player.PlayerConfigBuilder
 ---@return self
 function Player:new(config)
     local instance = setmetatable({}, self)

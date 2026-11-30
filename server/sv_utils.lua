@@ -1,8 +1,8 @@
 
----@type REC_Library.Server.Config
-local svCfg = require "@REC_Library.server.sv_config"
+---@type atoma_lib.Server.Config
+local svCfg = require "@atoma_lib.server.sv_config"
 
----@class REC_Library.Server.Utils
+---@class atoma_lib.Server.Utils
 local utils = {}
 
 ---@param ... any

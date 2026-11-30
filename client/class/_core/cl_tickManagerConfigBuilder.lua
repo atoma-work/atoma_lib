@@ -1,12 +1,12 @@
 
----@class REC_Library.Client.Class._Core.TickManagerConfig
+---@class atoma_lib.Client.Class._Core.TickManagerConfig
 ---@field resourceName string
 ---@field tickFunctions table<string, function>
 ---@field isLoopActive boolean
 ---@field threadId? integer
 ---@field waitTime integer
 
----@class REC_Library.Client.Class._Core.TickManagerConfigBuilder: REC_Library.Client.Class._Core.TickManagerConfig
+---@class atoma_lib.Client.Class._Core.TickManagerConfigBuilder: atoma_lib.Client.Class._Core.TickManagerConfig
 local TickManagerConfigBuilder = {}
 TickManagerConfigBuilder.__index = TickManagerConfigBuilder
 
@@ -32,7 +32,7 @@ function TickManagerConfigBuilder:setWaitTime(waitTime)
 end
 
 ---Return table without method
----@return REC_Library.Client.Class._Core.TickManagerConfig
+---@return atoma_lib.Client.Class._Core.TickManagerConfig
 function TickManagerConfigBuilder:build()
     local finalOptions = {}
     for k, v in pairs(self) do

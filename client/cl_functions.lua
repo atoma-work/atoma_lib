@@ -1,11 +1,11 @@
 
----@type REC_Library.Client.Utils
-local utils = require "@REC_Library.client.cl_utils"
+---@type atoma_lib.Client.Utils
+local utils = require "@atoma_lib.client.cl_utils"
 
----@type REC_Library.Shared.Config
-local sh_config = require "@REC_Library.shared.sh_config"
+---@type atoma_lib.Shared.Config
+local sh_config = require "@atoma_lib.shared.sh_config"
 
----@class REC_Library.Client.Functions
+---@class atoma_lib.Client.Functions
 local functions = {}
 
 --[[
@@ -18,7 +18,7 @@ local functions = {}
 --]]
 
 ---Request ownership of an entity
----@class REC_Library.Client.Functions.RequestOwnership
+---@class atoma_lib.Client.Functions.RequestOwnership
 ---@param entity number
 ---@param timeout? number default 5000
 ---@return boolean Completed?
@@ -40,7 +40,7 @@ function functions.requestOwnership(entity, timeout)
 end
 
 ---Object, vehicle model request
----@class REC_Library.Client.Functions.RequestModel
+---@class atoma_lib.Client.Functions.RequestModel
 ---@param modelHash number
 ---@param timeout? number
 ---@return boolean Completed?
@@ -60,7 +60,7 @@ function functions.requestModel(modelHash, timeout)
 end
 
 ---Object, vehicle model request
----@class REC_Library.Client.Functions.RequestAnimDict
+---@class atoma_lib.Client.Functions.RequestAnimDict
 ---@param dict string
 ---@param timeout? number
 ---@return boolean Completed?
@@ -80,7 +80,7 @@ function functions.requestAnimDict(dict, timeout)
 end
 
 ---Loading particles
----@class REC_Library.Client.Functions.RequestNamedPtfxAsset
+---@class atoma_lib.Client.Functions.RequestNamedPtfxAsset
 ---@param asset string Effect asset name
 ---@param timeout? number Default is 2000 milliseconds (2 seconds)
 ---@return boolean Completed?
@@ -110,7 +110,7 @@ end
 
 ---Grant interaction
 ---@param entity number
----@param targetConfig REC_Library.Client.Class.Target.OX.OXTargetConfigBuilder|REC_Library.Client.Class.Target.QB.QBTargetConfigBuilder
+---@param targetConfig atoma_lib.Client.Class.Target.OX.OXTargetConfigBuilder|atoma_lib.Client.Class.Target.QB.QBTargetConfigBuilder
 ---@param distance? number
 ---@return boolean
 function functions.addTargetEntity(entity, targetConfig, distance)

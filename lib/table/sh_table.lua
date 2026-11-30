@@ -3,7 +3,7 @@
 ---     table (shared)
 ---]]
 
----@class REC_Library.Lib.Table
+---@class atoma_lib.Lib.Table
 local tbl = {}
 
 ---@param source table

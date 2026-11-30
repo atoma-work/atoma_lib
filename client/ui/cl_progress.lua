@@ -4,10 +4,10 @@
 ---     Blocks for data.duration, true when it ran through, false when cancelled.
 ---]]
 
----@type REC_Library.Client.UI.Nui
-local nui = require "@REC_Library.client.ui.cl_nui"
+---@type atoma_lib.Client.UI.Nui
+local nui = require "@atoma_lib.client.ui.cl_nui"
 
----@class REC_Library.Lib.Progress.Anim
+---@class atoma_lib.Lib.Progress.Anim
 ---@field dict? string
 ---@field clip? string
 ---@field flag? integer
@@ -21,14 +21,14 @@ local nui = require "@REC_Library.client.ui.cl_nui"
 ---@field scenario? string
 ---@field playEnter? boolean
 
----@class REC_Library.Lib.Progress.Prop
+---@class atoma_lib.Lib.Progress.Prop
 ---@field model string | integer
 ---@field bone? integer
 ---@field pos? vector3
 ---@field rot? vector3
 ---@field rotOrder? integer
 
----@class REC_Library.Lib.Progress.Data
+---@class atoma_lib.Lib.Progress.Data
 ---@field duration integer ms
 ---@field label? string
 ---@field position? "bottom" | "middle"
@@ -38,11 +38,11 @@ local nui = require "@REC_Library.client.ui.cl_nui"
 ---@field allowCuffed? boolean
 ---@field allowFalling? boolean
 ---@field canCancel? boolean
----@field anim? REC_Library.Lib.Progress.Anim
----@field prop? REC_Library.Lib.Progress.Prop | REC_Library.Lib.Progress.Prop[]
+---@field anim? atoma_lib.Lib.Progress.Anim
+---@field prop? atoma_lib.Lib.Progress.Prop | atoma_lib.Lib.Progress.Prop[]
 ---@field disable? { move?: boolean, car?: boolean, combat?: boolean, mouse?: boolean, sprint?: boolean }
 
----@type REC_Library.Lib.Progress.Data|nil
+---@type atoma_lib.Lib.Progress.Data|nil
 local progress = nil
 
 ---@type promise|nil
@@ -60,7 +60,7 @@ local controls = {
     sprint = { 21, },
 }
 
----@param data REC_Library.Lib.Progress.Data
+---@param data atoma_lib.Lib.Progress.Data
 local function playAnimation(data)
 
     local anim = data.anim
@@ -91,7 +91,7 @@ local function playAnimation(data)
     RemoveAnimDict(anim.dict)
 end
 
----@param prop REC_Library.Lib.Progress.Prop
+---@param prop atoma_lib.Lib.Progress.Prop
 local function attachProp(prop)
 
     local model = lib.requestModel(prop.model, 2000)
@@ -114,7 +114,7 @@ local function attachProp(prop)
     props[#props+1] = object
 end
 
----@param data REC_Library.Lib.Progress.Data
+---@param data atoma_lib.Lib.Progress.Data
 local function attachProps(data)
 
     if data.prop == nil then
@@ -122,11 +122,11 @@ local function attachProps(data)
     end
 
     if data.prop.model ~= nil then
-        attachProp(data.prop --[[@as REC_Library.Lib.Progress.Prop]])
+        attachProp(data.prop --[[@as atoma_lib.Lib.Progress.Prop]])
         return
     end
 
-    for _, prop in ipairs(data.prop --[[@as REC_Library.Lib.Progress.Prop[] ]]) do
+    for _, prop in ipairs(data.prop --[[@as atoma_lib.Lib.Progress.Prop[] ]]) do
         attachProp(prop)
     end
 end
@@ -152,7 +152,7 @@ local function cleanup()
     progress = nil
 end
 
----@param data REC_Library.Lib.Progress.Data
+---@param data atoma_lib.Lib.Progress.Data
 ---@return boolean cancel
 local function shouldCancel(data)
 
@@ -181,7 +181,7 @@ local function shouldCancel(data)
     return false
 end
 
----@param data REC_Library.Lib.Progress.Data
+---@param data atoma_lib.Lib.Progress.Data
 local function watch(data)
 
     CreateThread(function ()
@@ -206,7 +206,7 @@ local function watch(data)
     end)
 end
 
----@param data REC_Library.Lib.Progress.Data
+---@param data atoma_lib.Lib.Progress.Data
 ---@param circle boolean
 ---@return boolean
 local function run(data, circle)
@@ -243,13 +243,13 @@ local function run(data, circle)
     return completed
 end
 
----@param data REC_Library.Lib.Progress.Data
+---@param data atoma_lib.Lib.Progress.Data
 ---@return boolean
 function lib.progressBar(data)
     return run(data, false)
 end
 
----@param data REC_Library.Lib.Progress.Data
+---@param data atoma_lib.Lib.Progress.Data
 ---@return boolean
 function lib.progressCircle(data)
     return run(data, true)

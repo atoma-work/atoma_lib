@@ -1,8 +1,8 @@
 
----@class REC_Library.Server.Class.Manager.ZoneManagerConfig
----@field zones table<string, REC_Library.Server.Class.Manager.ZoneManagerConfig.Zones>
+---@class atoma_lib.Server.Class.Manager.ZoneManagerConfig
+---@field zones table<string, atoma_lib.Server.Class.Manager.ZoneManagerConfig.Zones>
 
----@class REC_Library.Server.Class.Manager.ZoneManagerConfigBuilder: REC_Library.Server.Class.Manager.ZoneManagerConfig
+---@class atoma_lib.Server.Class.Manager.ZoneManagerConfigBuilder: atoma_lib.Server.Class.Manager.ZoneManagerConfig
 local ZoneManagerConfigBuilder = {}
 ZoneManagerConfigBuilder.__index = ZoneManagerConfigBuilder
 
@@ -39,7 +39,7 @@ function ZoneManagerConfigBuilder:setCustomProperties(properties)
 end
 
 ---Return with table without method
----@return REC_Library.Server.Class.Manager.ZoneManagerConfig
+---@return atoma_lib.Server.Class.Manager.ZoneManagerConfig
 function ZoneManagerConfigBuilder:build()
     local finalOptions = {}
     for k, v in pairs(self) do
@@ -48,15 +48,15 @@ function ZoneManagerConfigBuilder:build()
     return finalOptions
 end
 
----@class REC_Library.Server.Class.Manager.ZoneManagerConfig.Zones
+---@class atoma_lib.Server.Class.Manager.ZoneManagerConfig.Zones
 ---@field currentPlayers table<integer, integer>
----@field history table<integer, REC_Library.Server.Class.Manager.ZoneManagerConfig.Zones.History>
+---@field history table<integer, atoma_lib.Server.Class.Manager.ZoneManagerConfig.Zones.History>
 
----@class REC_Library.Server.Class.Manager.ZoneManagerConfig.Zones.History
+---@class atoma_lib.Server.Class.Manager.ZoneManagerConfig.Zones.History
 ---@field src integer Player's server ID
 ---@field playerFivemName string FiveM name
 ---@field playerFrameworkName? string Framework name
----@field eventType REC_Library.Shared.Enums.ZoneHistoryEventType Type
+---@field eventType atoma_lib.Shared.Enums.ZoneHistoryEventType Type
 ---@field timestump integer time
 
 

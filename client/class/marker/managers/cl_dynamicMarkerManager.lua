@@ -1,8 +1,8 @@
 
----@type REC_Library.Client.Class._Core.TickManager
-local TickManager = require "@REC_Library.client.class._core.cl_tickManager"
+---@type atoma_lib.Client.Class._Core.TickManager
+local TickManager = require "@atoma_lib.client.class._core.cl_tickManager"
 
----@class REC_Library.Client.Class.Marker.Managers.DynamicMarkerManager
+---@class atoma_lib.Client.Class.Marker.Managers.DynamicMarkerManager
 local DynamicMarkerManager = {}
 DynamicMarkerManager.name = "DynamicMarkerManager"
 DynamicMarkerManager.boundItemsByResource = {}

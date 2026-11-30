@@ -1,7 +1,7 @@
 
----@class REC_Library.Client.Class.Manager.BlipManagerConfigBuilder
----@field blips table<string, REC_Library.Client.Class.Blip.Blip>
----@field blipsByGroup table<string, table<string, REC_Library.Client.Class.Blip.Blip>>
+---@class atoma_lib.Client.Class.Manager.BlipManagerConfigBuilder
+---@field blips table<string, atoma_lib.Client.Class.Blip.Blip>
+---@field blipsByGroup table<string, table<string, atoma_lib.Client.Class.Blip.Blip>>
 ---@field keyToGroup table<string, string>
 local BlipManagerConfigBuilder = {}
 BlipManagerConfigBuilder.__index = BlipManagerConfigBuilder

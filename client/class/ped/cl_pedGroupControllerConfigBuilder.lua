@@ -1,12 +1,12 @@
 
----@class REC_Library.Client.Class.Ped.PedGroupControllerConfigBuilder
----@field leader REC_Library.Client.Class.Ped.Ped
----@field member? table<number, REC_Library.Client.Class.Ped.Ped>
+---@class atoma_lib.Client.Class.Ped.PedGroupControllerConfigBuilder
+---@field leader atoma_lib.Client.Class.Ped.Ped
+---@field member? table<number, atoma_lib.Client.Class.Ped.Ped>
 local PedGroupControllerConfigBuilder = {}
 PedGroupControllerConfigBuilder.__index = PedGroupControllerConfigBuilder
 
 ---instantiation
----@param leader REC_Library.Client.Class.Ped.Ped
+---@param leader atoma_lib.Client.Class.Ped.Ped
 ---@return self
 function PedGroupControllerConfigBuilder:new(leader)
     assert(leader ~= nil and type(leader) == "table", "")

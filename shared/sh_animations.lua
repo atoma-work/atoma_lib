@@ -1,5 +1,5 @@
 
----@type table<string, REC_Library.Shared.Animation>
+---@type table<string, atoma_lib.Shared.Animation>
 local animations = {
     ["plant_bomb_l"] = {
         model = "*",
@@ -378,24 +378,24 @@ local animations = {
 
 return animations
 
----@class REC_Library.Shared.Animation
+---@class atoma_lib.Shared.Animation
 ---@field model string
 ---@field dict string
 ---@field flag? integer
----@field scenes table<string|REC_Library.Shared.Enums.AnimationSceneTypes, REC_Library.Shared.Animation.Scene>
+---@field scenes table<string|atoma_lib.Shared.Enums.AnimationSceneTypes, atoma_lib.Shared.Animation.Scene>
 ---@field defaultScenesSequence table<integer, string>
 ---@field needCamera boolean
 ---@field needNetworked boolean
 
----@class REC_Library.Shared.Animation.Scene
+---@class atoma_lib.Shared.Animation.Scene
 ---@field pedAnim string
 ---@field objAnim string
----@field propAnims table<string, REC_Library.Shared.Animation.Scene.PropAnim>
+---@field propAnims table<string, atoma_lib.Shared.Animation.Scene.PropAnim>
 ---@field camAnim? string|false
 ---@field flag? integer
 ---@field phaseEvents? number[]
 
----@class REC_Library.Shared.Animation.Scene.PropAnim
+---@class atoma_lib.Shared.Animation.Scene.PropAnim
 ---@field dict? string
 ---@field name string
 ---@

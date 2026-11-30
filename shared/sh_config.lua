@@ -10,7 +10,7 @@
 ---]]
 
 
----@class REC_Library.Shared.Config.Detected
+---@class atoma_lib.Shared.Config.Detected
 ---@field value any adopted value, "custom" when nothing was found
 ---@field resource string|nil name of the resource that matched, nil when nothing was found
 
@@ -18,22 +18,22 @@
 ---      This function is used to determine the configuration value based on the state of various resources.
 ---]]
 ---@param resourceChecks { resource: string, value: any, installed?: boolean }[] installed = true also takes a resource that is present but not started yet
----@return REC_Library.Shared.Config.Detected
+---@return atoma_lib.Shared.Config.Detected
 local function detectConfigValue(resourceChecks)
     for _, check in ipairs(resourceChecks) do
         local status, result = pcall(GetResourceState, check.resource)
         if status and (result == 'started' or (check.installed == true and result ~= 'missing' and result ~= 'unknown')) then
             return { value = check.value, resource = check.resource, }
         elseif not status then
-            print(('^6[REC_Library] Error calling GetResourceState for resource "%s": %s^0'):format(check.resource, tostring(result)))
+            print(('^6[atoma_lib] Error calling GetResourceState for resource "%s": %s^0'):format(check.resource, tostring(result)))
         end
     end
     return { value = "custom", resource = nil, }
 end
 
----@alias REC_Library.Shared.Config.MenuSound "open" | "navigate" | "change" | "select" | "back" | "close"
+---@alias atoma_lib.Shared.Config.MenuSound "open" | "navigate" | "change" | "select" | "back" | "close"
 
----@class REC_Library.Shared.Config
+---@class atoma_lib.Shared.Config
 local config = {}
 
 ---@type boolean
@@ -43,21 +43,21 @@ config.debugMode = true
 ---     language settings.
 ---     'en' or 'ja' or 'custom'
 ---]]
----@type REC_Library.Shared.Enums.Languages 
+---@type atoma_lib.Shared.Enums.Languages 
 config.language = "ja"
 
 ---[[
 ---     NUI theme.
 ---     "rec" is the RE:CORD look, "ox" reproduces the classic ox_lib look
 ---]]
----@type REC_Library.Shared.Enums.Theme
+---@type atoma_lib.Shared.Enums.Theme
 config.theme = "rec"
 
 ---[[
 ---     Per theme options. "ox" reads the same convars ox_lib did, so a server.cfg
 ---     that already sets ox:primaryColor keeps its colour
 ---]]
----@type REC_Library.Shared.Config.ThemeOptions
+---@type atoma_lib.Shared.Config.ThemeOptions
 config.themeOptions = {
     ox = {
         primaryColor = GetConvar("ox:primaryColor", "blue"),
@@ -78,7 +78,7 @@ config.ui = {
         ---[[
         ---     Default position (each help text can override it with data.position)
         ---]]
-        ---@type REC_Library.Shared.Enums.HelpTextPosition
+        ---@type atoma_lib.Shared.Enums.HelpTextPosition
         position = "top-left",
         offset = {
             ---@type string
@@ -209,7 +209,7 @@ config.ui = {
         ---[[
         ---     Default position (each gauge can override it with data.position), gauges at the same position stack
         ---]]
-        ---@type REC_Library.Shared.Enums.HelpTextPosition
+        ---@type atoma_lib.Shared.Enums.HelpTextPosition
         position = "bottom-center",
         offset = {
             ---@type string
@@ -276,7 +276,7 @@ config.ui = {
         ---[[
         ---     Frontend sound for each menu action, false for silence
         ---]]
-        ---@type table<REC_Library.Shared.Config.MenuSound, { name: string, set: string }|false>
+        ---@type table<atoma_lib.Shared.Config.MenuSound, { name: string, set: string }|false>
         sounds = {
             open     = { name = "SELECT", set = "HUD_FRONTEND_DEFAULT_SOUNDSET", },
             navigate = { name = "NAV_UP_DOWN", set = "HUD_FREEMODE_SOUNDSET", },
@@ -390,7 +390,7 @@ config.detectCategories = categories
 ---      Detect every category again and return the result per category
 ---      The values on config are fixed when this file is loaded, call this later to see resources that started after that
 ---]]
----@return table<string, REC_Library.Shared.Config.Detected>
+---@return table<string, atoma_lib.Shared.Config.Detected>
 function config.detect()
     local result = {}
     for _, category in ipairs(categories) do
@@ -399,43 +399,43 @@ function config.detect()
     return result
 end
 
----@type REC_Library.Shared.Enums.Framework
+---@type atoma_lib.Shared.Enums.Framework
 config.framework = detectConfigValue(detectChecks.framework).value
 
----@type REC_Library.Shared.Enums.Inventory
+---@type atoma_lib.Shared.Enums.Inventory
 config.inventory = detectConfigValue(detectChecks.inventory).value
 
----@type REC_Library.Shared.Enums.Bank
+---@type atoma_lib.Shared.Enums.Bank
 config.bank = detectConfigValue(detectChecks.bank).value
 
----@type REC_Library.Shared.Enums.Medicals
+---@type atoma_lib.Shared.Enums.Medicals
 config.medical = detectConfigValue(detectChecks.medical).value
 
----@type REC_Library.Shared.Enums.Target
+---@type atoma_lib.Shared.Enums.Target
 config.target = detectConfigValue(detectChecks.target).value
 
----@type REC_Library.Shared.Enums.Doors
+---@type atoma_lib.Shared.Enums.Doors
 config.door = detectConfigValue(detectChecks.door).value
 
----@type REC_Library.Shared.Enums.Vehiclefuel
+---@type atoma_lib.Shared.Enums.Vehiclefuel
 config.vehiclefuel = detectConfigValue(detectChecks.vehiclefuel).value
 
----@type REC_Library.Shared.Enums.Vehiclekeys
+---@type atoma_lib.Shared.Enums.Vehiclekeys
 config.vehiclekeys = detectConfigValue(detectChecks.vehiclekeys).value
 
----@type REC_Library.Shared.Enums.Dispatch
+---@type atoma_lib.Shared.Enums.Dispatch
 config.dispatch = detectConfigValue(detectChecks.dispatch).value
 
----@type REC_Library.Shared.Enums.Notify
+---@type atoma_lib.Shared.Enums.Notify
 config.notify = detectConfigValue(detectChecks.notify).value
 
----@type REC_Library.Shared.Enums.Clothing
+---@type atoma_lib.Shared.Enums.Clothing
 config.clothing = detectConfigValue(detectChecks.clothing).value
 
----@type REC_Library.Shared.Enums.Garage
+---@type atoma_lib.Shared.Enums.Garage
 config.garage = detectConfigValue(detectChecks.garage).value
 
----@type REC_Library.Shared.Enums.NameTag
+---@type atoma_lib.Shared.Enums.NameTag
 config.nametag = detectConfigValue(detectChecks.nametag).value
 
 
@@ -473,5 +473,5 @@ config.events = {
 
 return config
 
----@class REC_Library.Shared.Config.ThemeOptions
+---@class atoma_lib.Shared.Config.ThemeOptions
 ---@field ox { primaryColor: string, primaryShade: integer }

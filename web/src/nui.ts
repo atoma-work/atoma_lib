@@ -9,7 +9,7 @@ declare global {
 export const inFiveM = typeof window.GetParentResourceName === 'function'
 
 function resourceName(): string {
-  return window.GetParentResourceName !== undefined ? window.GetParentResourceName() : 'REC_Library'
+  return window.GetParentResourceName !== undefined ? window.GetParentResourceName() : 'atoma_lib'
 }
 
 /** POST to RegisterNUICallback(action). Outside FiveM the call is only logged. */

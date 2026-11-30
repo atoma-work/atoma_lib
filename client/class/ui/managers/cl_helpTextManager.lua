@@ -1,11 +1,11 @@
 
----@class REC_Library.Client.Class.UI.Managers.HelpTextManager
----@field info REC_Library.Client.Class.UI.HelpTextConfigBuilder
+---@class atoma_lib.Client.Class.UI.Managers.HelpTextManager
+---@field info atoma_lib.Client.Class.UI.HelpTextConfigBuilder
 local HelpTextManager = {}
 HelpTextManager.__index = HelpTextManager
 
 ---instantiation
----@param config REC_Library.Client.Class.UI.HelpTextConfigBuilder
+---@param config atoma_lib.Client.Class.UI.HelpTextConfigBuilder
 ---@return self
 function HelpTextManager:new(config)
     local instance = setmetatable({}, self)

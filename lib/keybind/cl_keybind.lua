@@ -3,7 +3,7 @@
 ---     keybind (client)
 ---]]
 
----@class REC_Library.Lib.Keybind.Data
+---@class atoma_lib.Lib.Keybind.Data
 ---@field name string
 ---@field description string
 ---@field defaultKey? string
@@ -11,16 +11,16 @@
 ---@field secondaryKey? string
 ---@field secondaryMapper? string
 ---@field disabled? boolean
----@field onPressed? fun(self: REC_Library.Lib.Keybind)
----@field onReleased? fun(self: REC_Library.Lib.Keybind)
+---@field onPressed? fun(self: atoma_lib.Lib.Keybind)
+---@field onReleased? fun(self: atoma_lib.Lib.Keybind)
 
----@class REC_Library.Lib.Keybind: REC_Library.Lib.Keybind.Data
+---@class atoma_lib.Lib.Keybind: atoma_lib.Lib.Keybind.Data
 ---@field hash integer
 ---@field isPressed boolean
 local Keybind = {}
 Keybind.__index = Keybind
 
----@type table<string, REC_Library.Lib.Keybind>
+---@type table<string, atoma_lib.Lib.Keybind>
 local keybinds = {}
 
 ---@param toggle boolean
@@ -33,15 +33,15 @@ function Keybind:getCurrentKey()
     return GetControlInstructionalButton(0, self.hash, true):sub(3)
 end
 
----@param data REC_Library.Lib.Keybind.Data
----@return REC_Library.Lib.Keybind
+---@param data atoma_lib.Lib.Keybind.Data
+---@return atoma_lib.Lib.Keybind
 function lib.addKeybind(data)
 
     assert(type(data) == "table", "data must be a table")
     assert(type(data.name) == "string", "data.name must be a string")
     assert(type(data.description) == "string", "data.description must be a string")
 
-    local keybind = setmetatable(data, Keybind) --[[@as REC_Library.Lib.Keybind]]
+    local keybind = setmetatable(data, Keybind) --[[@as atoma_lib.Lib.Keybind]]
     keybind.hash = joaat("+" .. data.name) | 0x80000000
     keybind.isPressed = false
     keybinds[data.name] = keybind

@@ -1,6 +1,6 @@
 
----@class REC_Library.Client.Class.Manager.ZoneManagerConfigBuilder
----@field zones table<string, REC_Library.Client.Class.Zone.Zone>
+---@class atoma_lib.Client.Class.Manager.ZoneManagerConfigBuilder
+---@field zones table<string, atoma_lib.Client.Class.Zone.Zone>
 local ZoneManagerConfigBuilder = {}
 ZoneManagerConfigBuilder.__index = ZoneManagerConfigBuilder
 

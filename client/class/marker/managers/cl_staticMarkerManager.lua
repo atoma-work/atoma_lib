@@ -1,21 +1,21 @@
 
----@type REC_Library.Client.Utils
-local utils = require "@REC_Library.client.cl_utils"
+---@type atoma_lib.Client.Utils
+local utils = require "@atoma_lib.client.cl_utils"
 
----@type REC_Library.Client.Class._Core.TickManager
-local TickManager = require "@REC_Library.client.class._core.cl_tickManager"
+---@type atoma_lib.Client.Class._Core.TickManager
+local TickManager = require "@atoma_lib.client.class._core.cl_tickManager"
 
----@type REC_Library.Client.Class.Marker.Marker
-local Marker = require "@REC_Library.client.class.marker.cl_marker"
+---@type atoma_lib.Client.Class.Marker.Marker
+local Marker = require "@atoma_lib.client.class.marker.cl_marker"
 
----@class REC_Library.Client.Class.Marker.Managers.StaticMarkerManager
+---@class atoma_lib.Client.Class.Marker.Managers.StaticMarkerManager
 local StaticMarkerManager = {}
 StaticMarkerManager.name = "StaticMarkerManager"
 StaticMarkerManager.staticMarkersByResource = {}
 StaticMarkerManager.nextId = 1
 
 ---Create new static markers and manage them with resources
----@param markerConfigBuilder REC_Library.Client.Class.Marker.MarkerConfigBuilder
+---@param markerConfigBuilder atoma_lib.Client.Class.Marker.MarkerConfigBuilder
 ---@return integer
 function StaticMarkerManager:create(markerConfigBuilder)
     local ownerResource = GetCurrentResourceName()

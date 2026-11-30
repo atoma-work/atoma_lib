@@ -5,13 +5,13 @@
 ---     locales/web/<language>.json strings once the page is ready.
 ---]]
 
----@type REC_Library.Shared.Config
-local shCfg = require "@REC_Library.shared.sh_config"
+---@type atoma_lib.Shared.Config
+local shCfg = require "@atoma_lib.shared.sh_config"
 
----@type REC_Library.Client.Utils
-local utils = require "@REC_Library.client.cl_utils"
+---@type atoma_lib.Client.Utils
+local utils = require "@atoma_lib.client.cl_utils"
 
----@class REC_Library.Client.UI.Nui
+---@class atoma_lib.Client.UI.Nui
 local nui = {}
 
 ---@type table<string, boolean>
@@ -99,7 +99,7 @@ end
 ---     Theme
 ---     web/ picks the skin by name, the options are the per theme knobs from sh_config
 ---]]
----@return REC_Library.Client.UI.Nui.Theme
+---@return atoma_lib.Client.UI.Nui.Theme
 function lib.getTheme()
     return {
         name = shCfg.theme,
@@ -186,6 +186,6 @@ exports("setClipboard", lib.setClipboard)
 
 return nui
 
----@class REC_Library.Client.UI.Nui.Theme
----@field name REC_Library.Shared.Enums.Theme
+---@class atoma_lib.Client.UI.Nui.Theme
+---@field name atoma_lib.Shared.Enums.Theme
 ---@field options table|nil

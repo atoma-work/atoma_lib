@@ -1,20 +1,20 @@
 
----@type REC_Library.Client.Utils
-local utils = require "@REC_Library.client.cl_utils"
+---@type atoma_lib.Client.Utils
+local utils = require "@atoma_lib.client.cl_utils"
 
----@type REC_Library.Server.Class.Ped.Ped
-local Ped = require "@REC_Library.client.class.ped.cl_ped"
+---@type atoma_lib.Server.Class.Ped.Ped
+local Ped = require "@atoma_lib.client.class.ped.cl_ped"
 
----@type REC_Library.Shared.Class.Ped.PedConfigBuilder
-local PedConfigBuilder = require "@REC_Library.shared.class.ped.sh_pedConfigBuilder"
+---@type atoma_lib.Shared.Class.Ped.PedConfigBuilder
+local PedConfigBuilder = require "@atoma_lib.shared.class.ped.sh_pedConfigBuilder"
 
----@class REC_Library.Client.Class.Cutscene.Cutscene
----@field info REC_Library.Client.Class.Cutscene.CutsceneConfigBuilder
+---@class atoma_lib.Client.Class.Cutscene.Cutscene
+---@field info atoma_lib.Client.Class.Cutscene.CutsceneConfigBuilder
 local Cutscene = {}
 Cutscene.__index = Cutscene
 
 ---instantiation
----@param config REC_Library.Client.Class.Cutscene.CutsceneConfigBuilder
+---@param config atoma_lib.Client.Class.Cutscene.CutsceneConfigBuilder
 ---@return self
 function Cutscene:new(config)
     local instance = setmetatable({}, self)
@@ -212,7 +212,7 @@ function Cutscene:destroy()
 end
 
 ---Object, vehicle model request
----@class REC_Library.Client.Functions.RequestCutscene
+---@class atoma_lib.Client.Functions.RequestCutscene
 ---@param cutscene string
 ---@param timeout? number
 ---@return boolean Completed?

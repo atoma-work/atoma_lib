@@ -1,13 +1,13 @@
 
 ---[[
----     REC_Library bootstrap
----     Every REC_* resource loads this first through shared_script '@REC_Library/init.lua'.
+---     atoma_lib bootstrap
+---     Every REC_* resource loads this first through shared_script '@atoma_lib/init.lua'.
 ---     It gives the resource its own require, the lib table and the cache table, the
 ---     three things that used to come from ox_lib.
 ---]]
 
 ---@type string
-local libraryName = "REC_Library"
+local libraryName = "atoma_lib"
 
 ---@type string
 local resourceName = GetCurrentResourceName()
@@ -39,7 +39,7 @@ local loading = {}
 
 ---[[
 ---     The resource the file calling require belongs to, read from its chunk name
----     ('@REC_Utils/client/cl_api.lua' for a manifest script, '@@ox_fuel/client/fuel.lua' for a required one)
+---     ('@atoma_utils/client/cl_api.lua' for a manifest script, '@@ox_fuel/client/fuel.lua' for a required one)
 ---]]
 ---@param level integer
 ---@return string
@@ -137,9 +137,9 @@ end
 
 ---[[
 ---     lib
----     Keys resolve lazily. A key listed in moduleIndex runs REC_Library/lib/<module>/
+---     Keys resolve lazily. A key listed in moduleIndex runs atoma_lib/lib/<module>/
 ---     {sh,cl,sv}_<module>.lua inside this resource, a key listed in uiExports is a
----     proxy to the export the REC_Library resource registers for its NUI.
+---     proxy to the export the atoma_lib resource registers for its NUI.
 ---]]
 ---@type table<string, string>
 local moduleIndex = {
@@ -268,7 +268,7 @@ local function loadLibModule(module)
     end
 end
 
----@class REC_Library.Lib
+---@class atoma_lib.Lib
 ---@field name string the resource this lib table belongs to
 ---@field context "client" | "server"
 ---@field library string

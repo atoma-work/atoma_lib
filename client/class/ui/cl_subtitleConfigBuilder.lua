@@ -1,5 +1,5 @@
 
----@class REC_Library.Client.Class.UI.SubtitleConfigBuilder
+---@class atoma_lib.Client.Class.UI.SubtitleConfigBuilder
 ---@field text string
 ---@field textEntry string
 ---@field duration integer
